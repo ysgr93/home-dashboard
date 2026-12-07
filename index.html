@@ -372,11 +372,16 @@
         <!-- 하단 바: AI 추천 요리·임박 활용 + 소비 기록/가격 비교 + 빠른 되돌리기 -->
         <div class="mt-3 pt-2.5 border-t border-[#E6DFD5] space-y-2">
           <button id="btn-open-recipe-modal" type="button"
-            class="w-full px-3.5 py-2.5 rounded-2xl bg-[#4A6B53] hover:bg-[#3A5642] active:scale-[0.99] transition text-white text-xs font-bold flex items-center justify-between gap-2 shadow-sm">
-            <span class="flex items-center gap-1.5">
-              <span>🍳</span>
-              <span>보유 재료 추천 요리 · 임박 재료 활용법</span>
-            </span>
+            class="w-full px-3.5 py-2.5 rounded-2xl bg-[#4A6B53] hover:bg-[#3A5642] active:scale-[0.99] transition text-white text-left flex items-center justify-between gap-2 shadow-sm">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold flex items-center gap-1.5">
+                <span>🍳</span>
+                <span class="truncate">보유 재료 추천 요리 · 임박 재료 활용법</span>
+              </div>
+              <div id="recipe-btn-preview" class="text-[11px] font-medium text-white/80 truncate mt-0.5">
+                매일 1회 자동 업데이트 · 눌러서 보기
+              </div>
+            </div>
             <span id="recipe-urgent-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white shrink-0">
               AI 제안
             </span>
@@ -442,6 +447,11 @@
 
       <!-- 본문 (로딩 / 추천 결과) -->
       <div class="p-5 overflow-y-auto flex-1 space-y-4">
+        <div id="recipe-meta-bar" class="hidden items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[#F5F1EB] border border-[#E6DFD5] text-[11px] text-[#7A6E65]">
+          <span id="recipe-updated-label" class="font-medium truncate">자동 업데이트 대기 중</span>
+          <span id="recipe-stale-badge" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-[#D97706]/15 text-[#B45309] font-bold">재료 변경됨</span>
+        </div>
+
         <div id="recipe-loading" class="hidden py-10 flex flex-col items-center justify-center gap-3">
           <div class="w-9 h-9 border-4 border-[#E6DFD5] border-t-[#4A6B53] rounded-full animate-spin"></div>
           <span class="text-xs font-medium text-[#7A6E65]">냉장고 재료와 소비기한을 분석해 맞춤 요리를 고르는 중...</span>
@@ -453,7 +463,7 @@
       </div>
 
       <div class="px-6 py-3.5 border-t border-[#E6DFD5] bg-[#F5F1EB]/50 flex items-center justify-between gap-2">
-        <span id="recipe-source-hint" class="text-[11px] text-[#7A6E65]">냉장고 재료 변경 후 [다시 추천]을 누르면 최신화됩니다.</span>
+        <span id="recipe-source-hint" class="text-[11px] text-[#7A6E65]">하루 1회 자동 갱신되며 모든 기기에 공유됩니다.</span>
         <button id="recipe-modal-done" type="button" class="px-4 py-2 rounded-xl bg-[#8B6B4F] text-white text-xs font-semibold hover:bg-[#2E2620] transition">
           닫기
         </button>
@@ -819,7 +829,7 @@
         <!-- 2) 클라우드 동기화 허브 (아이폰 단축어 통합 캘린더 + 구글 캘린더 + 냉장고) -->
         <div class="p-4 rounded-2xl bg-[#F5F1EB]/70 border border-[#E6DFD5] space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-sm font-bold text-[#8B6B4F] uppercase tracking-wider">일정 · 냉장고 동기화</h4>
+            <h4 class="text-sm font-bold text-[#8B6B4F] uppercase tracking-wider">기기 간 전체 동기화 (클라우드)</h4>
             <button id="btn-copy-gas" type="button"
               class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#E6DFD5]/60 border border-[#E6DFD5] text-xs font-semibold text-[#2E2620] transition active:scale-95">
               📋 Apps Script 코드 복사
@@ -830,11 +840,11 @@
             <input id="input-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec"
               class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2.5 text-xs font-mono text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
             <p class="text-[11px] text-[#7A6E65] mt-1 leading-relaxed">
-              Apps Script를 배포해 URL을 넣으면 <strong>구글 캘린더</strong>는 즉시 불러오고, 아이폰/아이패드 <strong>단축어 자동화</strong>를 연결하면 <strong>네이버 캘린더 + iCloud 일정</strong>까지 전부 통합 반영됩니다.
+              <strong>일정 · 냉장고 · 소비기록 · D-Day · 메모 · 날씨 지역 · 캘린더 구분 · 일일 AI 추천 요리</strong>가 모든 기기에 자동 동기화됩니다. (보안상 Gemini API 키와 화면 모드만 기기별로 저장)
             </p>
           </div>
           <div>
-            <label class="block text-xs font-medium text-[#7A6E65] mb-1">Gemini API 키 (외부 호스팅 시 사진 인식 · AI 요리 추천용)</label>
+            <label class="block text-xs font-medium text-[#7A6E65] mb-1">Gemini API 키 (외부 호스팅 시 사진 인식 · 일일 AI 요리 자동 추천용)</label>
             <input id="input-gemini-key" type="password" placeholder="미리보기에서는 비워두셔도 AI 기능이 작동합니다"
               class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2.5 text-xs font-mono text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
           </div>
@@ -1098,283 +1108,29 @@
         renderWeeklySchedule();
         renderCalendar();
         renderFridgeList();
+        autoUpdateDailyRecipeIfNeeded();
       }
     }
 
     // =========================================================================
     // 3. 기본 데이터 및 상태 초기화
-    // =========================================================================
-    const OWNER_STYLES = {
-      joint: {
-        label: '공동 일정',
-        shortLabel: '공동',
-        dotClass: 'bg-[#4A6B53]',
-        dotOnTodayClass: 'bg-emerald-200',
-        badgeClass: 'bg-[#4A6B53] text-white',
-        softBadgeClass: 'bg-[#4A6B53]/15 text-[#4A6B53]',
-        rowBgClass: 'bg-[#4A6B53]/10 border border-[#4A6B53]/20',
-        todayCardClass: 'bg-white border border-[#4A6B53]/45 shadow-sm',
-        normalCardClass: 'bg-white/85 border border-[#E6DFD5] hover:border-[#4A6B53]/40',
-        timeClass: 'text-[#4A6B53]',
-      },
-      mine: {
-        label: '승원 일정',
-        shortLabel: '승원',
-        dotClass: 'bg-[#527A9E]',
-        dotOnTodayClass: 'bg-sky-200',
-        badgeClass: 'bg-[#527A9E] text-white',
-        softBadgeClass: 'bg-[#527A9E]/15 text-[#527A9E]',
-        rowBgClass: 'bg-[#527A9E]/10 border border-[#527A9E]/20',
-        todayCardClass: 'bg-white border border-[#527A9E]/45 shadow-sm',
-        normalCardClass: 'bg-white/85 border border-[#E6DFD5] hover:border-[#527A9E]/40',
-        timeClass: 'text-[#527A9E]',
-      },
-      wife: {
-        label: '한울 일정',
-        shortLabel: '한울',
-        dotClass: 'bg-[#C86D67]',
-        dotOnTodayClass: 'bg-rose-200',
-        badgeClass: 'bg-[#C86D67] text-white',
-        softBadgeClass: 'bg-[#C86D67]/15 text-[#C86D67]',
-        rowBgClass: 'bg-[#C86D67]/10 border border-[#C86D67]/20',
-        todayCardClass: 'bg-white border border-[#C86D67]/45 shadow-sm',
-        normalCardClass: 'bg-white/85 border border-[#E6DFD5] hover:border-[#C86D67]/40',
-        timeClass: 'text-[#C86D67]',
-      },
-    };
-
-    const DEFAULT_SETTINGS = {
-      gasUrl: '',
-      geminiApiKey: '',
-      weatherLocation: {
-        name: '대전 유성구',
-        lat: 36.3622,
-        lon: 127.3565,
-      },
-      calendarMapping: {
-        mine: '승원 일정, swyang.work@gmail.com, 구글 캘린더, 내 캘린더, 연구실_iCloud, 개인',
-        wife: '한울 일정',
-        joint: '가족, 👫가족기념일, 💕',
-      },
-      ddays: [
-        { id: 'd1', title: '크리스마스', date: '2026-12-25', mode: 'countdown' },
-        { id: 'd2', title: '우리 집 입주', date: '2025-05-15', mode: 'elapsed' },
-      ],
-    };
-
-    const SAMPLE_CAL_EVENTS = [
-      { date: addDaysStr(0), time: '14:00', title: '연구실 주간 미팅', calendarName: '연구실_iCloud' },
-      { date: addDaysStr(0), time: '19:00', title: '필라테스', calendarName: '한울 일정' },
-      { date: addDaysStr(0), time: '20:30', title: '주말 장보기 리스트 정리', calendarName: '💕' },
-      { date: addDaysStr(1), time: '10:30', title: '외부 세미나 발표', calendarName: '승원 일정' },
-      { date: addDaysStr(2), time: '18:30', title: '양가 저녁 식사', calendarName: '가족' },
-      { date: addDaysStr(3), time: '13:00', title: '치과 정기검진', calendarName: '한울 일정' },
-      { date: addDaysStr(4), time: '', title: '결혼기념일 레스토랑 예약', calendarName: '👫가족기념일' },
-      { date: addDaysStr(5), time: '11:00', title: '차량 엔진오일 교체', calendarName: '승원 일정' },
-      { date: addDaysStr(6), time: '15:00', title: '친구 브런치 모임', calendarName: '한울 일정' },
-    ];
-
-    const DEFAULT_FRIDGE = [
-      { id: 'f1', name: '서울우유 1L', storage: '냉장', expiryDate: addDaysStr(2), store: '이마트', price: 2980, note: '1팩 (1L)' },
-      { id: 'f2', name: '유정란 10구', storage: '냉장', expiryDate: addDaysStr(6), store: '컬리', price: 4900, note: '6알 남음' },
-      { id: 'f3', name: '두부 1모', storage: '냉장', expiryDate: addDaysStr(0), store: '동네마트', price: 1800, note: '찌개용 300g' },
-      { id: 'f4', name: '배추김치', storage: '김치냉장고', expiryDate: addDaysStr(25), store: '본가', price: null, note: '잘 익은 김치 1통' },
-      { id: 'f5', name: '냉동 닭가슴살', storage: '냉동', expiryDate: addDaysStr(45), store: '쿠팡', price: 18900, note: '10팩 중 4팩 남음' },
-      { id: 'f6', name: '양파 망', storage: '실온', expiryDate: addDaysStr(10), store: '트레이더스', price: 5480, note: '3개 남음 (3kg)' },
-    ];
-
-    const DEFAULT_FRIDGE_HISTORY = [
-      { id: 'fh1', name: '서울우유 1L', storage: '냉장', expiryDate: addDaysStr(-5), store: '쿠팡', price: 3150, note: '1팩 (로켓프레시)', consumedAt: addDaysStr(-6) },
-      { id: 'fh2', name: '유정란 10구', storage: '냉장', expiryDate: addDaysStr(-8), store: '이마트', price: 4580, note: '행사 특가', consumedAt: addDaysStr(-9) },
-    ];
-
-    function normalizeFridgeItem(item) {
-      if (!item) return null;
-      const rawPrice = item.price !== undefined && item.price !== null && item.price !== ''
-        ? Number(String(item.price).replace(/[^0-9]/g, ''))
-        : null;
-      return {
-        id: item.id || `f_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        name: String(item.name || '').trim(),
-        storage: STORAGE_TYPES.includes(item.storage) ? item.storage : '냉장',
-        expiryDate: item.expiryDate || addDaysStr(7),
-        store: String(item.store || '').trim(),
-        price: (rawPrice && !Number.isNaN(rawPrice) && rawPrice > 0) ? rawPrice : null,
-        note: String(item.note !== undefined ? item.note : (item.quantity || '')).trim(),
-        consumedAt: item.consumedAt || null,
-      };
-    }
-
-    const savedSettings = loadJSON(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS);
-    let appSettings = Object.assign(deepClone(DEFAULT_SETTINGS), savedSettings);
-    if (!appSettings.weatherLocation || typeof appSettings.weatherLocation.lat !== 'number') {
-      appSettings.weatherLocation = deepClone(DEFAULT_SETTINGS.weatherLocation);
-    }
-    if (!appSettings.calendarMapping) {
-      appSettings.calendarMapping = deepClone(DEFAULT_SETTINGS.calendarMapping);
-    }
-
-    let fridgeItems = loadJSON(STORAGE_KEYS.FRIDGE, DEFAULT_FRIDGE).map(normalizeFridgeItem).filter(Boolean);
-    let fridgeHistory = loadJSON(STORAGE_KEYS.FRIDGE_HISTORY, DEFAULT_FRIDGE_HISTORY).map(normalizeFridgeItem).filter(Boolean);
-    let calendarMemos = loadJSON(STORAGE_KEYS.MEMOS, {});
-    let remoteCalendarEvents = loadJSON(STORAGE_KEYS.CAL_EVENTS, []);
-    let recipeCache = loadJSON(STORAGE_KEYS.RECIPE_CACHE, null);
-    let isRemoteSynced = Boolean((appSettings.gasUrl || '').trim() && remoteCalendarEvents.length > 0);
-
-    // 화면 상태 변수
-    const nowInit = new Date();
-    let viewYear = nowInit.getFullYear();
-    let viewMonth = nowInit.getMonth();
-    let selectedDateStr = formatDateKey(nowInit);
-    let weeklyRangeDays = 7;
-    let currentCalendarFilter = 'all';
-    let currentFridgeFilter = '전체';
-    let currentHistoryTab = 'consumed';
-    let currentRecipeTheme = '임박 재료 우선 집밥';
+// ... existing code ... -->
     let ddayPickerShowAll = false;
     let isFridgeOnlyMode = false;
     let fridgeSearchQuery = '';
     let lastConsumedItemId = null;
     let scannedPendingItems = [];
+    let isRecipeUpdating = false;
+    let lastRecipeAutoAttemptAt = 0;
 
     // -------------------------------------------------------------------------
     // 기기별 화면 모드 전환 (아이패드 전체 대시보드 <-> 휴대폰 냉장고 전용)
-    // -------------------------------------------------------------------------
-    function resolveInitialViewMode() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const modeParam = params.get('mode');
-        if (modeParam === 'fridge') return true;
-        if (modeParam === 'full') return false;
-      } catch (e) {}
-      try {
-        return localStorage.getItem(STORAGE_KEYS.VIEW_MODE) === 'fridge';
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function applyViewMode() {
-      const container = document.getElementById('app-container');
-      const mobileHeader = document.getElementById('fridge-mobile-header');
-      const dashHeader = document.getElementById('dashboard-header');
-      const weatherSec = document.getElementById('weather-section');
-      const weeklySec = document.getElementById('weekly-section');
-      const mainGrid = document.getElementById('main-grid');
-      const calSec = document.getElementById('calendar-section');
-      const fridgeSec = document.getElementById('fridge-section');
-      const fridgeList = document.getElementById('fridge-list');
-      const searchWrap = document.getElementById('fridge-search-wrap');
-      const appTitleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
-
-      if (isFridgeOnlyMode) {
-        document.title = '우리집 냉장고';
-        if (appTitleMeta) appTitleMeta.setAttribute('content', '우리집 냉장고');
-
-        container.className = 'max-w-lg mx-auto min-h-screen flex flex-col gap-3 p-3.5 sm:p-5 pb-10';
-        mobileHeader.classList.remove('hidden');
-        mobileHeader.classList.add('flex');
-
-        dashHeader.classList.add('hidden');
-        weatherSec.classList.add('hidden');
-        weeklySec.classList.add('hidden');
-        calSec.classList.add('hidden');
-
-        mainGrid.className = 'flex flex-col flex-1';
-        fridgeSec.className = 'bg-white border border-[#E6DFD5] rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col justify-between flex-1';
-        fridgeList.className = 'flex-1 space-y-2.5 overflow-y-auto pr-0.5';
-        searchWrap.classList.remove('hidden');
-      } else {
-        document.title = '홈 대시보드';
-        if (appTitleMeta) appTitleMeta.setAttribute('content', '홈 대시보드');
-
-        container.className = 'max-w-3xl mx-auto min-h-screen flex flex-col gap-3.5 p-4 sm:p-5 pb-8';
-        mobileHeader.classList.add('hidden');
-        mobileHeader.classList.remove('flex');
-
-        dashHeader.classList.remove('hidden');
-        weatherSec.classList.remove('hidden');
-        weeklySec.classList.remove('hidden');
-        calSec.classList.remove('hidden');
-
-        mainGrid.className = 'grid grid-cols-1 sm:grid-cols-12 gap-3.5 flex-1';
-        fridgeSec.className = 'sm:col-span-6 bg-white border border-[#E6DFD5] rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col justify-between';
-        fridgeList.className = 'flex-1 space-y-2 overflow-y-auto max-h-80 sm:max-h-[340px] pr-0.5';
-        searchWrap.classList.add('hidden');
-
-        if (fridgeSearchQuery) {
-          fridgeSearchQuery = '';
-          const searchInput = document.getElementById('fridge-search-input');
-          if (searchInput) searchInput.value = '';
-        }
-      }
-
-      renderFridgeList();
-    }
-
-    function setFridgeOnlyMode(enabled, silent = false) {
-      isFridgeOnlyMode = Boolean(enabled);
-      try {
-        localStorage.setItem(STORAGE_KEYS.VIEW_MODE, isFridgeOnlyMode ? 'fridge' : 'full');
-      } catch (e) {}
-      try {
-        const url = new URL(window.location.href);
-        if (isFridgeOnlyMode) {
-          url.searchParams.set('mode', 'fridge');
-        } else {
-          url.searchParams.delete('mode');
-        }
-        window.history.replaceState({}, '', url.toString());
-      } catch (e) {}
-
-      applyViewMode();
-      if (!silent) {
-        showToast(isFridgeOnlyMode
-          ? '휴대폰 냉장고 전용 모드로 전환했습니다.'
-          : '전체 홈 대시보드 모드로 전환했습니다.');
-      }
-    }
-
-    // =========================================================================
-    // 4. 기념일 & 등록된 일정 연동 D-Day 계산/선택/고정
-    // =========================================================================
-    function calcDDayText(dateStr, mode = 'countdown') {
-      if (!dateStr) return 'D-Day';
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const target = parseDateKey(dateStr);
-      target.setHours(0, 0, 0, 0);
-
-      const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
-      if (mode === 'elapsed') {
-        const elapsed = -diffDays + 1;
-        return elapsed > 0 ? `D+${elapsed}` : `D-${Math.abs(diffDays)}`;
-      }
-      if (diffDays === 0) return 'D-Day';
-      if (diffDays > 0) return `D-${diffDays}`;
-      return `D+${Math.abs(diffDays)}`;
-    }
-
-    function getEventDDayKey(title, date) {
-      return `${String(date || '').trim()}::${String(title || '').trim()}`;
-    }
-
-    function findDDayIndexForEvent(title, date) {
-      const targetKey = getEventDDayKey(title, date);
-      return (appSettings.ddays || []).findIndex((d) =>
-        d.eventKey === targetKey ||
-        (String(d.date || '').trim() === String(date || '').trim() && String(d.title || '').trim() === String(title || '').trim())
-      );
-    }
-
-    function toggleEventAsDDay(ev) {
-      if (!ev || !ev.title || !ev.date) return;
-      if (!Array.isArray(appSettings.ddays)) appSettings.ddays = [];
-
+// ... existing code ... -->
       const existingIdx = findDDayIndexForEvent(ev.title, ev.date);
       if (existingIdx >= 0) {
         const removed = appSettings.ddays.splice(existingIdx, 1)[0];
         saveJSON(STORAGE_KEYS.SETTINGS, appSettings);
+        pushSharedStateToCloud({ ddays: appSettings.ddays });
         renderDDays();
         renderWeeklySchedule();
         renderCalendar();
@@ -1389,6 +1145,7 @@
           eventKey: getEventDDayKey(ev.title, ev.date),
         });
         saveJSON(STORAGE_KEYS.SETTINGS, appSettings);
+        pushSharedStateToCloud({ ddays: appSettings.ddays });
         renderDDays();
         renderWeeklySchedule();
         renderCalendar();
@@ -1398,983 +1155,86 @@
     }
 
     function renderDDays() {
-      const container = document.getElementById('dday-container');
-      container.innerHTML = '';
-
-      (appSettings.ddays || []).forEach((item) => {
-        const label = calcDDayText(item.date, item.mode);
-        const badge = document.createElement('div');
-        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-2xl bg-[#F5F1EB] border border-[#E6DFD5] text-xs sm:text-sm';
-        badge.innerHTML = `
-          <span class="font-medium text-[#7A6E65] max-w-[130px] truncate">${escapeHTML(item.title)}</span>
-          <span class="font-bold text-[#8B6B4F] shrink-0">${label}</span>
-        `;
-        container.appendChild(badge);
-      });
-    }
-
-    function getAllRegisteredEventsList() {
-      const all = [];
-      const seen = new Set();
-
-      getActiveSourceEvents().forEach((ev) => {
-        if (!ev.date || !ev.title) return;
-        const owner = classifyEventOwner(ev);
-        const key = `${ev.date}|${ev.time || ''}|${ev.title}`;
-        if (seen.has(key)) return;
-        seen.add(key);
-        all.push({
-          date: ev.date,
-          time: ev.time || '',
-          title: ev.title,
-          calendarName: ev.calendarName || OWNER_STYLES[owner].label,
-          owner,
-          isLocalMemo: false,
-        });
-      });
-
-      Object.keys(calendarMemos || {}).forEach((dateKey) => {
-        const raw = calendarMemos[dateKey];
-        if (!raw) return;
-        const obj = typeof raw === 'string' ? { text: raw, owner: 'joint' } : raw;
-        if (!obj.text || !obj.text.trim()) return;
-        const owner = OWNER_STYLES[obj.owner] ? obj.owner : 'joint';
-        all.push({
-          date: dateKey,
-          time: '',
-          title: obj.text.trim(),
-          calendarName: '대시보드 메모',
-          owner,
-          isLocalMemo: true,
-        });
-      });
-
-      all.sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
-      return all;
-    }
-
-    function openDDayPickerModal() {
-      document.getElementById('dday-picker-search').value = '';
-      ddayPickerShowAll = false;
-      updateDDayPickerTabStyles();
-      renderDDayPickerList();
-      const modal = document.getElementById('dday-picker-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeDDayPickerModal() {
-      const modal = document.getElementById('dday-picker-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      // 설정 모달이 열려 있다면 디데이 리스트도 최신화
-      const settingsModal = document.getElementById('settings-modal');
-      if (settingsModal && !settingsModal.classList.contains('hidden')) {
-        renderSettingsDDayRows(appSettings.ddays || []);
-      }
-    }
-
-    function updateDDayPickerTabStyles() {
-      const upBtn = document.getElementById('dday-picker-tab-upcoming');
-      const allBtn = document.getElementById('dday-picker-tab-all');
-      if (!ddayPickerShowAll) {
-        upBtn.className = 'px-2.5 py-1.5 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
-        allBtn.className = 'px-2.5 py-1.5 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
-      } else {
-        upBtn.className = 'px-2.5 py-1.5 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
-        allBtn.className = 'px-2.5 py-1.5 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
-      }
-    }
-
-    function renderDDayPickerList() {
-      const listEl = document.getElementById('dday-picker-list');
-      const countEl = document.getElementById('dday-picker-count');
-      if (!listEl) return;
-
-      countEl.textContent = `현재 상단 D-Day ${(appSettings.ddays || []).length}개 고정됨`;
-
-      const todayKey = formatDateKey(new Date());
-      const q = (document.getElementById('dday-picker-search')?.value || '').trim().toLowerCase();
-
-      let events = getAllRegisteredEventsList();
-      if (!ddayPickerShowAll) {
-        events = events.filter((ev) => ev.date >= todayKey);
-      }
-      if (q) {
-        events = events.filter((ev) =>
-          ev.title.toLowerCase().includes(q) ||
-          (ev.calendarName || '').toLowerCase().includes(q) ||
-          ev.date.includes(q)
-        );
-      }
-
-      listEl.innerHTML = '';
-
-      if (events.length === 0) {
-        listEl.innerHTML = `
-          <div class="py-10 text-center text-sm text-[#7A6E65]">
-            선택할 수 있는 일정이 없습니다.
-          </div>
-        `;
-        return;
-      }
-
-      events.forEach((ev) => {
-        const isPinned = findDDayIndexForEvent(ev.title, ev.date) >= 0;
-        const st = OWNER_STYLES[ev.owner] || OWNER_STYLES.joint;
-        const ddayText = calcDDayText(ev.date, 'countdown');
-        const dt = parseDateKey(ev.date);
-
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = `w-full text-left p-3 rounded-2xl border transition active:scale-[0.99] flex items-center justify-between gap-3 ${
-          isPinned
-            ? 'bg-[#8B6B4F]/12 border-[#8B6B4F]/45 shadow-sm'
-            : 'bg-[#F5F1EB]/70 border-[#E6DFD5] hover:border-[#8B6B4F]/40'
-        }`;
-        row.innerHTML = `
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${st.badgeClass}">${st.shortLabel}</span>
-              <span class="text-xs font-bold text-[#8B6B4F] tabular-nums">${escapeHTML(ev.date)} (${WEEKDAYS_SHORT[dt.getDay()]})</span>
-              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-white border border-[#E6DFD5] text-[#2E2620] tabular-nums">${ddayText}</span>
-            </div>
-            <div class="text-sm font-bold text-[#2E2620] mt-1 truncate">${escapeHTML(ev.title)}</div>
-            <div class="text-[11px] text-[#7A6E65] truncate">${escapeHTML(ev.calendarName)}</div>
-          </div>
-          <div class="shrink-0">
-            <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold ${
-              isPinned
-                ? 'bg-[#8B6B4F] text-white'
-                : 'bg-white border border-[#D4C8B8] text-[#7A6E65]'
-            }">
-              ${isPinned ? '📌 고정됨' : '+ 선택'}
-            </span>
-          </div>
-        `;
-        row.addEventListener('click', () => toggleEventAsDDay(ev));
-        listEl.appendChild(row);
-      });
-    }
-
-    // =========================================================================
-    // 5. 생활 날씨 브리핑 (Open-Meteo 무료 API: API 키 불필요)
-    // =========================================================================
-    function getWeatherMeta(code) {
-      if (code === 0) return { label: '맑음', icon: '☀️', isWet: false };
-      if (code === 1) return { label: '대체로 맑음', icon: '🌤️', isWet: false };
-      if (code === 2) return { label: '구름 조금', icon: '⛅', isWet: false };
-      if (code === 3) return { label: '흐림', icon: '☁️', isWet: false };
-      if (code === 45 || code === 48) return { label: '안개', icon: '🌫️', isWet: false };
-      if (code >= 51 && code <= 57) return { label: '이슬비', icon: '🌦️', isWet: true };
-      if (code >= 61 && code <= 67) return { label: '비', icon: '🌧️', isWet: true };
-      if (code >= 71 && code <= 77) return { label: '눈', icon: '❄️', isWet: true };
-      if (code >= 80 && code <= 82) return { label: '소나기', icon: '🌦️', isWet: true };
-      if (code >= 85 && code <= 86) return { label: '눈보라', icon: '🌨️', isWet: true };
-      if (code >= 95) return { label: '천둥번개', icon: '⛈️', isWet: true };
-      return { label: '흐림', icon: '⛅', isWet: false };
-    }
-
-    function getBaseOutfitByTemp(temp) {
-      if (temp <= 4) return { icon: '🧥', items: '패딩·두꺼운 코트·목도리' };
-      if (temp <= 8) return { icon: '🧥', items: '울코트·히트텍·두꺼운 니트' };
-      if (temp <= 11) return { icon: '🧥', items: '트렌치코트·야상·니트' };
-      if (temp <= 16) return { icon: '🧶', items: '자켓·가디건·맨투맨' };
-      if (temp <= 19) return { icon: '👔', items: '얇은 가디건·긴팔 니트' };
-      if (temp <= 22) return { icon: '👕', items: '긴팔 셔츠·얇은 맨투맨' };
-      if (temp <= 27) return { icon: '👕', items: '반팔·얇은 셔츠' };
-      return { icon: '🩳', items: '시원한 반팔·린넨 의류' };
-    }
-
-    function shiftDateString(yyyyMmDd, deltaDays) {
-      const dt = parseDateKey(yyyyMmDd);
-      dt.setDate(dt.getDate() + deltaDays);
-      return formatDateKey(dt);
-    }
-
-    async function fetchWeather(showFeedback = false) {
-      const loc = appSettings.weatherLocation || DEFAULT_SETTINGS.weatherLocation;
-      document.getElementById('weather-location-name').textContent = loc.name || '내 위치';
-
-      const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(loc.lat)}&longitude=${encodeURIComponent(loc.lon)}&current=temperature_2m,apparent_temperature,weather_code,precipitation&hourly=temperature_2m,precipitation_probability,precipitation,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&past_days=1&forecast_days=2`;
-      const airUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${encodeURIComponent(loc.lat)}&longitude=${encodeURIComponent(loc.lon)}&current=pm10,pm2_5&timezone=Asia%2FSeoul`;
-
-      try {
-        const res = await fetch(forecastUrl);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-
-        const current = data.current;
-        const hourly = data.hourly;
-        const daily = data.daily;
-
-        const currentTimeStr = current.time;
-        const todayStr = currentTimeStr.slice(0, 10);
-        const yesterdayStr = shiftDateString(todayStr, -1);
-        const currentHourStr = currentTimeStr.slice(11, 13);
-        const currentHourNum = Number(currentHourStr);
-
-        const curTemp = current.temperature_2m;
-        const curApparent = current.apparent_temperature;
-        const curMeta = getWeatherMeta(current.weather_code);
-
-        let todayIdx = daily.time.indexOf(todayStr);
-        if (todayIdx < 0) todayIdx = Math.min(1, daily.time.length - 1);
-        const yestIdx = todayIdx > 0 ? todayIdx - 1 : 0;
-
-        const todayMin = daily.temperature_2m_min[todayIdx];
-        const todayMax = daily.temperature_2m_max[todayIdx];
-        const yestMax = daily.temperature_2m_max[yestIdx];
-
-        const yestSameHourKey = `${yesterdayStr}T${currentHourStr}:00`;
-        const yestHourIdx = hourly.time.indexOf(yestSameHourKey);
-        const yestSameHourTemp = yestHourIdx >= 0 ? hourly.temperature_2m[yestHourIdx] : curTemp;
-
-        const diffNow = curTemp - yestSameHourTemp;
-        const diffMax = todayMax - yestMax;
-        const tempGap = todayMax - todayMin;
-
-        document.getElementById('weather-icon').textContent = curMeta.icon;
-        document.getElementById('weather-temp').textContent = `${Math.round(curTemp)}°`;
-        document.getElementById('weather-desc').textContent = curMeta.label;
-        document.getElementById('weather-minmax').textContent = `체감 ${Math.round(curApparent)}° · 최저 ${Math.round(todayMin)}° / 최고 ${Math.round(todayMax)}°`;
-
-        const compareCard = document.getElementById('weather-compare-card');
-        const compareIcon = document.getElementById('weather-compare-icon');
-        const compareText = document.getElementById('weather-compare-text');
-        const absDiffNow = Math.abs(diffNow).toFixed(1);
-        const roundedDiffMax = Math.round(diffMax);
-
-        if (diffNow <= -2.5) {
-          compareCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/12 border border-[#527A9E]/30 flex items-center gap-2.5';
-          compareIcon.textContent = '🥶';
-          compareText.textContent = `어제 이 시간보다 ${absDiffNow}° 낮아요 (확실히 추움)`;
-        } else if (diffNow <= -1.0) {
-          compareCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/10 border border-[#527A9E]/25 flex items-center gap-2.5';
-          compareIcon.textContent = '📉';
-          compareText.textContent = `어제보다 ${absDiffNow}° 쌀쌀해요`;
-        } else if (diffNow >= 2.5) {
-          compareCard.className = 'p-2.5 rounded-2xl bg-[#C85A53]/10 border border-[#C85A53]/25 flex items-center gap-2.5';
-          compareIcon.textContent = '☀️';
-          compareText.textContent = `어제 이 시간보다 ${absDiffNow}° 높아요 (한결 포근)`;
-        } else if (diffNow >= 1.0) {
-          compareCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
-          compareIcon.textContent = '📈';
-          compareText.textContent = `어제보다 ${absDiffNow}° 따뜻해요`;
-        } else {
-          compareCard.className = 'p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5';
-          compareIcon.textContent = '🌡️';
-          if (Math.abs(roundedDiffMax) >= 2) {
-            compareText.textContent = `지금은 비슷, 낮엔 어제보다 ${roundedDiffMax > 0 ? `+${roundedDiffMax}°` : `${roundedDiffMax}°`}`;
-          } else {
-            compareText.textContent = '어제와 비슷한 기온이에요';
-          }
-        }
-
-        let maxRainProb = 0;
-        let firstWetHour = null;
-        let wetType = '비';
-
-        for (let i = 0; i < hourly.time.length; i++) {
-          const t = hourly.time[i];
-          if (!t.startsWith(todayStr)) continue;
-          const h = Number(t.slice(11, 13));
-          if (h < currentHourNum) continue;
-
-          const prob = hourly.precipitation_probability?.[i] || 0;
-          const precip = hourly.precipitation?.[i] || 0;
-          const meta = getWeatherMeta(hourly.weather_code?.[i] || 0);
-
-          if (prob > maxRainProb) maxRainProb = prob;
-          if (firstWetHour === null && (prob >= 40 || precip > 0.1 || meta.isWet)) {
-            firstWetHour = h;
-            if (hourly.weather_code[i] >= 71 && hourly.weather_code[i] <= 86) {
-              wetType = '눈';
-            }
-          }
-        }
-
-        const umbrellaCard = document.getElementById('weather-umbrella-card');
-        const umbrellaIcon = document.getElementById('weather-umbrella-icon');
-        const umbrellaText = document.getElementById('weather-umbrella-text');
-
-        if (curMeta.isWet || (current.precipitation || 0) > 0) {
-          umbrellaCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/15 border border-[#527A9E]/35 flex items-center gap-2.5';
-          umbrellaIcon.textContent = '☔';
-          umbrellaText.textContent = `우산 필수! 지금 ${curMeta.label} 내리는 중`;
-        } else if (maxRainProb >= 60) {
-          umbrellaCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/15 border border-[#527A9E]/35 flex items-center gap-2.5';
-          umbrellaIcon.textContent = '☔';
-          const timeNote = firstWetHour !== null ? `${firstWetHour}시경 ${wetType} · ` : '';
-          umbrellaText.textContent = `우산 꼭 챙기세요 (${timeNote}강수 ${maxRainProb}%)`;
-        } else if (maxRainProb >= 30 || firstWetHour !== null) {
-          umbrellaCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
-          umbrellaIcon.textContent = '🌂';
-          umbrellaText.textContent = `접이식 우산 추천 (강수확률 ${maxRainProb}%)`;
-        } else {
-          umbrellaCard.className = 'p-2.5 rounded-2xl bg-[#4A6B53]/10 border border-[#4A6B53]/25 flex items-center gap-2.5';
-          umbrellaIcon.textContent = '☀️';
-          umbrellaText.textContent = '우산 필요 없어요 (비·눈 소식 없음)';
-        }
-
-        const refTemp = (curApparent + todayMax) / 2;
-        const baseOutfit = getBaseOutfitByTemp(refTemp);
-        const outfitIcon = document.getElementById('weather-outfit-icon');
-        const outfitTag = document.getElementById('weather-outfit-tag');
-        const outfitText = document.getElementById('weather-outfit-text');
-
-        outfitIcon.textContent = baseOutfit.icon;
-
-        let relativeLead = '';
-        let tagLabel = '';
-        const compositeDiff = (diffNow * 0.6) + (diffMax * 0.4);
-        if (compositeDiff <= -2.5) {
-          tagLabel = '어제보다 따뜻하게';
-          relativeLead = '어제보다 확 추워요! 한 겹 더 따뜻하게 입으세요.';
-        } else if (compositeDiff <= -1.2) {
-          tagLabel = '어제보다 약간 도톰하게';
-          relativeLead = '어제보다 쌀쌀해요. 겉옷을 조금 더 따뜻하게 챙기세요.';
-        } else if (compositeDiff >= 2.5) {
-          tagLabel = '어제보다 얇게';
-          relativeLead = '어제보다 포근해요! 옷을 한결 얇고 가볍게 입으셔도 돼요.';
-        } else if (compositeDiff >= 1.2) {
-          tagLabel = '어제보다 가볍게';
-          relativeLead = '어제보다 따뜻해서 조금 더 가볍게 입으셔도 괜찮아요.';
-        } else {
-          tagLabel = '어제와 비슷하게';
-          relativeLead = '어제와 비슷한 두께로 입으시면 딱 좋아요.';
-        }
-
-        const gapNote = tempGap >= 10 ? ` · 일교차 ${Math.round(tempGap)}° 주의` : '';
-        outfitTag.textContent = tagLabel;
-        outfitTag.classList.remove('hidden');
-        outfitText.textContent = `${relativeLead} (${baseOutfit.items}${gapNote})`;
-
-        fetchAirQuality(airUrl);
-
-        if (showFeedback) {
-          showToast('날씨 정보를 최신으로 업데이트했습니다.');
-        }
-      } catch (err) {
-        document.getElementById('weather-desc').textContent = '날씨 로딩 실패';
-        document.getElementById('weather-compare-text').textContent = '네트워크를 확인해 주세요';
-        document.getElementById('weather-umbrella-text').textContent = '-';
-        document.getElementById('weather-outfit-text').textContent = '새로고침 버튼을 눌러 다시 시도해 주세요.';
-      }
-    }
-
-    async function fetchAirQuality(airUrl) {
-      const dustBadge = document.getElementById('weather-dust-badge');
-      try {
-        const res = await fetch(airUrl);
-        if (!res.ok) throw new Error('air error');
-        const data = await res.json();
-        const pm25 = data?.current?.pm2_5;
-        const pm10 = data?.current?.pm10;
-        if (typeof pm25 !== 'number' && typeof pm10 !== 'number') {
-          dustBadge.classList.add('hidden');
-          return;
-        }
-
-        if (pm25 > 75 || pm10 > 150) {
-          dustBadge.textContent = '미세 매우나쁨';
-          dustBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C85A53] text-white';
-        } else if (pm25 > 35 || pm10 > 80) {
-          dustBadge.textContent = '미세 나쁨';
-          dustBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C85A53]/15 text-[#C85A53]';
-        } else if (pm25 > 15 || pm10 > 30) {
-          dustBadge.textContent = '미세 보통';
-          dustBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D97706]/12 text-[#B45309]';
-        } else {
-          dustBadge.textContent = '미세 좋음';
-          dustBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#4A6B53]/15 text-[#4A6B53]';
-        }
-        dustBadge.classList.remove('hidden');
-      } catch (e) {
-        dustBadge.classList.add('hidden');
-      }
-    }
-
-    // =========================================================================
-    // 6. 일정 분류 및 주간 일정 보드 (공동 · 승원 · 한울) + 전체 월간 달력
-    // =========================================================================
-    function parseMappingList(str) {
-      return String(str || '')
-        .split(',')
-        .map((s) => s.trim().toLowerCase())
-        .filter(Boolean);
-    }
-
-    function classifyEventOwner(ev) {
-      if (ev.owner && OWNER_STYLES[ev.owner]) return ev.owner;
-      const calName = String(ev.calendarName || '').trim().toLowerCase();
-      if (!calName) return 'joint';
-
-      const mapping = appSettings.calendarMapping || DEFAULT_SETTINGS.calendarMapping;
-      const wifeList = parseMappingList(mapping.wife);
-      const jointList = parseMappingList(mapping.joint);
-      const mineList = parseMappingList(mapping.mine);
-
-      if (wifeList.some((k) => calName === k || calName.includes(k))) return 'wife';
-      if (jointList.some((k) => calName === k || calName.includes(k))) return 'joint';
-      if (mineList.some((k) => calName === k || calName.includes(k))) return 'mine';
-
-      return 'joint';
-    }
-
-    function getActiveSourceEvents() {
-      const hasGas = Boolean((appSettings.gasUrl || '').trim());
-      if (hasGas || remoteCalendarEvents.length > 0) {
-        return remoteCalendarEvents;
-      }
-      return SAMPLE_CAL_EVENTS;
-    }
-
-    function getAllEventsForDate(dateKey, filterOwner = 'all') {
-      const result = [];
-
-      const sourceEvents = getActiveSourceEvents();
-      sourceEvents.forEach((ev) => {
-        if (ev.date !== dateKey) return;
-        const owner = classifyEventOwner(ev);
-        if (filterOwner !== 'all' && owner !== filterOwner) return;
-        result.push({
-          date: ev.date,
-          time: ev.time || '',
-          title: ev.title || '(제목 없음)',
-          calendarName: ev.calendarName || '',
-          owner,
-          isLocalMemo: false,
-        });
-      });
-
-      const memoRaw = calendarMemos[dateKey];
-      if (memoRaw) {
-        const memoObj = typeof memoRaw === 'string'
-          ? { text: memoRaw, owner: 'joint' }
-          : memoRaw;
-        if (memoObj.text && memoObj.text.trim()) {
-          const owner = OWNER_STYLES[memoObj.owner] ? memoObj.owner : 'joint';
-          if (filterOwner === 'all' || owner === filterOwner) {
-            result.push({
-              date: dateKey,
-              time: '',
-              title: memoObj.text.trim(),
-              calendarName: '대시보드 메모',
-              owner,
-              isLocalMemo: true,
-            });
-          }
-        }
-      }
-
-      result.sort((a, b) => {
-        if (!a.time && b.time) return -1;
-        if (a.time && !b.time) return 1;
-        return a.time.localeCompare(b.time);
-      });
-
-      return result;
-    }
-
-    function renderWeeklySchedule() {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const endDate = new Date(today);
-      endDate.setDate(endDate.getDate() + weeklyRangeDays - 1);
-
-      document.getElementById('weekly-range-text').textContent =
-        `${formatShortDateLabel(today)} ~ ${formatShortDateLabel(endDate)}`;
-
-      const syncBadge = document.getElementById('weekly-sync-badge');
-      if ((appSettings.gasUrl || '').trim()) {
-        syncBadge.textContent = isRemoteSynced ? '연동됨' : '연동 대기';
-        syncBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#4A6B53]/15 text-[#4A6B53] border border-[#4A6B53]/30';
-      } else {
-        syncBadge.textContent = '샘플 미리보기';
-        syncBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F5F1EB] text-[#7A6E65] border border-[#E6DFD5]';
-      }
-
-      const buckets = { joint: [], mine: [], wife: [] };
-
-      for (let offset = 0; offset < weeklyRangeDays; offset++) {
-        const dt = new Date(today);
-        dt.setDate(today.getDate() + offset);
-        const key = formatDateKey(dt);
-        const dayEvents = getAllEventsForDate(key, 'all');
-
-        dayEvents.forEach((ev) => {
-          if (buckets[ev.owner]) {
-            buckets[ev.owner].push({
-              ...ev,
-              offset,
-              dateObj: dt,
-            });
-          }
-        });
-      }
-
-      ['joint', 'mine', 'wife'].forEach((ownerKey) => {
-        const listEl = document.getElementById(`weekly-list-${ownerKey}`);
-        const countEl = document.getElementById(`weekly-count-${ownerKey}`);
-        const items = buckets[ownerKey];
-        const st = OWNER_STYLES[ownerKey];
-
-        countEl.textContent = String(items.length);
-        listEl.innerHTML = '';
-
-        if (items.length === 0) {
-          listEl.innerHTML = `
-            <div class="py-5 text-center text-xs text-[#7A6E65]">
-              예정된 일정이 없어요
-            </div>
-          `;
-          return;
-        }
-
-        items.forEach((ev) => {
-          const isToday = ev.offset === 0;
-          const isTomorrow = ev.offset === 1;
-          const isPinnedDDay = findDDayIndexForEvent(ev.title, ev.date) >= 0;
-
-          const dateBadgeLabel = isToday
-            ? '오늘'
-            : isTomorrow
-              ? `내일(${WEEKDAYS_SHORT[ev.dateObj.getDay()]})`
-              : formatShortDateLabel(ev.dateObj);
-
-          const dateBadgeCls = isToday
-            ? st.badgeClass
-            : isTomorrow
-              ? st.softBadgeClass
-              : 'bg-[#F5F1EB] text-[#7A6E65] border border-[#E6DFD5]';
-
-          const card = document.createElement('div');
-          card.className = `w-full text-left p-2.5 rounded-xl transition cursor-pointer ${isToday ? st.todayCardClass : st.normalCardClass}`;
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <div class="flex items-center gap-1 min-w-0">
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0 ${dateBadgeCls}">${dateBadgeLabel}</span>
-                <span class="text-[11px] font-semibold tabular-nums truncate ${ev.time ? st.timeClass : 'text-[#7A6E65]'}">
-                  ${ev.time ? escapeHTML(ev.time) : '종일'}
-                </span>
-              </div>
-              <button type="button" class="btn-pin-dday shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-bold transition active:scale-95 ${
-                isPinnedDDay
-                  ? 'bg-[#8B6B4F] text-white'
-                  : 'bg-[#F5F1EB] text-[#7A6E65] hover:bg-[#E6DFD5]'
-              }" title="상단 D-Day 고정/해제">
-                ${isPinnedDDay ? '📌 D-Day' : 'D-Day'}
-              </button>
-            </div>
-            <div class="text-xs sm:text-[13px] font-bold text-[#2E2620] leading-snug break-keep">
-              ${escapeHTML(ev.title)}
-            </div>
-            ${ev.isLocalMemo ? `<div class="text-[10px] text-[#8B6B4F] mt-0.5">📝 대시보드 메모</div>` : ''}
-          `;
-
-          card.querySelector('.btn-pin-dday').addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleEventAsDDay(ev);
-          });
-
-          card.addEventListener('click', () => {
-            selectedDateStr = ev.date;
-            viewYear = ev.dateObj.getFullYear();
-            viewMonth = ev.dateObj.getMonth();
-            renderCalendar();
-            if (ev.isLocalMemo) {
-              openMemoModal(ev.date, ev.owner);
-            }
-          });
-
-          listEl.appendChild(card);
-        });
-      });
-    }
-
-    function renderCalendar() {
-      document.getElementById('calendar-title').textContent = `${viewYear}년 ${viewMonth + 1}월`;
-
-      const grid = document.getElementById('calendar-grid');
-      grid.innerHTML = '';
-
-      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
-      const lastDate = new Date(viewYear, viewMonth + 1, 0).getDate();
-      const todayKey = formatDateKey(new Date());
-
-      for (let i = 0; i < firstDay; i++) {
-        const empty = document.createElement('div');
-        empty.className = 'h-9 sm:h-10';
-        grid.appendChild(empty);
-      }
-
-      for (let day = 1; day <= lastDate; day++) {
-        const dateObj = new Date(viewYear, viewMonth, day);
-        const key = formatDateKey(dateObj);
-        const dayOfWeek = dateObj.getDay();
-        const isToday = key === todayKey;
-        const isSelected = key === selectedDateStr;
-
-        const dayEvents = getAllEventsForDate(key, currentCalendarFilter);
-        const ownersPresent = [];
-        if (dayEvents.some((e) => e.owner === 'joint')) ownersPresent.push('joint');
-        if (dayEvents.some((e) => e.owner === 'mine')) ownersPresent.push('mine');
-        if (dayEvents.some((e) => e.owner === 'wife')) ownersPresent.push('wife');
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-
-        let textColor = 'text-[#2E2620]';
-        if (dayOfWeek === 0) textColor = 'text-[#C85A53]';
-        if (dayOfWeek === 6) textColor = 'text-[#527A9E]';
-
-        let bgStyle = 'hover:bg-[#F5F1EB]';
-        if (isToday) {
-          bgStyle = 'bg-[#8B6B4F] text-white font-bold shadow-sm';
-          textColor = 'text-white';
-        } else if (isSelected) {
-          bgStyle = 'bg-[#F5F1EB] ring-2 ring-[#8B6B4F] font-bold';
-        }
-
-        const dotsHtml = ownersPresent
-          .map((ownerKey) => {
-            const st = OWNER_STYLES[ownerKey];
-            const dotCls = isToday ? st.dotOnTodayClass : st.dotClass;
-            return `<span class="w-1.5 h-1.5 rounded-full ${dotCls}"></span>`;
-          })
-          .join('');
-
-        btn.className = `relative h-9 sm:h-10 rounded-xl flex flex-col items-center justify-center text-xs sm:text-sm transition active:scale-95 ${bgStyle} ${textColor}`;
-        btn.innerHTML = `
-          <span class="-mt-1">${day}</span>
-          ${dotsHtml ? `<div class="flex gap-0.5 absolute bottom-1">${dotsHtml}</div>` : ''}
-        `;
-
-        btn.addEventListener('click', () => {
-          selectedDateStr = key;
-          renderCalendar();
-          updateSelectedMemoPreview();
-        });
-
-        grid.appendChild(btn);
-      }
-
-      updateSelectedMemoPreview();
-    }
-
-    function updateSelectedMemoPreview() {
-      const label = document.getElementById('selected-date-label');
-      const container = document.getElementById('selected-date-events');
-      const [y, m, d] = selectedDateStr.split('-');
-      const filterSuffix = currentCalendarFilter === 'all' ? '' : ` · ${OWNER_STYLES[currentCalendarFilter].label}`;
-      label.textContent = `${Number(m)}월 ${Number(d)}일 일정${filterSuffix}`;
-
-      const events = getAllEventsForDate(selectedDateStr, currentCalendarFilter);
-      container.innerHTML = '';
-
-      if (events.length === 0) {
-        container.innerHTML = `<p class="text-xs text-[#7A6E65] py-1">등록된 일정이 없습니다.</p>`;
-        return;
-      }
-
-      events.forEach((ev) => {
-        const st = OWNER_STYLES[ev.owner] || OWNER_STYLES.joint;
-        const isPinned = findDDayIndexForEvent(ev.title, ev.date) >= 0;
-        const row = document.createElement('div');
-        row.className = `flex items-center justify-between gap-2 text-xs px-2.5 py-1.5 rounded-xl ${st.rowBgClass}`;
-
-        row.innerHTML = `
-          <div class="flex items-center gap-1.5 min-w-0 flex-1">
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0 ${st.badgeClass}">${st.shortLabel}</span>
-            ${ev.time
-              ? `<span class="text-[11px] font-bold tabular-nums shrink-0 ${st.timeClass}">${escapeHTML(ev.time)}</span>`
-              : `<span class="text-[10px] font-semibold text-[#7A6E65] shrink-0">종일</span>`
-            }
-            <span class="font-semibold text-[#2E2620] truncate">${escapeHTML(ev.title)}</span>
-          </div>
-          <button type="button" class="btn-cal-dday shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-bold transition active:scale-95 ${
-            isPinned ? 'bg-[#8B6B4F] text-white' : 'bg-white/85 text-[#7A6E65] hover:text-[#2E2620] border border-[#E6DFD5]'
-          }" title="상단 D-Day 고정/해제">
-            ${isPinned ? '📌' : 'D-Day'}
-          </button>
-        `;
-
-        row.querySelector('.btn-cal-dday').addEventListener('click', (e) => {
-          e.stopPropagation();
-          toggleEventAsDDay(ev);
-        });
-
-        if (ev.isLocalMemo) {
-          row.classList.add('cursor-pointer', 'hover:opacity-85');
-          row.addEventListener('click', () => openMemoModal(selectedDateStr, ev.owner));
-        }
-
-        container.appendChild(row);
-      });
-    }
-
-    function loadMemoFieldsForDate(dateKey, fallbackOwner = null) {
-      const [y, m, d] = dateKey.split('-');
-      document.getElementById('memo-modal-title').textContent = `${y}년 ${Number(m)}월 ${Number(d)}일 메모`;
-
-      const existing = calendarMemos[dateKey];
-      const memoText = typeof existing === 'string' ? existing : (existing?.text || '');
-      const memoOwner = (typeof existing === 'object' && existing?.owner)
-        ? existing.owner
-        : (fallbackOwner || 'joint');
-
-      document.getElementById('memo-textarea').value = memoText;
-      const radio = document.querySelector(`input[name="memo-owner"][value="${memoOwner}"]`);
-      if (radio) radio.checked = true;
-    }
-
-    function openMemoModal(dateKey = selectedDateStr, presetOwner = null) {
-      const modal = document.getElementById('memo-modal');
-      const targetDate = dateKey || formatDateKey(new Date());
-      document.getElementById('memo-date-input').value = targetDate;
-      loadMemoFieldsForDate(targetDate, presetOwner);
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeMemoModal() {
-      const modal = document.getElementById('memo-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // =========================================================================
-    // 7. 냉장고 재료 & 유통기한·가격 비교·요리 추천 관리
-    // =========================================================================
-    function getDaysUntilExpiry(expiryStr) {
-      if (!expiryStr) return 999;
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const target = parseDateKey(expiryStr);
-      target.setHours(0, 0, 0, 0);
-      return Math.round((target - today) / (1000 * 60 * 60 * 24));
-    }
-
-    function updateFridgeHistoryControls() {
-      const countEl = document.getElementById('fridge-history-count');
-      const quickUndoBtn = document.getElementById('btn-quick-undo');
-      countEl.textContent = String(fridgeHistory.length);
-
-      const canQuickUndo = Boolean(lastConsumedItemId && fridgeHistory.some((h) => h.id === lastConsumedItemId));
-      if (canQuickUndo) {
-        quickUndoBtn.classList.remove('hidden');
-      } else {
-        quickUndoBtn.classList.add('hidden');
-      }
-    }
-
-    function consumeFridgeItem(item) {
-      fridgeItems = fridgeItems.filter((f) => f.id !== item.id);
-      const archived = Object.assign({}, item, { consumedAt: formatDateKey(new Date()) });
-      fridgeHistory = [archived, ...fridgeHistory.filter((h) => h.id !== item.id)].slice(0, 120);
-      lastConsumedItemId = archived.id;
-
-      saveJSON(STORAGE_KEYS.FRIDGE, fridgeItems);
-      saveJSON(STORAGE_KEYS.FRIDGE_HISTORY, fridgeHistory);
-      renderFridgeList();
-      pushFridgeToCloud();
-
-      showToast(`'${item.name}' 소비 완료`, {
-        actionLabel: '↩ 되돌리기',
-        duration: 6000,
-        onAction: () => restoreFridgeItem(archived.id),
-      });
-    }
-
-    function restoreFridgeItem(itemId) {
-      const idx = fridgeHistory.findIndex((h) => h.id === itemId);
-      if (idx < 0) return;
-
-      const target = fridgeHistory[idx];
-      fridgeHistory.splice(idx, 1);
-
-      const restored = normalizeFridgeItem(target);
-      restored.consumedAt = null;
-      fridgeItems.push(restored);
-
-      if (lastConsumedItemId === itemId) {
-        lastConsumedItemId = null;
-      }
-
-      saveJSON(STORAGE_KEYS.FRIDGE, fridgeItems);
-      saveJSON(STORAGE_KEYS.FRIDGE_HISTORY, fridgeHistory);
-      renderFridgeList();
-      renderFridgeHistoryModal();
-      pushFridgeToCloud();
-      showToast(`'${restored.name}' 항목을 냉장고로 되돌렸습니다.`);
-    }
-
-    function renderFridgeList() {
-      const listEl = document.getElementById('fridge-list');
-      const urgentBadge = document.getElementById('fridge-urgent-badge');
-      const recipeUrgentPill = document.getElementById('recipe-urgent-pill');
-      const mobileSummary = document.getElementById('fridge-mobile-summary');
-      listEl.innerHTML = '';
-      updateFridgeHistoryControls();
-
-      const sorted = [...fridgeItems].sort((a, b) => getDaysUntilExpiry(a.expiryDate) - getDaysUntilExpiry(b.expiryDate));
-
-      const counts = {
-        전체: sorted.length,
-        냉장: sorted.filter((i) => i.storage === '냉장').length,
-        냉동: sorted.filter((i) => i.storage === '냉동').length,
-        김치냉장고: sorted.filter((i) => i.storage === '김치냉장고').length,
-        실온: sorted.filter((i) => i.storage === '실온').length,
-      };
-      document.querySelectorAll('.fridge-tab').forEach((tab) => {
-        const key = tab.dataset.filter;
-        const label = key === '전체' ? '전체' : (STORAGE_META[key]?.shortLabel || key);
-        tab.textContent = `${label} ${counts[key] ?? 0}`;
-      });
-
-      const urgentCount = sorted.filter((item) => getDaysUntilExpiry(item.expiryDate) <= 3).length;
-      if (urgentCount > 0) {
-        urgentBadge.textContent = `임박 ${urgentCount}`;
-        urgentBadge.classList.remove('hidden');
+// ... existing code ... -->
         if (recipeUrgentPill) recipeUrgentPill.textContent = `임박 ${urgentCount}개 활용`;
       } else {
         urgentBadge.classList.add('hidden');
         if (recipeUrgentPill) recipeUrgentPill.textContent = 'AI 메뉴 추천';
       }
 
+      updateRecipeButtonPreview();
+
       if (mobileSummary) {
-        mobileSummary.textContent = urgentCount > 0
-          ? `보유 ${sorted.length}개 · 소비 임박 ${urgentCount}개`
-          : `보유 ${sorted.length}개 · 모두 넉넉해요`;
-      }
-
-      let filtered = currentFridgeFilter === '전체'
-        ? sorted
-        : sorted.filter((item) => item.storage === currentFridgeFilter);
-
-      const q = (fridgeSearchQuery || '').trim().toLowerCase();
-      if (q) {
-        filtered = filtered.filter((item) =>
-          (item.name || '').toLowerCase().includes(q) ||
-          (item.store || '').toLowerCase().includes(q) ||
-          (item.note || '').toLowerCase().includes(q)
-        );
-      }
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = q
-          ? `<li class="text-center py-8 px-3"><p class="text-sm text-[#7A6E65]">'${escapeHTML(q)}' 검색 결과가 없어요.</p></li>`
-          : `
-            <li class="text-center py-8 px-3">
-              <p class="text-sm text-[#7A6E65]">등록된 재료가 없어요.</p>
-              <p class="text-xs text-[#7A6E65]/80 mt-1">📷 AI 인식 또는 + 추가 버튼으로 기록해 보세요.</p>
-            </li>
-          `;
-        return;
-      }
-
-      filtered.forEach((item) => {
-        const diff = getDaysUntilExpiry(item.expiryDate);
-        let badgeText = '';
-        let badgeClass = '';
-
-        if (diff < 0) {
-          badgeText = `만료 ${Math.abs(diff)}일`;
-          badgeClass = 'bg-[#C85A53] text-white';
-        } else if (diff === 0) {
-          badgeText = '오늘까지';
-          badgeClass = 'bg-[#C85A53] text-white';
-        } else if (diff <= 3) {
-          badgeText = `D-${diff}`;
-          badgeClass = 'bg-[#D97706]/15 text-[#B45309] border border-[#D97706]/30';
-        } else {
-          badgeText = `D-${diff}`;
-          badgeClass = 'bg-[#4A6B53]/12 text-[#4A6B53] border border-[#4A6B53]/25';
-        }
-
-        const storageIcon = STORAGE_META[item.storage]?.icon || '🧊';
-        const priceStr = formatPrice(item.price);
-        const purchaseParts = [item.store, priceStr].filter(Boolean);
-        const purchaseBadgeHtml = purchaseParts.length > 0
-          ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-lg bg-white border border-[#E6DFD5] text-[#8B6B4F] max-w-full truncate">🏷️ ${escapeHTML(purchaseParts.join(' · '))}</span>`
-          : '';
-        const noteHtml = item.note
-          ? `<span class="text-[11px] text-[#7A6E65] truncate">${escapeHTML(item.note)}</span>`
-          : '';
-
-        const li = document.createElement('li');
-        li.className = 'flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-[#F5F1EB]/75 border border-[#E6DFD5]/90 hover:border-[#8B6B4F]/45 transition';
-
-        li.innerHTML = `
-          <button type="button" class="fridge-edit-trigger flex-1 min-w-0 text-left flex items-start gap-2">
-            <span class="text-base shrink-0 select-none mt-0.5">${storageIcon}</span>
-            <div class="min-w-0 flex-1 space-y-0.5">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs sm:text-sm font-bold text-[#2E2620] truncate">${escapeHTML(item.name)}</span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-lg shrink-0 ${badgeClass}">${badgeText}</span>
-              </div>
-              <div class="flex items-center gap-1.5 flex-wrap">
-                ${purchaseBadgeHtml}
-                <span class="text-[10px] text-[#7A6E65] shrink-0">${escapeHTML(item.storage)} · ~${escapeHTML(item.expiryDate)}</span>
-              </div>
-              ${noteHtml ? `<div class="flex items-center gap-1 text-[11px] text-[#7A6E65]"><span class="shrink-0">📝</span>${noteHtml}</div>` : ''}
-            </div>
-          </button>
-          <button type="button" class="fridge-done-btn shrink-0 px-2 py-1.5 rounded-xl bg-white hover:bg-[#4A6B53] hover:text-white hover:border-[#4A6B53] active:scale-95 transition border border-[#D4C8B8] text-[#4A6B53] shadow-sm flex flex-col items-center justify-center gap-0.5 min-w-[44px]" title="소비 완료 (실수 시 되돌리기 가능)">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            <span class="text-[10px] font-bold leading-none">소비</span>
-          </button>
-        `;
-
-        li.querySelector('.fridge-edit-trigger').addEventListener('click', () => openFridgeModal(item));
-        li.querySelector('.fridge-done-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          consumeFridgeItem(item);
-        });
-
-        listEl.appendChild(li);
-      });
-    }
-
-    function openFridgeModal(editItem = null) {
-      const modal = document.getElementById('fridge-modal');
-      const titleEl = document.getElementById('fridge-modal-title');
-      // 현재 보고 있는 보관 구역 탭(냉장/냉동/김치냉장고/실온)에 맞춰 신규 등록 기본 구분 자동 선택
-      const defaultStorage = STORAGE_TYPES.includes(currentFridgeFilter)
-        ? currentFridgeFilter
-        : '냉장';
-
-      document.getElementById('fridge-edit-id').value = editItem ? editItem.id : '';
-      document.getElementById('fridge-input-name').value = editItem ? editItem.name : '';
-      document.getElementById('fridge-input-store').value = editItem ? (editItem.store || '') : '';
-      document.getElementById('fridge-input-price').value = editItem && editItem.price ? editItem.price : '';
-      document.getElementById('fridge-input-storage').value = editItem ? editItem.storage : defaultStorage;
-      document.getElementById('fridge-input-note').value = editItem ? (editItem.note || '') : '';
-      document.getElementById('fridge-input-expiry').value = editItem ? editItem.expiryDate : addDaysStr(7);
-      titleEl.textContent = editItem ? '재료 정보 수정' : '냉장고 재료 등록';
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeFridgeModal() {
-      const modal = document.getElementById('fridge-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
+// ... existing code ... -->
     // -------------------------------------------------------------------------
-    // 냉장고 재료 기반 추천 요리 & 소비기한 임박 재료 활용 제안 (AI + 스마트 폴백)
+    // 냉장고 재료 기반 추천 요리 & 소비기한 임박 재료 활용 제안 (하루 1회 자동 갱신 + 고속 AI)
     // -------------------------------------------------------------------------
     function getFridgeSignature() {
       return [...fridgeItems]
         .map((i) => `${i.name}|${i.storage}|${i.expiryDate}`)
         .sort()
         .join(';;');
+    }
+
+    function formatUpdatedTimeLabel(isoStr) {
+      if (!isoStr) return '';
+      const dt = new Date(isoStr);
+      if (Number.isNaN(dt.getTime())) return '';
+      const todayKey = formatDateKey(new Date());
+      const dtKey = formatDateKey(dt);
+      const hh = String(dt.getHours()).padStart(2, '0');
+      const mm = String(dt.getMinutes()).padStart(2, '0');
+      return dtKey === todayKey ? `오늘 ${hh}:${mm}` : `${dt.getMonth() + 1}/${dt.getDate()} ${hh}:${mm}`;
+    }
+
+    function updateRecipeButtonPreview() {
+      const previewEl = document.getElementById('recipe-btn-preview');
+      if (!previewEl) return;
+
+      if (fridgeItems.length === 0) {
+        previewEl.textContent = '재료를 등록하면 맞춤 요리를 추천해 드려요';
+        return;
+      }
+      if (isRecipeUpdating) {
+        previewEl.textContent = '오늘의 추천 요리 자동 업데이트 중...';
+        return;
+      }
+      if (recipeCache && recipeCache.data && Array.isArray(recipeCache.data.recipes) && recipeCache.data.recipes.length > 0) {
+        const firstDish = recipeCache.data.recipes[0].name;
+        const extraCnt = recipeCache.data.recipes.length - 1;
+        const timeStr = formatUpdatedTimeLabel(recipeCache.updatedAt);
+        const suffix = extraCnt > 0 ? ` 외 ${extraCnt}가지` : '';
+        previewEl.textContent = `추천: ${firstDish}${suffix}${timeStr ? ` · ${timeStr}` : ''}`;
+      } else {
+        previewEl.textContent = '매일 1회 자동 업데이트 · 눌러서 보기';
+      }
+    }
+
+    function updateRecipeMetaBar() {
+      const metaBar = document.getElementById('recipe-meta-bar');
+      const updatedLabel = document.getElementById('recipe-updated-label');
+      const staleBadge = document.getElementById('recipe-stale-badge');
+      if (!metaBar || !updatedLabel || !staleBadge) return;
+
+      if (!recipeCache || !recipeCache.data) {
+        metaBar.classList.add('hidden');
+        metaBar.classList.remove('flex');
+        return;
+      }
+
+      const timeStr = formatUpdatedTimeLabel(recipeCache.updatedAt);
+      const modeText = recipeCache.isFallback ? '기본 추천' : 'AI 자동 갱신 · 기기 간 공유';
+      updatedLabel.textContent = `${timeStr ? `${timeStr} 업데이트` : '업데이트 완료'} (${modeText})`;
+
+      const isStale = recipeCache.signature && recipeCache.signature !== getFridgeSignature();
+      if (isStale) {
+        staleBadge.classList.remove('hidden');
+      } else {
+        staleBadge.classList.add('hidden');
+      }
+
+      metaBar.classList.remove('hidden');
+      metaBar.classList.add('flex');
     }
 
     function renderRecipeUrgentBar() {
@@ -2407,6 +1267,7 @@
 
       if (fridgeItems.length === 0) {
         document.getElementById('recipe-loading').classList.add('hidden');
+        document.getElementById('recipe-meta-bar').classList.add('hidden');
         document.getElementById('recipe-content').innerHTML = `
           <div class="py-10 text-center space-y-2">
             <p class="text-sm font-bold text-[#2E2620]">냉장고에 등록된 재료가 없습니다.</p>
@@ -2416,11 +1277,18 @@
         return;
       }
 
-      const sig = getFridgeSignature();
-      if (recipeCache && recipeCache.signature === sig && recipeCache.theme === currentRecipeTheme && recipeCache.data) {
+      // 캐시된 추천 결과가 있으면 대기 시간 없이 즉시 표시 (하루 1회 자동 갱신분 또는 클라우드 공유분)
+      if (recipeCache && recipeCache.data && recipeCache.theme === currentRecipeTheme) {
+        document.getElementById('recipe-loading').classList.add('hidden');
+        updateRecipeMetaBar();
         renderRecipeResult(recipeCache.data, recipeCache.isFallback);
+        // 오늘 날짜 갱신이 아직 안 됐으면 모달은 그대로 보여주고 백그라운드에서 조용히 갱신
+        const todayKey = formatDateKey(new Date());
+        if (recipeCache.dateKey !== todayKey) {
+          autoUpdateDailyRecipeIfNeeded();
+        }
       } else {
-        generateRecipeSuggestions(false);
+        generateRecipeSuggestions(false, false);
       }
     }
 
@@ -2545,93 +1413,144 @@
       return { urgentTips, recipes };
     }
 
-    async function generateRecipeSuggestions(forceRefresh = false) {
+    // 빠른 응답을 위해 thinking을 최소화한 고속 모델 호출 (2~3초 내 응답 목표)
+    async function callGeminiRecipeFast(basePayload) {
+      const apiKey = (appSettings.geminiApiKey || '').trim();
+      const candidates = apiKey
+        ? [
+            { model: 'gemini-2.5-flash', thinkingConfig: { thinkingBudget: 0 } },
+            { model: 'gemini-3-flash-preview', thinkingConfig: { thinkingLevel: 'minimal' } },
+            { model: 'gemini-3-flash-preview', thinkingConfig: null },
+          ]
+        : [
+            { model: 'gemini-3-flash-preview', thinkingConfig: { thinkingLevel: 'minimal' } },
+            { model: 'gemini-3-flash-preview', thinkingConfig: null },
+          ];
+
+      let lastErr = null;
+      for (const c of candidates) {
+        try {
+          const payload = deepClone(basePayload);
+          if (c.thinkingConfig) {
+            payload.generationConfig.thinkingConfig = c.thinkingConfig;
+          }
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${c.model}:generateContent?key=${apiKey}`;
+          const res = await fetchWithBackoff(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          }, 1);
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (rawText) return rawText;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error('AI 응답 실패');
+    }
+
+    async function autoUpdateDailyRecipeIfNeeded() {
+      if (isRecipeUpdating || fridgeItems.length === 0) return;
+
+      const todayKey = formatDateKey(new Date());
+      const alreadyUpdatedToday = Boolean(
+        recipeCache &&
+        recipeCache.dateKey === todayKey &&
+        recipeCache.data &&
+        !recipeCache.isFallback
+      );
+      if (alreadyUpdatedToday) return;
+
+      // 오류 시 반복 호출 방지 (30분 간격 제한)
+      const nowMs = Date.now();
+      if (nowMs - lastRecipeAutoAttemptAt < 1800000) return;
+      lastRecipeAutoAttemptAt = nowMs;
+
+      await generateRecipeSuggestions(false, true);
+    }
+
+    async function generateRecipeSuggestions(forceRefresh = false, silent = false) {
+      if (isRecipeUpdating) return;
       const loadingEl = document.getElementById('recipe-loading');
       const contentEl = document.getElementById('recipe-content');
       const hintEl = document.getElementById('recipe-source-hint');
+      const modalEl = document.getElementById('recipe-modal');
+      const isModalOpen = modalEl && !modalEl.classList.contains('hidden');
 
       const sorted = [...fridgeItems].sort((a, b) => getDaysUntilExpiry(a.expiryDate) - getDaysUntilExpiry(b.expiryDate));
       if (sorted.length === 0) return;
 
-      loadingEl.classList.remove('hidden');
-      contentEl.innerHTML = '';
+      isRecipeUpdating = true;
+      updateRecipeButtonPreview();
+
+      if (!silent) {
+        loadingEl.classList.remove('hidden');
+        contentEl.innerHTML = '';
+      }
 
       const ingredientsSummary = sorted.map((item) => {
         const d = getDaysUntilExpiry(item.expiryDate);
-        const dText = d < 0 ? `만료 ${Math.abs(d)}일 지남` : d === 0 ? '오늘까지(D-Day)' : `D-${d}`;
-        return `- ${item.name} [${item.storage}, 소비기한: ${dText}${item.note ? `, 비고: ${item.note}` : ''}]`;
+        const dText = d < 0 ? `만료 ${Math.abs(d)}일` : d === 0 ? '오늘까지' : `D-${d}`;
+        return `- ${item.name} (${item.storage}, ${dText}${item.note ? `, ${item.note}` : ''})`;
       }).join('\n');
 
-      const prompt = `당신은 한국 가정의 실용적인 요리·식재료 관리 도우미입니다.
-현재 우리 집 냉장고/김치냉장고/냉동/실온 보유 재료 목록은 다음과 같습니다:
+      const prompt = `한국 가정 식재료 도우미입니다. 아래 보유 재료로 JSON만 간결하게 응답하세요.
+보유 재료:
 ${ingredientsSummary}
+테마: "${currentRecipeTheme}"${forceRefresh ? ' (이전과 다른 새로운 메뉴 추천)' : ''}
 
-요청 테마: "${currentRecipeTheme}"
-${forceRefresh ? '이전과 겹치지 않는 새로운 아이디어로 다양하게 제안해 주세요.' : ''}
+1. urgentTips: 소비기한 3일 이내 임박 재료(없으면 가장 가까운 1~2개)의 활용·보관 연장 팁 최대 3개 (각 1~2문장).
+2. recipes: 보유 재료(임박 재료 최우선) 위주 추천 요리 3가지. steps는 3단계로 짧고 실용적으로 작성.`;
 
-다음 두 가지를 한국어로 정확히 JSON으로 제안해 주세요:
-1. urgentTips: 소비기한이 3일 이내로 임박(또는 만료 직전)한 재료들의 구체적인 활용·소진·보관 연장 방안 (임박 재료가 없으면 소비기한이 가장 가까운 1~2개 재료 대상). 최대 4개.
-2. recipes: 현재 보유한 재료를 최대한 많이 활용(특히 임박 재료 최우선)하는 추천 요리 3가지. 추가 재료는 집에 흔한 기본 양념이나 최소한의 재료만 안내하고, 조리 단계(steps)는 3~4단계로 간결하고 따라하기 쉽게 작성하세요.`;
-
-      try {
-        const apiKey = (appSettings.geminiApiKey || '').trim();
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-        const payload = {
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: 'OBJECT',
-              properties: {
-                urgentTips: {
-                  type: 'ARRAY',
-                  items: {
-                    type: 'OBJECT',
-                    properties: {
-                      ingredient: { type: 'STRING' },
-                      dDayLabel: { type: 'STRING' },
-                      actionTitle: { type: 'STRING' },
-                      tip: { type: 'STRING' },
-                    },
-                    required: ['ingredient', 'dDayLabel', 'actionTitle', 'tip'],
+      const basePayload = {
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              urgentTips: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    ingredient: { type: 'STRING' },
+                    dDayLabel: { type: 'STRING' },
+                    actionTitle: { type: 'STRING' },
+                    tip: { type: 'STRING' },
                   },
-                },
-                recipes: {
-                  type: 'ARRAY',
-                  items: {
-                    type: 'OBJECT',
-                    properties: {
-                      name: { type: 'STRING' },
-                      cookTime: { type: 'STRING' },
-                      difficulty: { type: 'STRING' },
-                      reason: { type: 'STRING' },
-                      usedIngredients: { type: 'ARRAY', items: { type: 'STRING' } },
-                      urgentUsed: { type: 'ARRAY', items: { type: 'STRING' } },
-                      extraIngredients: { type: 'ARRAY', items: { type: 'STRING' } },
-                      steps: { type: 'ARRAY', items: { type: 'STRING' } },
-                    },
-                    required: ['name', 'cookTime', 'difficulty', 'reason', 'usedIngredients', 'urgentUsed', 'extraIngredients', 'steps'],
-                  },
+                  required: ['ingredient', 'dDayLabel', 'actionTitle', 'tip'],
                 },
               },
-              required: ['urgentTips', 'recipes'],
+              recipes: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    name: { type: 'STRING' },
+                    cookTime: { type: 'STRING' },
+                    difficulty: { type: 'STRING' },
+                    reason: { type: 'STRING' },
+                    usedIngredients: { type: 'ARRAY', items: { type: 'STRING' } },
+                    urgentUsed: { type: 'ARRAY', items: { type: 'STRING' } },
+                    extraIngredients: { type: 'ARRAY', items: { type: 'STRING' } },
+                    steps: { type: 'ARRAY', items: { type: 'STRING' } },
+                  },
+                  required: ['name', 'cookTime', 'difficulty', 'reason', 'usedIngredients', 'urgentUsed', 'extraIngredients', 'steps'],
+                },
+              },
             },
+            required: ['urgentTips', 'recipes'],
           },
-        };
+        },
+      };
 
-        const res = await fetchWithBackoff(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        }, 1);
-
-        const data = await res.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) throw new Error('빈 응답');
-
+      try {
+        const rawText = await callGeminiRecipeFast(basePayload);
         const parsed = JSON.parse(rawText);
         recipeCache = {
+          dateKey: formatDateKey(new Date()),
           signature: getFridgeSignature(),
           theme: currentRecipeTheme,
           data: parsed,
@@ -2639,21 +1558,37 @@ ${forceRefresh ? '이전과 겹치지 않는 새로운 아이디어로 다양하
           updatedAt: new Date().toISOString(),
         };
         saveJSON(STORAGE_KEYS.RECIPE_CACHE, recipeCache);
-        loadingEl.classList.add('hidden');
-        hintEl.textContent = 'Gemini AI가 보유 재료와 소비기한을 분석해 추천한 결과입니다.';
-        renderRecipeResult(parsed, false);
+        pushSharedStateToCloud({ recipeCache });
+
+        if (!silent || isModalOpen) {
+          loadingEl.classList.add('hidden');
+          hintEl.textContent = '하루 1회 자동 갱신되며 모든 기기에 공유됩니다.';
+          updateRecipeMetaBar();
+          renderRecipeResult(parsed, false);
+        }
       } catch (err) {
-        const fallbackData = buildLocalFallbackRecipes(sorted);
-        recipeCache = {
-          signature: getFridgeSignature(),
-          theme: currentRecipeTheme,
-          data: fallbackData,
-          isFallback: true,
-          updatedAt: new Date().toISOString(),
-        };
-        loadingEl.classList.add('hidden');
-        hintEl.textContent = '기본 추천 모드입니다. 설정에서 무료 Gemini API 키를 넣으면 AI 맞춤 레시피가 활성화돼요.';
-        renderRecipeResult(fallbackData, true);
+        // 조용한 백그라운드 자동 갱신 실패 시 기존 정상 캐시를 덮어쓰지 않음
+        if (!silent || !recipeCache || !recipeCache.data) {
+          const fallbackData = buildLocalFallbackRecipes(sorted);
+          recipeCache = {
+            dateKey: formatDateKey(new Date()),
+            signature: getFridgeSignature(),
+            theme: currentRecipeTheme,
+            data: fallbackData,
+            isFallback: true,
+            updatedAt: new Date().toISOString(),
+          };
+          saveJSON(STORAGE_KEYS.RECIPE_CACHE, recipeCache);
+          if (!silent || isModalOpen) {
+            loadingEl.classList.add('hidden');
+            hintEl.textContent = '기본 추천 모드입니다. 설정에서 무료 Gemini API 키를 넣으면 매일 AI 맞춤 레시피가 자동 갱신돼요.';
+            updateRecipeMetaBar();
+            renderRecipeResult(fallbackData, true);
+          }
+        }
+      } finally {
+        isRecipeUpdating = false;
+        updateRecipeButtonPreview();
       }
     }
 
@@ -2760,419 +1695,7 @@ ${forceRefresh ? '이전과 겹치지 않는 새로운 아이디어로 다양하
     }
 
     // -------------------------------------------------------------------------
-    // 소비 기록 (되돌리기) · 구매처별 가격 비교 모달
-    // -------------------------------------------------------------------------
-    function openFridgeHistoryModal(defaultTab = 'consumed') {
-      currentHistoryTab = defaultTab;
-      document.getElementById('fridge-history-search').value = '';
-      updateHistoryTabStyles();
-      renderFridgeHistoryModal();
-
-      const modal = document.getElementById('fridge-history-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeFridgeHistoryModal() {
-      const modal = document.getElementById('fridge-history-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function updateHistoryTabStyles() {
-      const tabConsumed = document.getElementById('history-tab-consumed');
-      const tabCompare = document.getElementById('history-tab-compare');
-      const hintEl = document.getElementById('fridge-history-footer-hint');
-
-      if (currentHistoryTab === 'consumed') {
-        tabConsumed.className = 'py-2 rounded-xl bg-white text-[#2E2620] shadow-sm transition';
-        tabCompare.className = 'py-2 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition';
-        hintEl.textContent = '실수로 소비 처리한 재료는 [되돌리기]로 바로 복구할 수 있어요.';
-      } else {
-        tabConsumed.className = 'py-2 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition';
-        tabCompare.className = 'py-2 rounded-xl bg-white text-[#2E2620] shadow-sm transition';
-        hintEl.textContent = '냉장고 보유분과 과거 소비 기록을 합쳐 구매처·가격을 비교합니다.';
-      }
-    }
-
-    function renderFridgeHistoryModal() {
-      const body = document.getElementById('fridge-history-body');
-      const query = document.getElementById('fridge-history-search').value.trim().toLowerCase();
-      body.innerHTML = '';
-
-      if (currentHistoryTab === 'consumed') {
-        const list = fridgeHistory.filter((item) => {
-          if (!query) return true;
-          return (
-            (item.name || '').toLowerCase().includes(query) ||
-            (item.store || '').toLowerCase().includes(query) ||
-            (item.note || '').toLowerCase().includes(query)
-          );
-        });
-
-        if (list.length === 0) {
-          body.innerHTML = `<p class="text-center text-sm text-[#7A6E65] py-10">소비 완료된 재료 기록이 없습니다.</p>`;
-          return;
-        }
-
-        list.forEach((item) => {
-          const priceStr = formatPrice(item.price);
-          const metaParts = [item.store, priceStr, item.note].filter(Boolean);
-          const row = document.createElement('div');
-          row.className = 'p-3 rounded-2xl bg-[#F5F1EB]/80 border border-[#E6DFD5] flex items-center justify-between gap-2.5';
-          row.innerHTML = `
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
-                <span class="text-sm font-bold text-[#2E2620] truncate">${escapeHTML(item.name)}</span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white text-[#7A6E65] border border-[#E6DFD5] shrink-0">${escapeHTML(item.storage)}</span>
-              </div>
-              <div class="text-xs text-[#8B6B4F] font-semibold mt-0.5 truncate">
-                ${metaParts.length > 0 ? escapeHTML(metaParts.join(' · ')) : '구매처·가격 미입력'}
-              </div>
-              <div class="text-[11px] text-[#7A6E65] mt-0.5">
-                소비일 ${escapeHTML(item.consumedAt || '-')} · 유통기한 ~${escapeHTML(item.expiryDate)}
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" class="btn-restore-item px-3 py-1.5 rounded-xl bg-[#8B6B4F] hover:bg-[#2E2620] active:scale-95 transition text-white text-xs font-bold">
-                ↩ 되돌리기
-              </button>
-              <button type="button" class="btn-purge-item p-1.5 rounded-xl text-[#7A6E65] hover:text-[#C85A53] hover:bg-white transition" title="기록 영구 삭제">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-          `;
-
-          row.querySelector('.btn-restore-item').addEventListener('click', () => restoreFridgeItem(item.id));
-          row.querySelector('.btn-purge-item').addEventListener('click', () => {
-            fridgeHistory = fridgeHistory.filter((h) => h.id !== item.id);
-            if (lastConsumedItemId === item.id) lastConsumedItemId = null;
-            saveJSON(STORAGE_KEYS.FRIDGE_HISTORY, fridgeHistory);
-            updateFridgeHistoryControls();
-            renderFridgeHistoryModal();
-            pushFridgeToCloud();
-            showToast('소비 기록에서 영구 삭제했습니다.');
-          });
-
-          body.appendChild(row);
-        });
-      } else {
-        const combined = [
-          ...fridgeItems.map((i) => ({ ...i, statusLabel: '보유중' })),
-          ...fridgeHistory.map((i) => ({ ...i, statusLabel: '소비완료' })),
-        ].filter((item) => {
-          if (!query) return true;
-          return (
-            (item.name || '').toLowerCase().includes(query) ||
-            (item.store || '').toLowerCase().includes(query) ||
-            (item.note || '').toLowerCase().includes(query)
-          );
-        });
-
-        if (combined.length === 0) {
-          body.innerHTML = `<p class="text-center text-sm text-[#7A6E65] py-10">검색 조건에 맞는 구매 기록이 없습니다.</p>`;
-          return;
-        }
-
-        combined.sort((a, b) => {
-          const ap = a.price || Number.MAX_SAFE_INTEGER;
-          const bp = b.price || Number.MAX_SAFE_INTEGER;
-          if (ap !== bp) return ap - bp;
-          return (a.name || '').localeCompare(b.name || '');
-        });
-
-        const pricedItems = combined.filter((i) => i.price && i.price > 0);
-        const minPrice = (query && pricedItems.length >= 2) ? pricedItems[0].price : null;
-
-        combined.forEach((item) => {
-          const priceStr = formatPrice(item.price);
-          const isLowest = minPrice !== null && item.price === minPrice;
-
-          const row = document.createElement('div');
-          row.className = `p-3 rounded-2xl border flex items-center justify-between gap-3 ${isLowest ? 'bg-[#4A6B53]/10 border-[#4A6B53]/35' : 'bg-[#F5F1EB]/75 border-[#E6DFD5]'}`;
-          row.innerHTML = `
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-sm font-bold text-[#2E2620] truncate">${escapeHTML(item.name)}</span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${item.statusLabel === '보유중' ? 'bg-[#8B6B4F]/15 text-[#8B6B4F]' : 'bg-white text-[#7A6E65] border border-[#E6DFD5]'}">${item.statusLabel}</span>
-                ${isLowest ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#4A6B53] text-white">최저가</span>` : ''}
-              </div>
-              <div class="text-xs text-[#7A6E65] mt-1 flex items-center gap-1.5 flex-wrap">
-                <span class="font-semibold text-[#2E2620]">${item.store ? escapeHTML(item.store) : '구매처 미입력'}</span>
-                ${item.note ? `<span>· ${escapeHTML(item.note)}</span>` : ''}
-              </div>
-            </div>
-            <div class="text-right shrink-0">
-              <div class="text-sm font-bold tabular-nums ${item.price ? 'text-[#2E2620]' : 'text-[#7A6E65]'}">
-                ${priceStr || '가격 미입력'}
-              </div>
-              <div class="text-[10px] text-[#7A6E65] mt-0.5">
-                ${item.consumedAt ? `소비 ${escapeHTML(item.consumedAt)}` : `기한 ~${escapeHTML(item.expiryDate)}`}
-              </div>
-            </div>
-          `;
-          body.appendChild(row);
-        });
-      }
-    }
-
-    // -------------------------------------------------------------------------
-    // Gemini Vision AI 식재료 사진 인식 (김치냉장고·구매처·가격·비고·유통기한 추출)
-    // -------------------------------------------------------------------------
-    function resizeImageToBase64(file, maxSize = 1024) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = reject;
-          img.onload = () => {
-            let { width, height } = img;
-            if (width > maxSize || height > maxSize) {
-              if (width > height) {
-                height = Math.round((height * maxSize) / width);
-                width = maxSize;
-              } else {
-                width = Math.round((width * maxSize) / height);
-                height = maxSize;
-              }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-            resolve({
-              dataUrl,
-              base64: dataUrl.split(',')[1],
-              mimeType: 'image/jpeg',
-            });
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function fetchWithBackoff(url, options, maxRetries = 3) {
-      let delay = 1000;
-      for (let attempt = 0; attempt <= maxRetries; attempt++) {
-        try {
-          const res = await fetch(url, options);
-          if (res.ok) return res;
-          if (res.status !== 429 && res.status < 500) {
-            throw new Error(`HTTP ${res.status}`);
-          }
-        } catch (err) {
-          if (attempt === maxRetries) throw err;
-        }
-        await new Promise((r) => setTimeout(r, delay));
-        delay *= 2;
-      }
-    }
-
-    function syncAIScanInputsToState() {
-      scannedPendingItems = scannedPendingItems.map((item, idx) => {
-        const nameEl = document.querySelector(`[data-ai-name="${idx}"]`);
-        if (!nameEl) return item;
-        const priceRaw = document.querySelector(`[data-ai-price="${idx}"]`)?.value || '';
-        const parsedPrice = Number(String(priceRaw).replace(/[^0-9]/g, ''));
-        return {
-          ...item,
-          name: nameEl.value.trim(),
-          storage: document.querySelector(`[data-ai-storage="${idx}"]`)?.value || '냉장',
-          expiryDate: document.querySelector(`[data-ai-expiry="${idx}"]`)?.value || addDaysStr(7),
-          store: document.querySelector(`[data-ai-store="${idx}"]`)?.value.trim() || '',
-          price: parsedPrice > 0 ? parsedPrice : 0,
-          note: document.querySelector(`[data-ai-note="${idx}"]`)?.value.trim() || '',
-        };
-      });
-    }
-
-    async function handleFridgePhotoSelected(file) {
-      if (!file) return;
-
-      const modal = document.getElementById('ai-scan-modal');
-      const previewEl = document.getElementById('ai-scan-preview');
-      const statusEl = document.getElementById('ai-scan-status');
-      const loadingEl = document.getElementById('ai-scan-loading');
-      const resultsEl = document.getElementById('ai-scan-results');
-      const bulkBar = document.getElementById('ai-bulk-store-bar');
-      const confirmBtn = document.getElementById('ai-scan-confirm');
-
-      scannedPendingItems = [];
-      resultsEl.innerHTML = '';
-      resultsEl.classList.add('hidden');
-      bulkBar.classList.add('hidden');
-      document.getElementById('ai-bulk-store-input').value = '';
-      loadingEl.classList.remove('hidden');
-      confirmBtn.disabled = true;
-      statusEl.textContent = '사진을 분석하고 있습니다...';
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      try {
-        const { dataUrl, base64, mimeType } = await resizeImageToBase64(file);
-        previewEl.src = dataUrl;
-
-        const todayStr = formatDateKey(new Date());
-        const prompt = `오늘은 ${todayStr}입니다. 이 사진(냉장고 식재료, 식품 포장, 가격표, 장보기 영수증 등)에 있는 모든 음식/식재료를 한국어로 추출해 주세요.
-- 포장에 소비기한이나 유통기한 날짜가 보이면 정확히 YYYY-MM-DD 형식으로 읽고 isEstimated를 false로 설정하세요.
-- 날짜가 보이지 않는 신선식품/영수증 품목은 오늘(${todayStr}) 기준으로 일반적인 권장 소비기한을 YYYY-MM-DD로 추정하고 isEstimated를 true로 설정하세요.
-- storage는 반드시 "냉장", "냉동", "김치냉장고", "실온" 중 하나를 선택하세요. (김치, 깍두기, 젓갈, 장아찌 등 김치류는 "김치냉장고" 추천)
-- store는 영수증이나 가격 스티커에 마트/쇼핑몰 이름(예: 이마트, 코스트코, 쿠팡, 컬리 등)이 보이면 적고, 안 보이면 빈 문자열("")로 두세요.
-- price는 영수증이나 가격표에 가격이 보이면 원 단위 정수(예: 2980)로 적고, 안 보이면 0으로 두세요.
-- note는 수량, 용량, 중량, 특이사항 등 비고 메모(예: "1팩 (1L)", "30구", "2봉")를 간단히 적어주세요.`;
-
-        const apiKey = (appSettings.geminiApiKey || '').trim();
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-        const payload = {
-          contents: [
-            {
-              role: 'user',
-              parts: [
-                { text: prompt },
-                { inlineData: { mimeType, data: base64 } },
-              ],
-            },
-          ],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: 'OBJECT',
-              properties: {
-                items: {
-                  type: 'ARRAY',
-                  items: {
-                    type: 'OBJECT',
-                    properties: {
-                      name: { type: 'STRING' },
-                      storage: { type: 'STRING', enum: ['냉장', '냉동', '김치냉장고', '실온'] },
-                      expiryDate: { type: 'STRING' },
-                      store: { type: 'STRING' },
-                      price: { type: 'INTEGER' },
-                      note: { type: 'STRING' },
-                      isEstimated: { type: 'BOOLEAN' },
-                    },
-                    required: ['name', 'storage', 'expiryDate', 'store', 'price', 'note', 'isEstimated'],
-                  },
-                },
-              },
-              required: ['items'],
-            },
-          },
-        };
-
-        const res = await fetchWithBackoff(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-
-        const data = await res.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) throw new Error('인식 결과가 비어 있습니다.');
-
-        const parsed = JSON.parse(rawText);
-        scannedPendingItems = Array.isArray(parsed.items) ? parsed.items : [];
-
-        loadingEl.classList.add('hidden');
-        resultsEl.classList.remove('hidden');
-
-        if (scannedPendingItems.length === 0) {
-          statusEl.textContent = '식재료를 찾지 못했습니다.';
-          resultsEl.innerHTML = `<p class="text-sm text-[#7A6E65] text-center py-4">식재료가 잘 보이도록 다시 촬영하거나 수동으로 추가해 주세요.</p>`;
-          return;
-        }
-
-        statusEl.textContent = `${scannedPendingItems.length}개 인식 완료! 구매처·가격·비고 확인 후 등록하세요.`;
-        bulkBar.classList.remove('hidden');
-        renderAIScanResults();
-        confirmBtn.disabled = false;
-      } catch (err) {
-        loadingEl.classList.add('hidden');
-        resultsEl.classList.remove('hidden');
-        statusEl.textContent = 'AI 사진 인식에 실패했습니다.';
-        resultsEl.innerHTML = `
-          <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-[#C85A53] leading-relaxed">
-            네트워크 상태 또는 API 키 설정을 확인해 주세요.<br/>
-            (외부 웹 호스팅 사용 시 설정에서 무료 Gemini API 키를 입력해야 합니다.)
-          </div>
-        `;
-      }
-    }
-
-    function renderAIScanResults() {
-      const container = document.getElementById('ai-scan-results');
-      container.innerHTML = '';
-
-      scannedPendingItems.forEach((item, idx) => {
-        const priceVal = item.price && Number(item.price) > 0 ? Number(item.price) : '';
-        const row = document.createElement('div');
-        row.className = 'ai-item-row p-3.5 rounded-2xl bg-[#F5F1EB] border border-[#E6DFD5] space-y-2.5';
-        row.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <input type="text" data-ai-name="${idx}" value="${escapeHTML(item.name || '')}" placeholder="재료명"
-              class="flex-1 bg-white border border-[#E6DFD5] rounded-xl px-2.5 py-1.5 text-sm font-semibold text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${item.isEstimated ? 'bg-[#D97706]/15 text-[#B45309]' : 'bg-[#4A6B53]/15 text-[#4A6B53]'} shrink-0">
-              ${item.isEstimated ? '권장 추정' : '표기 인식'}
-            </span>
-            <button type="button" data-ai-del="${idx}" class="p-1 text-[#7A6E65] hover:text-[#C85A53]" title="항목 제외">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input type="text" data-ai-store="${idx}" value="${escapeHTML(item.store || '')}" placeholder="구매처 (예: 이마트, 쿠팡)"
-              class="bg-white border border-[#E6DFD5] rounded-xl px-2.5 py-1.5 text-xs text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
-            <div class="relative">
-              <input type="number" inputmode="numeric" min="0" step="10" data-ai-price="${idx}" value="${priceVal}" placeholder="가격 (원)"
-                class="w-full bg-white border border-[#E6DFD5] rounded-xl pl-2.5 pr-6 py-1.5 text-xs text-[#2E2620] tabular-nums focus:outline-none focus:border-[#8B6B4F]" />
-              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[#7A6E65]">원</span>
-            </div>
-          </div>
-          <div class="grid grid-cols-12 gap-2">
-            <select data-ai-storage="${idx}" class="col-span-5 bg-white border border-[#E6DFD5] rounded-xl px-2 py-1.5 text-xs text-[#2E2620]">
-              <option value="냉장" ${item.storage === '냉장' ? 'selected' : ''}>냉장</option>
-              <option value="냉동" ${item.storage === '냉동' ? 'selected' : ''}>냉동</option>
-              <option value="김치냉장고" ${item.storage === '김치냉장고' ? 'selected' : ''}>김치냉장고</option>
-              <option value="실온" ${item.storage === '실온' ? 'selected' : ''}>실온</option>
-            </select>
-            <input type="date" data-ai-expiry="${idx}" value="${escapeHTML(item.expiryDate || addDaysStr(7))}"
-              class="col-span-7 bg-white border border-[#E6DFD5] rounded-xl px-2.5 py-1.5 text-xs text-[#2E2620]" />
-          </div>
-          <div>
-            <input type="text" data-ai-note="${idx}" value="${escapeHTML(item.note || '')}" placeholder="비고 (수량, 용량, 할인 메모 등)"
-              class="w-full bg-white border border-[#E6DFD5] rounded-xl px-2.5 py-1.5 text-xs text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
-          </div>
-        `;
-
-        row.querySelector(`[data-ai-del="${idx}"]`).addEventListener('click', () => {
-          syncAIScanInputsToState();
-          scannedPendingItems.splice(idx, 1);
-          renderAIScanResults();
-          document.getElementById('ai-scan-confirm').disabled = scannedPendingItems.length === 0;
-        });
-
-        container.appendChild(row);
-      });
-    }
-
-    function closeAIScanModal() {
-      const modal = document.getElementById('ai-scan-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.getElementById('fridge-photo-input').value = '';
-    }
-
-    // -------------------------------------------------------------------------
-    // Google Apps Script 클라우드 동기화 (통합 캘린더 + 냉장고·소비기록 양방향)
+    // Google Apps Script 클라우드 전체 동기화 (일정·냉장고·소비기록·D-Day·메모·설정·AI추천)
     // -------------------------------------------------------------------------
     async function syncFromCloud(showFeedback = false) {
       const gasUrl = (appSettings.gasUrl || '').trim();
@@ -3182,6 +1705,7 @@ ${forceRefresh ? '이전과 겹치지 않는 새로운 아이디어로 다양하
             ? '설정에서 Apps Script URL을 넣으면 기기 간 동기화됩니다.'
             : '날씨를 새로고침했습니다. (일정은 샘플 모드)');
         }
+        autoUpdateDailyRecipeIfNeeded();
         return;
       }
 
@@ -3190,12 +1714,15 @@ ${forceRefresh ? '이전과 겹치지 않는 새로운 아이디어로 다양하
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
+        let settingsChanged = false;
+        let weatherLocChanged = false;
+        let calendarNeedRender = false;
+
         if (Array.isArray(data.calendarEvents)) {
           remoteCalendarEvents = data.calendarEvents;
           isRemoteSynced = true;
           saveJSON(STORAGE_KEYS.CAL_EVENTS, remoteCalendarEvents);
-          renderWeeklySchedule();
-          renderCalendar();
+          calendarNeedRender = true;
         }
         if (Array.isArray(data.fridgeItems)) {
           fridgeItems = data.fridgeItems.map(normalizeFridgeItem).filter(Boolean);
@@ -3207,15 +1734,82 @@ ${forceRefresh ? '이전과 겹치지 않는 새로운 아이디어로 다양하
           saveJSON(STORAGE_KEYS.FRIDGE_HISTORY, fridgeHistory);
           updateFridgeHistoryControls();
         }
+
+        // 기기 간 공유 설정(D-Day, 캘린더 매핑, 날씨 지역, 대시보드 메모, 일일 AI 추천 요리) 반영
+        if (Array.isArray(data.ddays)) {
+          appSettings.ddays = data.ddays;
+          settingsChanged = true;
+          calendarNeedRender = true;
+        }
+        if (data.calendarMapping && typeof data.calendarMapping === 'object') {
+          appSettings.calendarMapping = Object.assign(deepClone(DEFAULT_SETTINGS.calendarMapping), data.calendarMapping);
+          settingsChanged = true;
+          calendarNeedRender = true;
+        }
+        if (data.weatherLocation && typeof data.weatherLocation.lat === 'number' && typeof data.weatherLocation.lon === 'number') {
+          const curLoc = appSettings.weatherLocation || {};
+          if (curLoc.name !== data.weatherLocation.name || curLoc.lat !== data.weatherLocation.lat || curLoc.lon !== data.weatherLocation.lon) {
+            weatherLocChanged = true;
+          }
+          appSettings.weatherLocation = data.weatherLocation;
+          settingsChanged = true;
+        }
+        if (data.calendarMemos && typeof data.calendarMemos === 'object') {
+          calendarMemos = data.calendarMemos;
+          saveJSON(STORAGE_KEYS.MEMOS, calendarMemos);
+          calendarNeedRender = true;
+        }
+        if (data.recipeCache && data.recipeCache.data) {
+          const remoteTs = new Date(data.recipeCache.updatedAt || 0).getTime();
+          const localTs = new Date(recipeCache?.updatedAt || 0).getTime();
+          if (!recipeCache || !recipeCache.data || remoteTs >= localTs) {
+            recipeCache = data.recipeCache;
+            saveJSON(STORAGE_KEYS.RECIPE_CACHE, recipeCache);
+            updateRecipeButtonPreview();
+          }
+        }
+
+        if (settingsChanged) {
+          saveJSON(STORAGE_KEYS.SETTINGS, appSettings);
+          renderDDays();
+        }
+        if (calendarNeedRender) {
+          renderWeeklySchedule();
+          renderCalendar();
+        }
+        if (weatherLocChanged) {
+          fetchWeather(false);
+        }
+
+        // Apps Script 업그레이드 직후 클라우드에 공유 데이터가 아직 없으면 현재 기기 데이터를 초기 업로드
+        const isCloudSharedEmpty =
+          data.ddays === null &&
+          data.calendarMemos === null &&
+          data.weatherLocation === null &&
+          data.calendarMapping === null;
+        if (isCloudSharedEmpty) {
+          pushSharedStateToCloud({
+            ddays: appSettings.ddays || [],
+            calendarMemos: calendarMemos || {},
+            weatherLocation: appSettings.weatherLocation,
+            calendarMapping: appSettings.calendarMapping,
+            recipeCache: recipeCache || null,
+          });
+        }
+
         if (showFeedback) {
           showToast(isFridgeOnlyMode
-            ? '냉장고 목록을 최신으로 동기화했습니다.'
-            : '날씨·일정·냉장고 목록을 동기화했습니다.');
+            ? '냉장고·추천 요리를 최신으로 동기화했습니다.'
+            : '날씨·일정·D-Day·냉장고를 모두 동기화했습니다.');
         }
+
+        // 클라우드 동기화 후 오늘 AI 추천 요리가 아직 없으면 백그라운드 자동 갱신
+        autoUpdateDailyRecipeIfNeeded();
       } catch (err) {
         if (showFeedback) {
           showToast('클라우드 동기화 실패: Apps Script URL을 확인해 주세요.');
         }
+        autoUpdateDailyRecipeIfNeeded();
       }
     }
 
@@ -3238,21 +1832,66 @@ ${forceRefresh ? '이전과 겹치지 않는 새로운 아이디어로 다양하
       }
     }
 
+    async function pushSharedStateToCloud(partialState) {
+      const gasUrl = (appSettings.gasUrl || '').trim();
+      if (!gasUrl || !partialState) return;
+
+      try {
+        await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(Object.assign({ action: 'saveSharedState' }, partialState)),
+        });
+      } catch (err) {
+        // 백그라운드 저장 실패 시 로컬 데이터 유지
+      }
+    }
+
     // =========================================================================
     // 8. 설정 모달 렌더링, Apps Script 코드 복사 및 저장
     // =========================================================================
     const APPS_SCRIPT_TEMPLATE = `// Google Apps Script (script.google.com)에 붙여넣고 '웹 앱(모든 사용자 액세스)'으로 배포하세요.
-// - 아이폰/아이패드 단축어로 네이버·구글·iCloud 일정을 올리면 통합 반환
-// - 냉장고 재료(김치냉장고·구매처·가격·비고 포함) 및 소비 기록(가격 비교/되돌리기) 동기화 지원
+// - 자동 분할 저장(Chunking) 적용: 9KB 용량 제한 없이 수백 개 이상의 일정·냉장고·소비기록·D-Day·메모·AI추천 저장
+// - 기기 간 공유: 통합 일정, 냉장고 재료, 소비 기록, D-Day, 대시보드 메모, 날씨 지역, 캘린더 구분, 일일 AI 추천 요리
+
+function setChunkedProp(props, key, obj) {
+  const str = JSON.stringify(obj);
+  const chunkSize = 7500;
+  const oldCount = Number(props.getProperty(key + '__chunks') || 0);
+  const newCount = Math.ceil(str.length / chunkSize);
+  const toSet = {};
+  toSet[key + '__chunks'] = String(newCount);
+  for (let i = 0; i < newCount; i++) {
+    toSet[key + '__' + i] = str.slice(i * chunkSize, (i + 1) * chunkSize);
+  }
+  props.setProperties(toSet, false);
+  props.deleteProperty(key);
+  for (let i = newCount; i < oldCount; i++) {
+    props.deleteProperty(key + '__' + i);
+  }
+}
+
+function getChunkedProp(props, key) {
+  const countRaw = props.getProperty(key + '__chunks');
+  if (countRaw !== null) {
+    const count = Number(countRaw);
+    let str = '';
+    for (let i = 0; i < count; i++) {
+      str += (props.getProperty(key + '__' + i) || '');
+    }
+    return str ? JSON.parse(str) : null;
+  }
+  const legacy = props.getProperty(key);
+  return legacy ? JSON.parse(legacy) : null;
+}
+
 function doGet(e) {
   const props = PropertiesService.getScriptProperties();
 
   // 1) 아이폰/아이패드 단축어에서 전송된 통합 일정(네이버+구글+iCloud) 우선 사용
-  const syncedCalRaw = props.getProperty('SYNCED_CAL_EVENTS');
-  let events = [];
-  if (syncedCalRaw) {
-    events = JSON.parse(syncedCalRaw);
-  } else {
+  let events = getChunkedProp(props, 'SYNCED_CAL_EVENTS');
+  if (!Array.isArray(events)) {
+    events = [];
     const now = new Date();
     const start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
     const end = new Date(now.getFullYear(), now.getMonth() + 2, 0);
@@ -3267,13 +1906,19 @@ function doGet(e) {
     });
   }
 
-  // 2) 클라우드 저장된 냉장고 재료 및 소비 기록 읽기
-  const fridgeRaw = props.getProperty('FRIDGE_ITEMS');
-  const fridgeItems = fridgeRaw ? JSON.parse(fridgeRaw) : null;
-  const historyRaw = props.getProperty('FRIDGE_HISTORY');
-  const fridgeHistory = historyRaw ? JSON.parse(historyRaw) : null;
+  // 2) 기기 간 공유되는 모든 데이터 반환
+  const payload = {
+    calendarEvents: events,
+    fridgeItems: getChunkedProp(props, 'FRIDGE_ITEMS'),
+    fridgeHistory: getChunkedProp(props, 'FRIDGE_HISTORY'),
+    ddays: getChunkedProp(props, 'SHARED_DDAYS'),
+    calendarMemos: getChunkedProp(props, 'SHARED_MEMOS'),
+    weatherLocation: getChunkedProp(props, 'SHARED_WEATHER_LOC'),
+    calendarMapping: getChunkedProp(props, 'SHARED_CAL_MAPPING'),
+    recipeCache: getChunkedProp(props, 'SHARED_RECIPE_CACHE'),
+  };
 
-  return ContentService.createTextOutput(JSON.stringify({ calendarEvents: events, fridgeItems, fridgeHistory }))
+  return ContentService.createTextOutput(JSON.stringify(payload))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -3299,24 +1944,43 @@ function doPost(e) {
         parsed.push({ date, time: isAllDay ? '' : rawTime, calendarName, title });
       }
     });
-    props.setProperty('SYNCED_CAL_EVENTS', JSON.stringify(parsed));
+    setChunkedProp(props, 'SYNCED_CAL_EVENTS', parsed);
     return ContentService.createTextOutput(JSON.stringify({ ok: true, count: parsed.length }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 
-  // B) JSON 요청 (냉장고 재료·소비 기록 저장 또는 JSON 캘린더 동기화)
+  // B) JSON 요청 (냉장고, 공유 설정·D-Day·메모·AI 추천, 캘린더 동기화)
   try {
     const body = JSON.parse(raw);
     if (body.action === 'saveFridge') {
-      props.setProperty('FRIDGE_ITEMS', JSON.stringify(body.items || []));
+      setChunkedProp(props, 'FRIDGE_ITEMS', body.items || []);
       if (Array.isArray(body.history)) {
-        props.setProperty('FRIDGE_HISTORY', JSON.stringify(body.history.slice(0, 120)));
+        setChunkedProp(props, 'FRIDGE_HISTORY', body.history.slice(0, 120));
+      }
+      return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    if (body.action === 'saveSharedState') {
+      if (Array.isArray(body.ddays)) {
+        setChunkedProp(props, 'SHARED_DDAYS', body.ddays);
+      }
+      if (body.calendarMemos && typeof body.calendarMemos === 'object') {
+        setChunkedProp(props, 'SHARED_MEMOS', body.calendarMemos);
+      }
+      if (body.weatherLocation && typeof body.weatherLocation === 'object') {
+        setChunkedProp(props, 'SHARED_WEATHER_LOC', body.weatherLocation);
+      }
+      if (body.calendarMapping && typeof body.calendarMapping === 'object') {
+        setChunkedProp(props, 'SHARED_CAL_MAPPING', body.calendarMapping);
+      }
+      if (body.recipeCache && typeof body.recipeCache === 'object') {
+        setChunkedProp(props, 'SHARED_RECIPE_CACHE', body.recipeCache);
       }
       return ContentService.createTextOutput(JSON.stringify({ ok: true }))
         .setMimeType(ContentService.MimeType.JSON);
     }
     if (body.action === 'syncCalendar' && Array.isArray(body.events)) {
-      props.setProperty('SYNCED_CAL_EVENTS', JSON.stringify(body.events));
+      setChunkedProp(props, 'SYNCED_CAL_EVENTS', body.events);
       return ContentService.createTextOutput(JSON.stringify({ ok: true, count: body.events.length }))
         .setMimeType(ContentService.MimeType.JSON);
     }
@@ -3386,26 +2050,9 @@ function doPost(e) {
           class="dday-date col-span-4 bg-white border border-[#E6DFD5] rounded-xl px-2 py-2 text-xs focus:outline-none focus:border-[#8B6B4F]" />
         <select class="dday-mode col-span-3 bg-white border border-[#E6DFD5] rounded-xl px-2 py-2 text-xs focus:outline-none focus:border-[#8B6B4F]">
           <option value="countdown" ${item.mode === 'countdown' ? 'selected' : ''}>D-Day</option>
-          <option value="elapsed" ${item.mode === 'elapsed' ? 'selected' : ''}>D+Day</option>
-        </select>
-        <button type="button" class="dday-del col-span-1 flex justify-center text-[#7A6E65] hover:text-[#C85A53]">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      `;
-      row.querySelector('.dday-del').addEventListener('click', () => row.remove());
-      return row;
-    }
-
-    function closeSettingsModal() {
-      const modal = document.getElementById('settings-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveSettingsFromModal() {
+    async function saveSettingsFromModal() {
       const selectedViewMode = document.querySelector('input[name="setting-view-mode"]:checked')?.value || 'full';
+      const prevGasUrl = (appSettings.gasUrl || '').trim();
 
       appSettings.calendarMapping = {
         joint: document.getElementById('input-map-joint').value.trim(),
@@ -3442,9 +2089,22 @@ function doPost(e) {
       renderWeeklySchedule();
       renderCalendar();
       fetchWeather(false);
-      showToast('설정이 저장되었습니다.');
 
-      syncFromCloud(false);
+      const isNewGasUrl = appSettings.gasUrl && appSettings.gasUrl !== prevGasUrl;
+      if (isNewGasUrl) {
+        // 새 기기에서 처음 Apps Script URL을 입력한 경우 클라우드의 기존 데이터를 먼저 불러옴
+        showToast('설정이 저장되었습니다. 클라우드 데이터를 불러옵니다.');
+        await syncFromCloud(false);
+      } else {
+        // 기존 연결된 기기에서 설정/D-Day를 바꾼 경우 클라우드에 업로드해 다른 기기에 전파
+        await pushSharedStateToCloud({
+          ddays: appSettings.ddays,
+          weatherLocation: appSettings.weatherLocation,
+          calendarMapping: appSettings.calendarMapping,
+        });
+        showToast('설정이 저장되고 다른 기기와 동기화되었습니다.');
+        syncFromCloud(false);
+      }
     }
 
     // =========================================================================
@@ -3460,9 +2120,13 @@ function doPost(e) {
       renderWeeklySchedule();
       renderCalendar();
       applyViewMode();
+      updateRecipeButtonPreview();
 
       fetchWeather(false);
-      setInterval(() => fetchWeather(false), 1800000);
+      setInterval(() => {
+        fetchWeather(false);
+        autoUpdateDailyRecipeIfNeeded();
+      }, 1800000);
 
       syncFromCloud(false);
       setInterval(() => {
@@ -3639,15 +2303,17 @@ function doPost(e) {
         }
         selectedDateStr = targetDate;
         saveJSON(STORAGE_KEYS.MEMOS, calendarMemos);
+        pushSharedStateToCloud({ calendarMemos });
         closeMemoModal();
         renderWeeklySchedule();
         renderCalendar();
-        showToast('메모가 저장되었습니다.');
+        showToast('메모가 저장되고 기기 간 동기화되었습니다.');
       });
       document.getElementById('memo-delete-btn').addEventListener('click', () => {
         const targetDate = document.getElementById('memo-date-input').value || selectedDateStr;
         delete calendarMemos[targetDate];
         saveJSON(STORAGE_KEYS.MEMOS, calendarMemos);
+        pushSharedStateToCloud({ calendarMemos });
         closeMemoModal();
         renderWeeklySchedule();
         renderCalendar();
