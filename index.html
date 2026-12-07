@@ -20,10 +20,10 @@
 <body class="bg-[#F5F1EB] text-[#2E2620] font-['Pretendard','Apple_SD_Gothic_Neo',-apple-system,BlinkMacSystemFont,sans-serif] antialiased selection:bg-[#C28E5C]/20 min-h-screen overflow-x-hidden">
 
   <!-- 메인 컨테이너: 아이패드 미니 세로 비율(744x1133)에 최적화 -->
-  <div class="max-w-3xl mx-auto min-h-screen flex flex-col gap-4 p-4 sm:p-6 pb-8">
+  <div class="max-w-3xl mx-auto min-h-screen flex flex-col gap-3.5 p-4 sm:p-5 pb-8">
 
     <!-- ================= 1. 상단 영역: 시계, 날짜, 디데이, 설정 ================= -->
-    <header class="bg-white border border-[#E6DFD5] rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <header class="bg-white border border-[#E6DFD5] rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <!-- 좌측: 실시간 시계 및 날짜 -->
       <div class="flex flex-col">
         <div class="flex items-baseline gap-2">
@@ -31,11 +31,11 @@
           <span id="clock-time" class="text-5xl sm:text-6xl font-bold tracking-tight text-[#2E2620] tabular-nums">00:00</span>
           <span id="clock-sec" class="text-xl sm:text-2xl font-medium text-[#7A6E65] tabular-nums">00</span>
         </div>
-        <p id="date-text" class="text-base sm:text-lg font-medium text-[#7A6E65] mt-1">2026년 12월 7일 월요일</p>
+        <p id="date-text" class="text-sm sm:text-base font-medium text-[#7A6E65] mt-0.5">2026년 12월 7일 월요일</p>
       </div>
 
       <!-- 우측: 디데이 배지 + 액션 버튼 -->
-      <div class="flex flex-col items-start sm:items-end gap-3">
+      <div class="flex flex-col items-start sm:items-end gap-2.5">
         <div class="flex items-center gap-2 self-end">
           <button id="btn-refresh" type="button" title="날씨·일정·냉장고 새로고침"
             class="p-2.5 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#2E2620] border border-[#E6DFD5] flex items-center justify-center">
@@ -60,11 +60,11 @@
     </header>
 
     <!-- ================= 2. 오늘의 생활 날씨 브리핑 카드 ================= -->
-    <section id="weather-section" class="bg-white border border-[#E6DFD5] rounded-3xl p-5 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <section id="weather-section" class="bg-white border border-[#E6DFD5] rounded-3xl p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <!-- 좌측: 현재 기온 및 기본 상태 -->
-        <div class="flex items-center gap-4 min-w-[200px]">
-          <div id="weather-icon" class="w-16 h-16 rounded-2xl bg-[#F5F1EB] border border-[#E6DFD5] flex items-center justify-center text-4xl shrink-0 select-none">
+        <div class="flex items-center gap-3.5 min-w-[195px]">
+          <div id="weather-icon" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#F5F1EB] border border-[#E6DFD5] flex items-center justify-center text-3xl sm:text-4xl shrink-0 select-none">
             ⛅
           </div>
           <div>
@@ -78,7 +78,7 @@
               </span>
             </div>
             <div class="flex items-baseline gap-2 mt-0.5">
-              <span id="weather-temp" class="text-4xl font-bold text-[#2E2620] tabular-nums tracking-tight">--°</span>
+              <span id="weather-temp" class="text-3xl sm:text-4xl font-bold text-[#2E2620] tabular-nums tracking-tight">--°</span>
               <span id="weather-desc" class="text-sm font-semibold text-[#7A6E65]">불러오는 중...</span>
             </div>
             <p id="weather-minmax" class="text-xs text-[#7A6E65] mt-0.5 tabular-nums">
@@ -88,34 +88,34 @@
         </div>
 
         <!-- 우측: 어제 비교 / 우산 / 옷차림 3종 가이드 -->
-        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
           <!-- 어제 대비 기온 비교 -->
-          <div id="weather-compare-card" class="p-3 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5">
-            <span id="weather-compare-icon" class="text-xl shrink-0 select-none">🌡️</span>
+          <div id="weather-compare-card" class="p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5">
+            <span id="weather-compare-icon" class="text-lg shrink-0 select-none">🌡️</span>
             <div class="min-w-0">
               <div class="text-[11px] font-semibold text-[#7A6E65]">어제와 비교</div>
-              <div id="weather-compare-text" class="text-xs sm:text-sm font-bold text-[#2E2620] leading-snug">기온 비교 중...</div>
+              <div id="weather-compare-text" class="text-xs sm:text-[13px] font-bold text-[#2E2620] leading-snug">기온 비교 중...</div>
             </div>
           </div>
 
           <!-- 우산 필요 여부 -->
-          <div id="weather-umbrella-card" class="p-3 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5">
-            <span id="weather-umbrella-icon" class="text-xl shrink-0 select-none">🌂</span>
+          <div id="weather-umbrella-card" class="p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5">
+            <span id="weather-umbrella-icon" class="text-lg shrink-0 select-none">🌂</span>
             <div class="min-w-0">
               <div class="text-[11px] font-semibold text-[#7A6E65]">우산 챙기기</div>
-              <div id="weather-umbrella-text" class="text-xs sm:text-sm font-bold text-[#2E2620] leading-snug">강수 확인 중...</div>
+              <div id="weather-umbrella-text" class="text-xs sm:text-[13px] font-bold text-[#2E2620] leading-snug">강수 확인 중...</div>
             </div>
           </div>
 
           <!-- 옷차림 추천 (전체 가로폭) -->
-          <div id="weather-outfit-card" class="sm:col-span-2 p-3 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5">
-            <span id="weather-outfit-icon" class="text-xl shrink-0 select-none">🧥</span>
+          <div id="weather-outfit-card" class="sm:col-span-2 p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5">
+            <span id="weather-outfit-icon" class="text-lg shrink-0 select-none">🧥</span>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-semibold text-[#8B6B4F]">오늘의 옷차림 가이드</span>
                 <span id="weather-outfit-tag" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#8B6B4F] border border-[#E6DFD5]"></span>
               </div>
-              <div id="weather-outfit-text" class="text-xs sm:text-sm font-bold text-[#2E2620] mt-0.5 leading-snug">
+              <div id="weather-outfit-text" class="text-xs sm:text-[13px] font-bold text-[#2E2620] mt-0.5 leading-snug">
                 어제와 오늘 기온을 분석해 옷차림을 추천해 드립니다.
               </div>
             </div>
@@ -124,30 +124,104 @@
       </div>
     </section>
 
-    <!-- ================= 3. 중단 영역: 월간 달력 + 냉장고 유통기한 관리 ================= -->
-    <main class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1">
+    <!-- ================= 3. 메인 일정 보드: 앞으로 1주일 (공동 · 승원 · 한울) ================= -->
+    <section class="bg-white border border-[#E6DFD5] rounded-3xl p-4 sm:p-5 shadow-sm">
+      <!-- 섹션 헤더 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 class="text-lg sm:text-xl font-bold text-[#2E2620] tracking-tight">오늘 · 앞으로 1주일 일정</h2>
+          <span id="weekly-range-text" class="text-xs font-semibold text-[#8B6B4F] bg-[#F5F1EB] px-2.5 py-1 rounded-xl border border-[#E6DFD5]">
+            12/7(월) ~ 12/13(일)
+          </span>
+          <span id="weekly-sync-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F5F1EB] text-[#7A6E65] border border-[#E6DFD5]">
+            샘플 미리보기
+          </span>
+        </div>
 
-      <!-- 좌측/상단: 월간 달력 카드 (7컬럼) -->
-      <section class="md:col-span-7 bg-white border border-[#E6DFD5] rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+        <!-- 7일 / 14일 보기 전환 -->
+        <div class="inline-flex items-center bg-[#F5F1EB] p-0.5 rounded-xl border border-[#E6DFD5] text-xs font-semibold">
+          <button id="btn-range-7" type="button" class="px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition">7일</button>
+          <button id="btn-range-14" type="button" class="px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition">2주</button>
+        </div>
+      </div>
+
+      <!-- 3단 구분 보드: 공동 일정 / 승원 일정 / 한울 일정 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- 1) 공동 일정 -->
+        <div class="rounded-2xl bg-[#4A6B53]/[0.06] border border-[#4A6B53]/20 p-3 flex flex-col">
+          <div class="flex items-center justify-between gap-1.5 pb-2 mb-2 border-b border-[#4A6B53]/15">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#4A6B53] shrink-0"></span>
+              <h3 class="text-sm font-bold text-[#2E2620] truncate">공동 일정</h3>
+              <span id="weekly-count-joint" class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-[#4A6B53]/15 text-[#4A6B53]">0</span>
+            </div>
+            <button type="button" data-quick-memo-owner="joint" title="공동 일정 메모 추가"
+              class="w-6 h-6 rounded-lg bg-white/90 hover:bg-[#4A6B53] hover:text-white text-[#4A6B53] border border-[#4A6B53]/25 text-xs font-bold flex items-center justify-center transition active:scale-95">
+              +
+            </button>
+          </div>
+          <div id="weekly-list-joint" class="space-y-2 max-h-56 overflow-y-auto pr-0.5">
+            <!-- JS로 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 2) 승원 일정 -->
+        <div class="rounded-2xl bg-[#527A9E]/[0.06] border border-[#527A9E]/20 p-3 flex flex-col">
+          <div class="flex items-center justify-between gap-1.5 pb-2 mb-2 border-b border-[#527A9E]/15">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#527A9E] shrink-0"></span>
+              <h3 class="text-sm font-bold text-[#2E2620] truncate">승원 일정</h3>
+              <span id="weekly-count-mine" class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-[#527A9E]/15 text-[#527A9E]">0</span>
+            </div>
+            <button type="button" data-quick-memo-owner="mine" title="승원 일정 메모 추가"
+              class="w-6 h-6 rounded-lg bg-white/90 hover:bg-[#527A9E] hover:text-white text-[#527A9E] border border-[#527A9E]/25 text-xs font-bold flex items-center justify-center transition active:scale-95">
+              +
+            </button>
+          </div>
+          <div id="weekly-list-mine" class="space-y-2 max-h-56 overflow-y-auto pr-0.5">
+            <!-- JS로 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 3) 한울 일정 -->
+        <div class="rounded-2xl bg-[#C86D67]/[0.06] border border-[#C86D67]/20 p-3 flex flex-col">
+          <div class="flex items-center justify-between gap-1.5 pb-2 mb-2 border-b border-[#C86D67]/15">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#C86D67] shrink-0"></span>
+              <h3 class="text-sm font-bold text-[#2E2620] truncate">한울 일정</h3>
+              <span id="weekly-count-wife" class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-[#C86D67]/15 text-[#C86D67]">0</span>
+            </div>
+            <button type="button" data-quick-memo-owner="wife" title="한울 일정 메모 추가"
+              class="w-6 h-6 rounded-lg bg-white/90 hover:bg-[#C86D67] hover:text-white text-[#C86D67] border border-[#C86D67]/25 text-xs font-bold flex items-center justify-center transition active:scale-95">
+              +
+            </button>
+          </div>
+          <div id="weekly-list-wife" class="space-y-2 max-h-56 overflow-y-auto pr-0.5">
+            <!-- JS로 렌더링 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. 하단 2단 영역: 전체 월간 달력 + 냉장고 재료 ================= -->
+    <main class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 flex-1">
+
+      <!-- 좌측: 전체 월간 달력 (6컬럼) -->
+      <section class="sm:col-span-6 bg-white border border-[#E6DFD5] rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
         <div>
           <!-- 달력 헤더 -->
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <h2 id="calendar-title" class="text-xl font-bold text-[#2E2620] tracking-tight">2026년 12월</h2>
-              <span id="cal-sync-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F5F1EB] text-[#7A6E65] border border-[#E6DFD5]">
-                샘플
-              </span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button id="cal-prev" type="button" class="p-2 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#2E2620]">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 id="calendar-title" class="text-lg font-bold text-[#2E2620] tracking-tight">2026년 12월</h2>
+            <div class="flex items-center gap-1">
+              <button id="cal-prev" type="button" class="p-1.5 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#2E2620]">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
-              <button id="cal-today" type="button" class="px-3 py-1.5 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-sm font-semibold text-[#8B6B4F]">
+              <button id="cal-today" type="button" class="px-2.5 py-1 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-xs font-semibold text-[#8B6B4F]">
                 오늘
               </button>
-              <button id="cal-next" type="button" class="p-2 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#2E2620]">
+              <button id="cal-next" type="button" class="p-1.5 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#2E2620]">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
@@ -155,34 +229,34 @@
             </div>
           </div>
 
-          <!-- 일정 소유자 구분 필터 (전체 / 내 일정 / 아내 일정 / 공동 일정) -->
-          <div id="cal-filter-tabs" class="grid grid-cols-4 gap-1 bg-[#F5F1EB] p-1 rounded-2xl mb-3 text-xs font-semibold">
-            <button type="button" data-cal-filter="all" class="cal-filter-tab py-1.5 rounded-xl bg-white text-[#2E2620] shadow-sm transition">
+          <!-- 일정 소유자 구분 필터 (전체 / 공동 / 승원 / 한울) -->
+          <div id="cal-filter-tabs" class="grid grid-cols-4 gap-1 bg-[#F5F1EB] p-1 rounded-2xl mb-2.5 text-[11px] font-semibold">
+            <button type="button" data-cal-filter="all" class="cal-filter-tab py-1 rounded-xl bg-white text-[#2E2620] shadow-sm transition">
               전체
             </button>
-            <button type="button" data-cal-filter="mine" class="cal-filter-tab py-1.5 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition flex items-center justify-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#527A9E]"></span>
-              <span>내 일정</span>
+            <button type="button" data-cal-filter="joint" class="cal-filter-tab py-1 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition flex items-center justify-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#4A6B53]"></span>
+              <span>공동</span>
             </button>
-            <button type="button" data-cal-filter="wife" class="cal-filter-tab py-1.5 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition flex items-center justify-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#C86D67]"></span>
-              <span>아내 일정</span>
+            <button type="button" data-cal-filter="mine" class="cal-filter-tab py-1 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition flex items-center justify-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#527A9E]"></span>
+              <span>승원</span>
             </button>
-            <button type="button" data-cal-filter="joint" class="cal-filter-tab py-1.5 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition flex items-center justify-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#4A6B53]"></span>
-              <span>공동 일정</span>
+            <button type="button" data-cal-filter="wife" class="cal-filter-tab py-1 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition flex items-center justify-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#C86D67]"></span>
+              <span>한울</span>
             </button>
           </div>
 
           <!-- 요일 헤더 -->
-          <div class="grid grid-cols-7 text-center text-xs sm:text-sm font-semibold mb-1.5">
-            <div class="text-[#C85A53] py-1">일</div>
-            <div class="text-[#7A6E65] py-1">월</div>
-            <div class="text-[#7A6E65] py-1">화</div>
-            <div class="text-[#7A6E65] py-1">수</div>
-            <div class="text-[#7A6E65] py-1">목</div>
-            <div class="text-[#7A6E65] py-1">금</div>
-            <div class="text-[#527A9E] py-1">토</div>
+          <div class="grid grid-cols-7 text-center text-[11px] font-semibold mb-1">
+            <div class="text-[#C85A53] py-0.5">일</div>
+            <div class="text-[#7A6E65] py-0.5">월</div>
+            <div class="text-[#7A6E65] py-0.5">화</div>
+            <div class="text-[#7A6E65] py-0.5">수</div>
+            <div class="text-[#7A6E65] py-0.5">목</div>
+            <div class="text-[#7A6E65] py-0.5">금</div>
+            <div class="text-[#527A9E] py-0.5">토</div>
           </div>
 
           <!-- 날짜 그리드 -->
@@ -191,27 +265,27 @@
           </div>
         </div>
 
-        <!-- 선택된 날짜의 연동 일정 + 로컬 메모 미리보기 -->
-        <div class="mt-4 pt-3 border-t border-[#E6DFD5] flex flex-col gap-2">
+        <!-- 선택된 날짜 상세 일정 미리보기 -->
+        <div class="mt-3 pt-2.5 border-t border-[#E6DFD5] flex flex-col gap-1.5">
           <div class="flex items-center justify-between gap-2">
             <span id="selected-date-label" class="text-xs font-semibold text-[#8B6B4F]">선택된 날짜</span>
-            <button id="btn-open-memo" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/80 active:scale-95 transition text-xs font-semibold text-[#2E2620] border border-[#E6DFD5]">
-              + 메모 추가
+            <button id="btn-open-memo" type="button" class="shrink-0 px-2.5 py-1 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/80 active:scale-95 transition text-[11px] font-semibold text-[#2E2620] border border-[#E6DFD5]">
+              + 메모
             </button>
           </div>
-          <div id="selected-date-events" class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
-            <!-- JS로 내 일정 / 아내 일정 / 공동 일정 / 메모 렌더링 -->
+          <div id="selected-date-events" class="space-y-1.5 max-h-28 overflow-y-auto pr-0.5">
+            <!-- JS로 렌더링 -->
           </div>
         </div>
       </section>
 
-      <!-- 우측/하단: 냉장고 재료 & 유통기한·가격 비교 카드 (5컬럼) -->
-      <section class="md:col-span-5 bg-white border border-[#E6DFD5] rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+      <!-- 우측: 냉장고 재료 & 유통기한·가격 비교 카드 (6컬럼) -->
+      <section class="sm:col-span-6 bg-white border border-[#E6DFD5] rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
         <div class="flex flex-col flex-1 min-h-0">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2 min-w-0">
-              <h2 class="text-xl font-bold text-[#2E2620] tracking-tight truncate">냉장고 재료</h2>
-              <span id="fridge-urgent-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#C85A53]/15 text-[#C85A53] shrink-0">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <h2 class="text-lg font-bold text-[#2E2620] tracking-tight truncate">냉장고 재료</h2>
+              <span id="fridge-urgent-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C85A53]/15 text-[#C85A53] shrink-0">
                 임박 0
               </span>
             </div>
@@ -231,21 +305,21 @@
           </div>
 
           <!-- 보관 구역 필터 탭 -->
-          <div id="fridge-filter-tabs" class="grid grid-cols-4 gap-1 bg-[#F5F1EB] p-1 rounded-2xl mb-3 text-xs font-semibold">
-            <button type="button" data-filter="전체" class="fridge-tab py-1.5 rounded-xl bg-white text-[#2E2620] shadow-sm transition">전체</button>
-            <button type="button" data-filter="냉장" class="fridge-tab py-1.5 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition">냉장</button>
-            <button type="button" data-filter="냉동" class="fridge-tab py-1.5 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition">냉동</button>
-            <button type="button" data-filter="실온" class="fridge-tab py-1.5 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition">실온</button>
+          <div id="fridge-filter-tabs" class="grid grid-cols-4 gap-1 bg-[#F5F1EB] p-1 rounded-2xl mb-2.5 text-[11px] font-semibold">
+            <button type="button" data-filter="전체" class="fridge-tab py-1 rounded-xl bg-white text-[#2E2620] shadow-sm transition">전체</button>
+            <button type="button" data-filter="냉장" class="fridge-tab py-1 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition">냉장</button>
+            <button type="button" data-filter="냉동" class="fridge-tab py-1 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition">냉동</button>
+            <button type="button" data-filter="실온" class="fridge-tab py-1 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition">실온</button>
           </div>
 
           <!-- 냉장고 재료 목록 (유통기한 임박순 자동 정렬) -->
-          <ul id="fridge-list" class="flex-1 space-y-2 overflow-y-auto max-h-96 md:max-h-[410px] pr-1">
+          <ul id="fridge-list" class="flex-1 space-y-2 overflow-y-auto max-h-80 sm:max-h-[340px] pr-0.5">
             <!-- JS로 렌더링 -->
           </ul>
         </div>
 
         <!-- 하단 바: 소비 기록 되돌리기 & 구매처별 가격 비교 -->
-        <div class="mt-3 pt-3 border-t border-[#E6DFD5] flex items-center justify-between gap-2">
+        <div class="mt-3 pt-2.5 border-t border-[#E6DFD5] flex items-center justify-between gap-2">
           <button id="btn-open-fridge-history" type="button"
             class="flex-1 px-3 py-2 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/80 active:scale-95 transition border border-[#E6DFD5] text-xs font-semibold text-[#2E2620] flex items-center justify-center gap-1.5">
             <span>🏷️</span>
@@ -455,24 +529,29 @@
         </button>
       </div>
       <div class="mb-3">
+        <label class="block text-xs font-semibold text-[#7A6E65] mb-1.5">날짜</label>
+        <input id="memo-date-input" type="date"
+          class="w-full bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-sm text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
+      </div>
+      <div class="mb-3">
         <label class="block text-xs font-semibold text-[#7A6E65] mb-1.5">일정 구분</label>
         <div class="grid grid-cols-3 gap-2">
           <label class="cursor-pointer">
+            <input type="radio" name="memo-owner" value="joint" class="peer hidden" checked />
+            <div class="text-center py-2 rounded-xl border border-[#E6DFD5] bg-[#F5F1EB] text-xs font-semibold text-[#7A6E65] peer-checked:bg-[#4A6B53] peer-checked:text-white peer-checked:border-[#4A6B53] transition">
+              공동 일정
+            </div>
+          </label>
+          <label class="cursor-pointer">
             <input type="radio" name="memo-owner" value="mine" class="peer hidden" />
             <div class="text-center py-2 rounded-xl border border-[#E6DFD5] bg-[#F5F1EB] text-xs font-semibold text-[#7A6E65] peer-checked:bg-[#527A9E] peer-checked:text-white peer-checked:border-[#527A9E] transition">
-              내 일정
+              승원 일정
             </div>
           </label>
           <label class="cursor-pointer">
             <input type="radio" name="memo-owner" value="wife" class="peer hidden" />
             <div class="text-center py-2 rounded-xl border border-[#E6DFD5] bg-[#F5F1EB] text-xs font-semibold text-[#7A6E65] peer-checked:bg-[#C86D67] peer-checked:text-white peer-checked:border-[#C86D67] transition">
-              아내 일정
-            </div>
-          </label>
-          <label class="cursor-pointer">
-            <input type="radio" name="memo-owner" value="joint" class="peer hidden" checked />
-            <div class="text-center py-2 rounded-xl border border-[#E6DFD5] bg-[#F5F1EB] text-xs font-semibold text-[#7A6E65] peer-checked:bg-[#4A6B53] peer-checked:text-white peer-checked:border-[#4A6B53] transition">
-              공동 일정
+              한울 일정
             </div>
           </label>
         </div>
@@ -516,24 +595,8 @@
           <div>
             <h4 class="text-sm font-bold text-[#8B6B4F] uppercase tracking-wider">일정 구분 (캘린더 이름 매핑)</h4>
             <p class="text-[11px] text-[#7A6E65] mt-1 leading-relaxed">
-              아이폰·네이버·구글 캘린더 이름을 쉼표(,)로 구분해 적어두면 대시보드에서 자동으로 3가지 색상으로 분류합니다.
+              아이폰·네이버·구글 캘린더 이름을 쉼표(,)로 구분해 적어두면 공동·승원·한울 일정으로 자동 분류됩니다.
             </p>
-          </div>
-          <div>
-            <label class="flex items-center gap-1.5 text-xs font-semibold text-[#527A9E] mb-1">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#527A9E]"></span>
-              내 일정 (승원) 캘린더명
-            </label>
-            <input id="input-map-mine" type="text"
-              class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs text-[#2E2620] focus:outline-none focus:border-[#527A9E]" />
-          </div>
-          <div>
-            <label class="flex items-center gap-1.5 text-xs font-semibold text-[#C86D67] mb-1">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#C86D67]"></span>
-              아내 일정 (한울) 캘린더명
-            </label>
-            <input id="input-map-wife" type="text"
-              class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs text-[#2E2620] focus:outline-none focus:border-[#C86D67]" />
           </div>
           <div>
             <label class="flex items-center gap-1.5 text-xs font-semibold text-[#4A6B53] mb-1">
@@ -542,6 +605,22 @@
             </label>
             <input id="input-map-joint" type="text"
               class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs text-[#2E2620] focus:outline-none focus:border-[#4A6B53]" />
+          </div>
+          <div>
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-[#527A9E] mb-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#527A9E]"></span>
+              승원 일정 캘린더명
+            </label>
+            <input id="input-map-mine" type="text"
+              class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs text-[#2E2620] focus:outline-none focus:border-[#527A9E]" />
+          </div>
+          <div>
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-[#C86D67] mb-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#C86D67]"></span>
+              한울 일정 캘린더명
+            </label>
+            <input id="input-map-wife" type="text"
+              class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs text-[#2E2620] focus:outline-none focus:border-[#C86D67]" />
           </div>
         </div>
 
@@ -660,7 +739,8 @@
      * 아이패드 미니 홈 대시보드 메인 스크립트
      * - 시계 및 기념일 디데이 표시
      * - 생활 날씨 브리핑 (Open-Meteo: 어제 대비 기온 비교 + 우산 여부 + 옷차림 추천 + 미세먼지)
-     * - 캘린더 일정 구분 (내 일정 / 아내 일정 / 공동 일정) + 단축어·구글 캘린더 통합 동기화
+     * - 앞으로 1주일(7일/2주) 일정 보드: 공동 일정 / 승원 일정 / 한울 일정 3단 분리 뷰
+     * - 전체 월간 달력 유지 + 단축어·구글 캘린더 통합 동기화
      * - 냉장고 재료 & 유통기한·가격 비교 관리 (Gemini Vision 사진 AI 자동 인식 + 구매처/가격/비고 + 소비 되돌리기)
      */
 
@@ -675,6 +755,9 @@
       CAL_EVENTS: 'home_dash_cal_events_v2',
     };
 
+    const WEEKDAYS_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+    const WEEKDAYS_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
+
     const todayBase = new Date();
     function addDaysStr(days) {
       const d = new Date(todayBase);
@@ -686,29 +769,41 @@
     }
 
     const OWNER_STYLES = {
-      mine: {
-        label: '내 일정',
-        dotClass: 'bg-[#527A9E]',
-        dotOnTodayClass: 'bg-sky-200',
-        badgeClass: 'bg-[#527A9E] text-white',
-        rowBgClass: 'bg-[#527A9E]/10 border border-[#527A9E]/20',
-        timeClass: 'text-[#527A9E]',
-      },
-      wife: {
-        label: '아내 일정',
-        dotClass: 'bg-[#C86D67]',
-        dotOnTodayClass: 'bg-rose-200',
-        badgeClass: 'bg-[#C86D67] text-white',
-        rowBgClass: 'bg-[#C86D67]/10 border border-[#C86D67]/20',
-        timeClass: 'text-[#C86D67]',
-      },
       joint: {
         label: '공동 일정',
+        shortLabel: '공동',
         dotClass: 'bg-[#4A6B53]',
         dotOnTodayClass: 'bg-emerald-200',
         badgeClass: 'bg-[#4A6B53] text-white',
+        softBadgeClass: 'bg-[#4A6B53]/15 text-[#4A6B53]',
         rowBgClass: 'bg-[#4A6B53]/10 border border-[#4A6B53]/20',
+        todayCardClass: 'bg-white border border-[#4A6B53]/45 shadow-sm',
+        normalCardClass: 'bg-white/85 border border-[#E6DFD5] hover:border-[#4A6B53]/40',
         timeClass: 'text-[#4A6B53]',
+      },
+      mine: {
+        label: '승원 일정',
+        shortLabel: '승원',
+        dotClass: 'bg-[#527A9E]',
+        dotOnTodayClass: 'bg-sky-200',
+        badgeClass: 'bg-[#527A9E] text-white',
+        softBadgeClass: 'bg-[#527A9E]/15 text-[#527A9E]',
+        rowBgClass: 'bg-[#527A9E]/10 border border-[#527A9E]/20',
+        todayCardClass: 'bg-white border border-[#527A9E]/45 shadow-sm',
+        normalCardClass: 'bg-white/85 border border-[#E6DFD5] hover:border-[#527A9E]/40',
+        timeClass: 'text-[#527A9E]',
+      },
+      wife: {
+        label: '한울 일정',
+        shortLabel: '한울',
+        dotClass: 'bg-[#C86D67]',
+        dotOnTodayClass: 'bg-rose-200',
+        badgeClass: 'bg-[#C86D67] text-white',
+        softBadgeClass: 'bg-[#C86D67]/15 text-[#C86D67]',
+        rowBgClass: 'bg-[#C86D67]/10 border border-[#C86D67]/20',
+        todayCardClass: 'bg-white border border-[#C86D67]/45 shadow-sm',
+        normalCardClass: 'bg-white/85 border border-[#E6DFD5] hover:border-[#C86D67]/40',
+        timeClass: 'text-[#C86D67]',
       },
     };
 
@@ -731,15 +826,17 @@
       ],
     };
 
-    // 연동 전 미리보기용 샘플 일정
+    // 연동 전 미리보기용 샘플 일정 (오늘~이번 주 7일 중심)
     const SAMPLE_CAL_EVENTS = [
       { date: addDaysStr(0), time: '14:00', title: '연구실 주간 미팅', calendarName: '연구실_iCloud' },
       { date: addDaysStr(0), time: '19:00', title: '필라테스', calendarName: '한울 일정' },
       { date: addDaysStr(0), time: '20:30', title: '주말 장보기 리스트 정리', calendarName: '💕' },
-      { date: addDaysStr(2), time: '10:30', title: '외부 미팅', calendarName: '승원 일정' },
+      { date: addDaysStr(1), time: '10:30', title: '외부 세미나 발표', calendarName: '승원 일정' },
       { date: addDaysStr(2), time: '18:30', title: '양가 저녁 식사', calendarName: '가족' },
+      { date: addDaysStr(3), time: '13:00', title: '치과 정기검진', calendarName: '한울 일정' },
       { date: addDaysStr(4), time: '', title: '결혼기념일 레스토랑 예약', calendarName: '👫가족기념일' },
-      { date: addDaysStr(5), time: '13:00', title: '치과 정기검진', calendarName: '한울 일정' },
+      { date: addDaysStr(5), time: '11:00', title: '차량 엔진오일 교체', calendarName: '승원 일정' },
+      { date: addDaysStr(6), time: '15:00', title: '친구 브런치 모임', calendarName: '한울 일정' },
     ];
 
     const DEFAULT_FRIDGE = [
@@ -777,7 +874,6 @@
       }
     }
 
-    // 기존 저장 데이터(quantity -> note 등) 호환성 정규화
     function normalizeFridgeItem(item) {
       if (!item) return null;
       const rawPrice = item.price !== undefined && item.price !== null && item.price !== ''
@@ -810,14 +906,15 @@
     let remoteCalendarEvents = loadJSON(STORAGE_KEYS.CAL_EVENTS, []);
     let isRemoteSynced = Boolean((appSettings.gasUrl || '').trim() && remoteCalendarEvents.length > 0);
 
-    // 달력 및 냉장고 상태
+    // 달력, 주간 일정 및 냉장고 상태
     const nowInit = new Date();
     let viewYear = nowInit.getFullYear();
     let viewMonth = nowInit.getMonth();
     let selectedDateStr = formatDateKey(nowInit);
+    let weeklyRangeDays = 7; // 7일 또는 14일
     let currentCalendarFilter = 'all';
     let currentFridgeFilter = '전체';
-    let currentHistoryTab = 'consumed'; // 'consumed' | 'compare'
+    let currentHistoryTab = 'consumed';
     let lastConsumedItemId = null;
     let scannedPendingItems = [];
     let toastTimer = null;
@@ -828,6 +925,15 @@
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
       const d = String(dateObj.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
+    }
+
+    function parseDateKey(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatShortDateLabel(dateObj) {
+      return `${dateObj.getMonth() + 1}/${dateObj.getDate()}(${WEEKDAYS_SHORT[dateObj.getDay()]})`;
     }
 
     function formatPrice(price) {
@@ -868,7 +974,6 @@
     // =========================================================================
     // 2. 실시간 시계 및 날짜 표시
     // =========================================================================
-    const WEEKDAYS = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
     let lastDateKey = formatDateKey(new Date());
 
     function updateClock() {
@@ -886,13 +991,14 @@
       const y = now.getFullYear();
       const m = now.getMonth() + 1;
       const d = now.getDate();
-      const w = WEEKDAYS[now.getDay()];
+      const w = WEEKDAYS_FULL[now.getDay()];
       document.getElementById('date-text').textContent = `${y}년 ${m}월 ${d}일 ${w}`;
 
       const currentKey = formatDateKey(now);
       if (currentKey !== lastDateKey) {
         lastDateKey = currentKey;
         renderDDays();
+        renderWeeklySchedule();
         renderCalendar();
         renderFridgeList();
         fetchWeather(false);
@@ -906,8 +1012,7 @@
       if (!dateStr) return 'D-Day';
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const target = new Date(y, m - 1, d);
+      const target = parseDateKey(dateStr);
       target.setHours(0, 0, 0, 0);
 
       const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
@@ -927,7 +1032,7 @@
       (appSettings.ddays || []).forEach((item) => {
         const label = calcDDayText(item.date, item.mode);
         const badge = document.createElement('div');
-        badge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-[#F5F1EB] border border-[#E6DFD5] text-sm';
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-2xl bg-[#F5F1EB] border border-[#E6DFD5] text-xs sm:text-sm';
         badge.innerHTML = `
           <span class="font-medium text-[#7A6E65]">${escapeHTML(item.title)}</span>
           <span class="font-bold text-[#8B6B4F]">${label}</span>
@@ -966,8 +1071,7 @@
     }
 
     function shiftDateString(yyyyMmDd, deltaDays) {
-      const [y, m, d] = yyyyMmDd.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
+      const dt = parseDateKey(yyyyMmDd);
       dt.setDate(dt.getDate() + deltaDays);
       return formatDateKey(dt);
     }
@@ -1026,23 +1130,23 @@
         const roundedDiffMax = Math.round(diffMax);
 
         if (diffNow <= -2.5) {
-          compareCard.className = 'p-3 rounded-2xl bg-[#527A9E]/12 border border-[#527A9E]/30 flex items-center gap-2.5';
+          compareCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/12 border border-[#527A9E]/30 flex items-center gap-2.5';
           compareIcon.textContent = '🥶';
           compareText.textContent = `어제 이 시간보다 ${absDiffNow}° 낮아요 (확실히 추움)`;
         } else if (diffNow <= -1.0) {
-          compareCard.className = 'p-3 rounded-2xl bg-[#527A9E]/10 border border-[#527A9E]/25 flex items-center gap-2.5';
+          compareCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/10 border border-[#527A9E]/25 flex items-center gap-2.5';
           compareIcon.textContent = '📉';
           compareText.textContent = `어제보다 ${absDiffNow}° 쌀쌀해요`;
         } else if (diffNow >= 2.5) {
-          compareCard.className = 'p-3 rounded-2xl bg-[#C85A53]/10 border border-[#C85A53]/25 flex items-center gap-2.5';
+          compareCard.className = 'p-2.5 rounded-2xl bg-[#C85A53]/10 border border-[#C85A53]/25 flex items-center gap-2.5';
           compareIcon.textContent = '☀️';
           compareText.textContent = `어제 이 시간보다 ${absDiffNow}° 높아요 (한결 포근)`;
         } else if (diffNow >= 1.0) {
-          compareCard.className = 'p-3 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
+          compareCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
           compareIcon.textContent = '📈';
           compareText.textContent = `어제보다 ${absDiffNow}° 따뜻해요`;
         } else {
-          compareCard.className = 'p-3 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5';
+          compareCard.className = 'p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5';
           compareIcon.textContent = '🌡️';
           if (Math.abs(roundedDiffMax) >= 2) {
             compareText.textContent = `지금은 비슷, 낮엔 어제보다 ${roundedDiffMax > 0 ? `+${roundedDiffMax}°` : `${roundedDiffMax}°`}`;
@@ -1079,20 +1183,20 @@
         const umbrellaText = document.getElementById('weather-umbrella-text');
 
         if (curMeta.isWet || (current.precipitation || 0) > 0) {
-          umbrellaCard.className = 'p-3 rounded-2xl bg-[#527A9E]/15 border border-[#527A9E]/35 flex items-center gap-2.5';
+          umbrellaCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/15 border border-[#527A9E]/35 flex items-center gap-2.5';
           umbrellaIcon.textContent = '☔';
           umbrellaText.textContent = `우산 필수! 지금 ${curMeta.label} 내리는 중`;
         } else if (maxRainProb >= 60) {
-          umbrellaCard.className = 'p-3 rounded-2xl bg-[#527A9E]/15 border border-[#527A9E]/35 flex items-center gap-2.5';
+          umbrellaCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/15 border border-[#527A9E]/35 flex items-center gap-2.5';
           umbrellaIcon.textContent = '☔';
           const timeNote = firstWetHour !== null ? `${firstWetHour}시경 ${wetType} · ` : '';
           umbrellaText.textContent = `우산 꼭 챙기세요 (${timeNote}강수 ${maxRainProb}%)`;
         } else if (maxRainProb >= 30 || firstWetHour !== null) {
-          umbrellaCard.className = 'p-3 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
+          umbrellaCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
           umbrellaIcon.textContent = '🌂';
           umbrellaText.textContent = `접이식 우산 추천 (강수확률 ${maxRainProb}%)`;
         } else {
-          umbrellaCard.className = 'p-3 rounded-2xl bg-[#4A6B53]/10 border border-[#4A6B53]/25 flex items-center gap-2.5';
+          umbrellaCard.className = 'p-2.5 rounded-2xl bg-[#4A6B53]/10 border border-[#4A6B53]/25 flex items-center gap-2.5';
           umbrellaIcon.textContent = '☀️';
           umbrellaText.textContent = '우산 필요 없어요 (비·눈 소식 없음)';
         }
@@ -1176,7 +1280,7 @@
     }
 
     // =========================================================================
-    // 5. 월간 달력 및 일정 구분 (내 일정 / 아내 일정 / 공동 일정)
+    // 5. 일정 분류 및 주간 일정 보드 (공동 · 승원 · 한울) + 전체 월간 달력
     // =========================================================================
     function parseMappingList(str) {
       return String(str || '')
@@ -1257,16 +1361,111 @@
       return result;
     }
 
+    // 앞으로 1주일(7일 또는 14일) 일정을 공동 / 승원 / 한울 별로 렌더링
+    function renderWeeklySchedule() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const endDate = new Date(today);
+      endDate.setDate(endDate.getDate() + weeklyRangeDays - 1);
+
+      document.getElementById('weekly-range-text').textContent =
+        `${formatShortDateLabel(today)} ~ ${formatShortDateLabel(endDate)}`;
+
+      const syncBadge = document.getElementById('weekly-sync-badge');
+      if ((appSettings.gasUrl || '').trim()) {
+        syncBadge.textContent = isRemoteSynced ? '연동됨' : '연동 대기';
+        syncBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#4A6B53]/15 text-[#4A6B53] border border-[#4A6B53]/30';
+      } else {
+        syncBadge.textContent = '샘플 미리보기';
+        syncBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F5F1EB] text-[#7A6E65] border border-[#E6DFD5]';
+      }
+
+      const buckets = { joint: [], mine: [], wife: [] };
+
+      for (let offset = 0; offset < weeklyRangeDays; offset++) {
+        const dt = new Date(today);
+        dt.setDate(today.getDate() + offset);
+        const key = formatDateKey(dt);
+        const dayEvents = getAllEventsForDate(key, 'all');
+
+        dayEvents.forEach((ev) => {
+          if (buckets[ev.owner]) {
+            buckets[ev.owner].push({
+              ...ev,
+              offset,
+              dateObj: dt,
+            });
+          }
+        });
+      }
+
+      ['joint', 'mine', 'wife'].forEach((ownerKey) => {
+        const listEl = document.getElementById(`weekly-list-${ownerKey}`);
+        const countEl = document.getElementById(`weekly-count-${ownerKey}`);
+        const items = buckets[ownerKey];
+        const st = OWNER_STYLES[ownerKey];
+
+        countEl.textContent = String(items.length);
+        listEl.innerHTML = '';
+
+        if (items.length === 0) {
+          listEl.innerHTML = `
+            <div class="py-5 text-center text-xs text-[#7A6E65]">
+              예정된 일정이 없어요
+            </div>
+          `;
+          return;
+        }
+
+        items.forEach((ev) => {
+          const isToday = ev.offset === 0;
+          const isTomorrow = ev.offset === 1;
+          const dateBadgeLabel = isToday
+            ? '오늘'
+            : isTomorrow
+              ? `내일(${WEEKDAYS_SHORT[ev.dateObj.getDay()]})`
+              : formatShortDateLabel(ev.dateObj);
+
+          const dateBadgeCls = isToday
+            ? st.badgeClass
+            : isTomorrow
+              ? st.softBadgeClass
+              : 'bg-[#F5F1EB] text-[#7A6E65] border border-[#E6DFD5]';
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `w-full text-left p-2.5 rounded-xl transition active:scale-[0.98] ${isToday ? st.todayCardClass : st.normalCardClass}`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-1.5 mb-1">
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${dateBadgeCls}">${dateBadgeLabel}</span>
+              <span class="text-[11px] font-semibold tabular-nums ${ev.time ? st.timeClass : 'text-[#7A6E65]'}">
+                ${ev.time ? escapeHTML(ev.time) : '종일'}
+              </span>
+            </div>
+            <div class="text-xs sm:text-[13px] font-bold text-[#2E2620] leading-snug break-keep">
+              ${escapeHTML(ev.title)}
+            </div>
+            ${ev.isLocalMemo ? `<div class="text-[10px] text-[#8B6B4F] mt-0.5">📝 대시보드 메모</div>` : ''}
+          `;
+
+          card.addEventListener('click', () => {
+            selectedDateStr = ev.date;
+            viewYear = ev.dateObj.getFullYear();
+            viewMonth = ev.dateObj.getMonth();
+            renderCalendar();
+            if (ev.isLocalMemo) {
+              openMemoModal(ev.date, ev.owner);
+            }
+          });
+
+          listEl.appendChild(card);
+        });
+      });
+    }
+
+    // 전체 월간 달력 렌더링
     function renderCalendar() {
       document.getElementById('calendar-title').textContent = `${viewYear}년 ${viewMonth + 1}월`;
-      const calBadge = document.getElementById('cal-sync-badge');
-      if ((appSettings.gasUrl || '').trim()) {
-        calBadge.textContent = isRemoteSynced ? '연동됨' : '연동 대기';
-        calBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#4A6B53]/15 text-[#4A6B53] border border-[#4A6B53]/30';
-      } else {
-        calBadge.textContent = '샘플 미리보기';
-        calBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F5F1EB] text-[#7A6E65] border border-[#E6DFD5]';
-      }
 
       const grid = document.getElementById('calendar-grid');
       grid.innerHTML = '';
@@ -1277,7 +1476,7 @@
 
       for (let i = 0; i < firstDay; i++) {
         const empty = document.createElement('div');
-        empty.className = 'h-11 sm:h-12';
+        empty.className = 'h-9 sm:h-10';
         grid.appendChild(empty);
       }
 
@@ -1290,9 +1489,9 @@
 
         const dayEvents = getAllEventsForDate(key, currentCalendarFilter);
         const ownersPresent = [];
+        if (dayEvents.some((e) => e.owner === 'joint')) ownersPresent.push('joint');
         if (dayEvents.some((e) => e.owner === 'mine')) ownersPresent.push('mine');
         if (dayEvents.some((e) => e.owner === 'wife')) ownersPresent.push('wife');
-        if (dayEvents.some((e) => e.owner === 'joint')) ownersPresent.push('joint');
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -1317,10 +1516,10 @@
           })
           .join('');
 
-        btn.className = `relative h-11 sm:h-12 rounded-2xl flex flex-col items-center justify-center text-sm sm:text-base transition active:scale-95 ${bgStyle} ${textColor}`;
+        btn.className = `relative h-9 sm:h-10 rounded-xl flex flex-col items-center justify-center text-xs sm:text-sm transition active:scale-95 ${bgStyle} ${textColor}`;
         btn.innerHTML = `
           <span class="-mt-1">${day}</span>
-          ${dotsHtml ? `<div class="flex gap-1 absolute bottom-1.5">${dotsHtml}</div>` : ''}
+          ${dotsHtml ? `<div class="flex gap-0.5 absolute bottom-1">${dotsHtml}</div>` : ''}
         `;
 
         btn.addEventListener('click', () => {
@@ -1340,54 +1539,61 @@
       const container = document.getElementById('selected-date-events');
       const [y, m, d] = selectedDateStr.split('-');
       const filterSuffix = currentCalendarFilter === 'all' ? '' : ` · ${OWNER_STYLES[currentCalendarFilter].label}`;
-      label.textContent = `${y}년 ${Number(m)}월 ${Number(d)}일 일정${filterSuffix}`;
+      label.textContent = `${Number(m)}월 ${Number(d)}일 일정${filterSuffix}`;
 
       const events = getAllEventsForDate(selectedDateStr, currentCalendarFilter);
       container.innerHTML = '';
 
       if (events.length === 0) {
-        container.innerHTML = `<p class="text-sm text-[#7A6E65] py-1">등록된 일정이 없습니다.</p>`;
+        container.innerHTML = `<p class="text-xs text-[#7A6E65] py-1">등록된 일정이 없습니다.</p>`;
         return;
       }
 
       events.forEach((ev) => {
         const st = OWNER_STYLES[ev.owner] || OWNER_STYLES.joint;
         const row = document.createElement('div');
-        row.className = `flex items-center justify-between gap-2 text-sm px-3 py-2 rounded-2xl ${st.rowBgClass}`;
+        row.className = `flex items-center justify-between gap-2 text-xs px-2.5 py-1.5 rounded-xl ${st.rowBgClass}`;
 
         row.innerHTML = `
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 ${st.badgeClass}">${st.label}</span>
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0 ${st.badgeClass}">${st.shortLabel}</span>
             ${ev.time
-              ? `<span class="text-xs font-bold tabular-nums shrink-0 ${st.timeClass}">${escapeHTML(ev.time)}</span>`
-              : `<span class="text-[11px] font-semibold text-[#7A6E65] shrink-0">종일</span>`
+              ? `<span class="text-[11px] font-bold tabular-nums shrink-0 ${st.timeClass}">${escapeHTML(ev.time)}</span>`
+              : `<span class="text-[10px] font-semibold text-[#7A6E65] shrink-0">종일</span>`
             }
             <span class="font-semibold text-[#2E2620] truncate">${escapeHTML(ev.title)}</span>
           </div>
-          ${ev.calendarName ? `<span class="text-[10px] font-medium text-[#7A6E65] shrink-0 hidden sm:inline">${escapeHTML(ev.calendarName)}</span>` : ''}
         `;
 
         if (ev.isLocalMemo) {
           row.classList.add('cursor-pointer', 'hover:opacity-85');
-          row.addEventListener('click', openMemoModal);
+          row.addEventListener('click', () => openMemoModal(selectedDateStr, ev.owner));
         }
 
         container.appendChild(row);
       });
     }
 
-    function openMemoModal() {
-      const modal = document.getElementById('memo-modal');
-      const [y, m, d] = selectedDateStr.split('-');
+    function loadMemoFieldsForDate(dateKey, fallbackOwner = null) {
+      const [y, m, d] = dateKey.split('-');
       document.getElementById('memo-modal-title').textContent = `${y}년 ${Number(m)}월 ${Number(d)}일 메모`;
 
-      const existing = calendarMemos[selectedDateStr];
+      const existing = calendarMemos[dateKey];
       const memoText = typeof existing === 'string' ? existing : (existing?.text || '');
-      const memoOwner = typeof existing === 'object' && existing?.owner ? existing.owner : 'joint';
+      const memoOwner = (typeof existing === 'object' && existing?.owner)
+        ? existing.owner
+        : (fallbackOwner || 'joint');
 
       document.getElementById('memo-textarea').value = memoText;
       const radio = document.querySelector(`input[name="memo-owner"][value="${memoOwner}"]`);
       if (radio) radio.checked = true;
+    }
+
+    function openMemoModal(dateKey = selectedDateStr, presetOwner = null) {
+      const modal = document.getElementById('memo-modal');
+      const targetDate = dateKey || formatDateKey(new Date());
+      document.getElementById('memo-date-input').value = targetDate;
+      loadMemoFieldsForDate(targetDate, presetOwner);
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1406,8 +1612,7 @@
       if (!expiryStr) return 999;
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const [y, m, d] = expiryStr.split('-').map(Number);
-      const target = new Date(y, m - 1, d);
+      const target = parseDateKey(expiryStr);
       target.setHours(0, 0, 0, 0);
       return Math.round((target - today) / (1000 * 60 * 60 * 24));
     }
@@ -1519,31 +1724,31 @@
         const priceStr = formatPrice(item.price);
         const purchaseParts = [item.store, priceStr].filter(Boolean);
         const purchaseBadgeHtml = purchaseParts.length > 0
-          ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-white border border-[#E6DFD5] text-[#8B6B4F] max-w-full truncate">🏷️ ${escapeHTML(purchaseParts.join(' · '))}</span>`
+          ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-lg bg-white border border-[#E6DFD5] text-[#8B6B4F] max-w-full truncate">🏷️ ${escapeHTML(purchaseParts.join(' · '))}</span>`
           : '';
         const noteHtml = item.note
           ? `<span class="text-[11px] text-[#7A6E65] truncate">${escapeHTML(item.note)}</span>`
           : '';
 
         const li = document.createElement('li');
-        li.className = 'flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-[#F5F1EB]/75 border border-[#E6DFD5]/90 hover:border-[#8B6B4F]/45 transition';
+        li.className = 'flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-[#F5F1EB]/75 border border-[#E6DFD5]/90 hover:border-[#8B6B4F]/45 transition';
 
         li.innerHTML = `
-          <button type="button" class="fridge-edit-trigger flex-1 min-w-0 text-left flex items-start gap-2.5">
-            <span class="text-lg shrink-0 select-none mt-0.5">${storageIcon}</span>
-            <div class="min-w-0 flex-1 space-y-1">
+          <button type="button" class="fridge-edit-trigger flex-1 min-w-0 text-left flex items-start gap-2">
+            <span class="text-base shrink-0 select-none mt-0.5">${storageIcon}</span>
+            <div class="min-w-0 flex-1 space-y-0.5">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-sm font-bold text-[#2E2620] truncate">${escapeHTML(item.name)}</span>
+                <span class="text-xs sm:text-sm font-bold text-[#2E2620] truncate">${escapeHTML(item.name)}</span>
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-lg shrink-0 ${badgeClass}">${badgeText}</span>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${purchaseBadgeHtml}
-                <span class="text-[11px] text-[#7A6E65] shrink-0">${escapeHTML(item.storage)} · ~${escapeHTML(item.expiryDate)}</span>
+                <span class="text-[10px] text-[#7A6E65] shrink-0">${escapeHTML(item.storage)} · ~${escapeHTML(item.expiryDate)}</span>
               </div>
               ${noteHtml ? `<div class="flex items-center gap-1 text-[11px] text-[#7A6E65]"><span class="shrink-0">📝</span>${noteHtml}</div>` : ''}
             </div>
           </button>
-          <button type="button" class="fridge-done-btn shrink-0 px-2.5 py-2 rounded-xl bg-white hover:bg-[#4A6B53] hover:text-white hover:border-[#4A6B53] active:scale-95 transition border border-[#D4C8B8] text-[#4A6B53] shadow-sm flex flex-col items-center justify-center gap-0.5 min-w-[48px]" title="소비 완료 (실수 시 되돌리기 가능)">
+          <button type="button" class="fridge-done-btn shrink-0 px-2 py-1.5 rounded-xl bg-white hover:bg-[#4A6B53] hover:text-white hover:border-[#4A6B53] active:scale-95 transition border border-[#D4C8B8] text-[#4A6B53] shadow-sm flex flex-col items-center justify-center gap-0.5 min-w-[44px]" title="소비 완료 (실수 시 되돌리기 가능)">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
@@ -1683,7 +1888,6 @@
           body.appendChild(row);
         });
       } else {
-        // 가격 비교 탭: 현재 냉장고 + 과거 소비 기록 통합
         const combined = [
           ...fridgeItems.map((i) => ({ ...i, statusLabel: '보유중' })),
           ...fridgeHistory.map((i) => ({ ...i, statusLabel: '소비완료' })),
@@ -1701,7 +1905,6 @@
           return;
         }
 
-        // 가격이 있는 항목 우선, 가격 오름차순 정렬 (가격 비교 목적)
         combined.sort((a, b) => {
           const ap = a.price || Number.MAX_SAFE_INTEGER;
           const bp = b.price || Number.MAX_SAFE_INTEGER;
@@ -2017,6 +2220,7 @@
           remoteCalendarEvents = data.calendarEvents;
           isRemoteSynced = true;
           saveJSON(STORAGE_KEYS.CAL_EVENTS, remoteCalendarEvents);
+          renderWeeklySchedule();
           renderCalendar();
         }
         if (Array.isArray(data.fridgeItems)) {
@@ -2164,9 +2368,9 @@ function doPost(e) {
 
     function openSettingsModal() {
       const mapping = appSettings.calendarMapping || DEFAULT_SETTINGS.calendarMapping;
+      document.getElementById('input-map-joint').value = mapping.joint || '';
       document.getElementById('input-map-mine').value = mapping.mine || '';
       document.getElementById('input-map-wife').value = mapping.wife || '';
-      document.getElementById('input-map-joint').value = mapping.joint || '';
 
       const loc = appSettings.weatherLocation || DEFAULT_SETTINGS.weatherLocation;
       document.getElementById('select-weather-preset').value = '';
@@ -2222,9 +2426,9 @@ function doPost(e) {
 
     function saveSettingsFromModal() {
       appSettings.calendarMapping = {
+        joint: document.getElementById('input-map-joint').value.trim(),
         mine: document.getElementById('input-map-mine').value.trim(),
         wife: document.getElementById('input-map-wife').value.trim(),
-        joint: document.getElementById('input-map-joint').value.trim(),
       };
 
       const wName = document.getElementById('input-weather-name').value.trim() || '내 위치';
@@ -2251,6 +2455,7 @@ function doPost(e) {
       saveJSON(STORAGE_KEYS.SETTINGS, appSettings);
       closeSettingsModal();
       renderDDays();
+      renderWeeklySchedule();
       renderCalendar();
       fetchWeather(false);
       showToast('설정이 저장되었습니다.');
@@ -2275,6 +2480,7 @@ function doPost(e) {
       setInterval(updateClock, 1000);
 
       renderDDays();
+      renderWeeklySchedule();
       renderCalendar();
       renderFridgeList();
 
@@ -2301,6 +2507,28 @@ function doPost(e) {
       document.getElementById('btn-refresh').addEventListener('click', () => {
         fetchWeather(false);
         syncFromCloud(true);
+      });
+
+      // 주간 일정 7일 / 2주 전환 및 각 카테고리별 빠른 메모 추가
+      const btnRange7 = document.getElementById('btn-range-7');
+      const btnRange14 = document.getElementById('btn-range-14');
+      btnRange7.addEventListener('click', () => {
+        weeklyRangeDays = 7;
+        btnRange7.className = 'px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
+        btnRange14.className = 'px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
+        renderWeeklySchedule();
+      });
+      btnRange14.addEventListener('click', () => {
+        weeklyRangeDays = 14;
+        btnRange14.className = 'px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
+        btnRange7.className = 'px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
+        renderWeeklySchedule();
+      });
+
+      document.querySelectorAll('[data-quick-memo-owner]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openMemoModal(formatDateKey(new Date()), btn.dataset.quickMemoOwner);
+        });
       });
 
       // 날씨 지역 프리셋 및 현재 위치 찾기
@@ -2340,9 +2568,9 @@ function doPost(e) {
         tab.addEventListener('click', () => {
           currentCalendarFilter = tab.dataset.calFilter;
           document.querySelectorAll('.cal-filter-tab').forEach((t) => {
-            t.className = 'cal-filter-tab py-1.5 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition flex items-center justify-center gap-1.5';
+            t.className = 'cal-filter-tab py-1 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition flex items-center justify-center gap-1';
           });
-          tab.className = 'cal-filter-tab py-1.5 rounded-xl bg-white text-[#2E2620] shadow-sm transition flex items-center justify-center gap-1.5';
+          tab.className = 'cal-filter-tab py-1 rounded-xl bg-white text-[#2E2620] shadow-sm transition flex items-center justify-center gap-1';
           renderCalendar();
         });
       });
@@ -2367,26 +2595,34 @@ function doPost(e) {
       });
 
       // 달력 메모 모달 이벤트
-      document.getElementById('btn-open-memo').addEventListener('click', openMemoModal);
+      document.getElementById('btn-open-memo').addEventListener('click', () => openMemoModal(selectedDateStr));
       document.getElementById('memo-modal-close').addEventListener('click', closeMemoModal);
       document.getElementById('memo-cancel-btn').addEventListener('click', closeMemoModal);
+      document.getElementById('memo-date-input').addEventListener('change', (e) => {
+        if (e.target.value) loadMemoFieldsForDate(e.target.value);
+      });
       document.getElementById('memo-save-btn').addEventListener('click', () => {
+        const targetDate = document.getElementById('memo-date-input').value || selectedDateStr;
         const text = document.getElementById('memo-textarea').value.trim();
         const owner = document.querySelector('input[name="memo-owner"]:checked')?.value || 'joint';
         if (text) {
-          calendarMemos[selectedDateStr] = { text, owner };
+          calendarMemos[targetDate] = { text, owner };
         } else {
-          delete calendarMemos[selectedDateStr];
+          delete calendarMemos[targetDate];
         }
+        selectedDateStr = targetDate;
         saveJSON(STORAGE_KEYS.MEMOS, calendarMemos);
         closeMemoModal();
+        renderWeeklySchedule();
         renderCalendar();
         showToast('메모가 저장되었습니다.');
       });
       document.getElementById('memo-delete-btn').addEventListener('click', () => {
-        delete calendarMemos[selectedDateStr];
+        const targetDate = document.getElementById('memo-date-input').value || selectedDateStr;
+        delete calendarMemos[targetDate];
         saveJSON(STORAGE_KEYS.MEMOS, calendarMemos);
         closeMemoModal();
+        renderWeeklySchedule();
         renderCalendar();
         showToast('메모가 삭제되었습니다.');
       });
@@ -2396,9 +2632,9 @@ function doPost(e) {
         tab.addEventListener('click', () => {
           currentFridgeFilter = tab.dataset.filter;
           document.querySelectorAll('.fridge-tab').forEach((t) => {
-            t.className = 'fridge-tab py-1.5 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition';
+            t.className = 'fridge-tab py-1 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition';
           });
-          tab.className = 'fridge-tab py-1.5 rounded-xl bg-white text-[#2E2620] shadow-sm transition';
+          tab.className = 'fridge-tab py-1 rounded-xl bg-white text-[#2E2620] shadow-sm transition';
           renderFridgeList();
         });
       });
