@@ -3767,6 +3767,7 @@ ${ingredientsSummary}
             updatedAt: new Date().toISOString(),
           };
           saveJSON(STORAGE_KEYS.RECIPE_CACHE, recipeCache);
+          hintEl.textContent = 'AI 호출 오류: ' + (err && err.message ? err.message : err);
           if (!silent || isModalOpen) {
             loadingEl.classList.add('hidden');
             hintEl.textContent = 'AI 호출 오류: ' + (err && err.message ? err.message : err);
