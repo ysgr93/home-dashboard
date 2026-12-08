@@ -16,45 +16,65 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* iOS Safari input[type="date"] 가로 넘침 방지 */
+    input[type="date"] {
+      -webkit-appearance: none;
+      appearance: none;
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
+      display: block;
+    }
+    /* 터치 영역 자르기(Crop) 드래그 시 화면 스크롤 간섭 방지 */
+    #crop-stage-wrap {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
 </head>
 <body class="bg-[#F5F1EB] text-[#2E2620] font-['Pretendard','Apple_SD_Gothic_Neo',-apple-system,BlinkMacSystemFont,sans-serif] antialiased selection:bg-[#C28E5C]/20 min-h-screen overflow-x-hidden">
 
-  <!-- 메인 컨테이너: 아이패드 미니 세로 비율(744x1133) 및 휴대폰 냉장고 전용 모드 공용 -->
+  <!-- 메인 컨테이너: 사용자가 켠 모듈에 맞춰 자동 배치 -->
   <div id="app-container" class="max-w-3xl mx-auto min-h-screen flex flex-col gap-3.5 p-4 sm:p-5 pb-8">
 
-    <!-- ================= 0. 휴대폰 냉장고 전용 모드 헤더 ================= -->
-    <header id="fridge-mobile-header" class="hidden bg-white border border-[#E6DFD5] rounded-3xl px-4 py-3.5 shadow-sm items-center justify-between gap-2">
+    <!-- ================= 0. 미니 상단 바 (시계/헤더 모듈이 꺼져 있을 때 자동 표시) ================= -->
+    <header id="compact-topbar" class="hidden bg-white border border-[#E6DFD5] rounded-3xl px-4 py-3 shadow-sm items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-[#F5F1EB] border border-[#E6DFD5] flex items-center justify-center text-xl shrink-0 select-none">
-          🧊
+        <div id="compact-topbar-icon" class="w-9 h-9 rounded-2xl bg-[#F5F1EB] border border-[#E6DFD5] flex items-center justify-center text-lg shrink-0 select-none">
+          🏠
         </div>
         <div class="min-w-0">
-          <h1 class="text-base font-bold text-[#2E2620] tracking-tight truncate">우리집 냉장고</h1>
-          <p id="fridge-mobile-summary" class="text-[11px] font-medium text-[#7A6E65] truncate">보유 0개</p>
+          <h1 id="compact-topbar-title" class="text-base font-bold text-[#2E2620] tracking-tight truncate">우리집 대시보드</h1>
+          <p id="compact-topbar-subtitle" class="text-[11px] font-medium text-[#7A6E65] truncate">선택한 모듈 표시 중</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-fridge-mode-refresh" type="button" title="냉장고 목록 동기화"
+        <button id="btn-compact-modules" type="button" title="화면 모듈 켜기/끄기"
+          class="px-2.5 py-2 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#8B6B4F] border border-[#E6DFD5] text-xs font-bold flex items-center gap-1">
+          <span>🧩</span>
+          <span>모듈</span>
+        </button>
+        <button id="btn-compact-refresh" type="button" title="동기화 새로고침"
           class="p-2 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#2E2620] border border-[#E6DFD5]">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
         </button>
-        <button id="btn-fridge-mode-settings" type="button" title="설정"
+        <button id="btn-compact-settings" type="button" title="설정"
           class="p-2 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#2E2620] border border-[#E6DFD5]">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         </button>
-        <button id="btn-exit-fridge-mode" type="button" title="전체 대시보드 보기"
-          class="px-2.5 py-2 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#8B6B4F] border border-[#E6DFD5] text-xs font-bold">
-          전체
-        </button>
       </div>
     </header>
 
-    <!-- ================= 1. 상단 영역: 시계, 날짜, 디데이, 설정 ================= -->
+    <!-- ================= 1. 상단 영역: 시계, 날짜, 디데이, 모듈/설정 ================= -->
     <header id="dashboard-header" class="bg-white border border-[#E6DFD5] rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <!-- 좌측: 실시간 시계 및 날짜 -->
       <div class="flex flex-col">
@@ -69,10 +89,10 @@
       <!-- 우측: 디데이 배지 + 액션 버튼 -->
       <div class="flex flex-col items-start sm:items-end gap-2.5">
         <div class="flex items-center gap-2 self-end">
-          <button id="btn-enter-fridge-mode" type="button" title="휴대폰 냉장고 전용 모드로 전환"
-            class="px-3 py-2.5 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#8B6B4F] border border-[#E6DFD5] flex items-center gap-1 text-xs font-bold">
-            <span>📱</span>
-            <span>냉장고 전용</span>
+          <button id="btn-open-modules" type="button" title="표시할 모듈 켜기/끄기"
+            class="px-3 py-2.5 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#8B6B4F] border border-[#E6DFD5] flex items-center gap-1.5 text-xs font-bold">
+            <span>🧩</span>
+            <span>화면 모듈</span>
           </button>
           <button id="btn-refresh" type="button" title="날씨·일정·냉장고 새로고침"
             class="p-2.5 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition text-[#2E2620] border border-[#E6DFD5] flex items-center justify-center">
@@ -89,7 +109,7 @@
           </button>
         </div>
 
-        <!-- 디데이 배지 리스트 + 일정에서 D-Day 선택 버튼 -->
+        <!-- 디데이 배지 리스트(임박순 자동 정렬) + 일정에서 D-Day 선택 버튼 -->
         <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
           <div id="dday-container" class="flex flex-wrap gap-1.5 sm:justify-end">
             <!-- JS로 렌더링 -->
@@ -168,12 +188,12 @@
       </div>
     </section>
 
-    <!-- ================= 3. 메인 일정 보드: 앞으로 1주일 (공동 · 승원 · 한울) ================= -->
+    <!-- ================= 3. 메인 일정 보드: 오늘 · 내일 · 모레 · 이번주 직관 타임라인 ================= -->
     <section id="weekly-section" class="bg-white border border-[#E6DFD5] rounded-3xl p-4 sm:p-5 shadow-sm">
       <!-- 섹션 헤더 -->
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2 flex-wrap">
-          <h2 class="text-lg sm:text-xl font-bold text-[#2E2620] tracking-tight">오늘 · 앞으로 1주일 일정</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-[#2E2620] tracking-tight">오늘 · 다가오는 일정</h2>
           <span id="weekly-range-text" class="text-xs font-semibold text-[#8B6B4F] bg-[#F5F1EB] px-2.5 py-1 rounded-xl border border-[#E6DFD5]">
             -
           </span>
@@ -182,68 +202,50 @@
           </span>
         </div>
 
-        <!-- 7일 / 14일 보기 전환 -->
-        <div class="inline-flex items-center bg-[#F5F1EB] p-0.5 rounded-xl border border-[#E6DFD5] text-xs font-semibold">
-          <button id="btn-range-7" type="button" class="px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition">7일</button>
-          <button id="btn-range-14" type="button" class="px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition">2주</button>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <!-- 7일 / 2주 전환 -->
+          <div class="inline-flex items-center bg-[#F5F1EB] p-0.5 rounded-xl border border-[#E6DFD5] text-xs font-semibold">
+            <button id="btn-range-7" type="button" class="px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition">7일</button>
+            <button id="btn-range-14" type="button" class="px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition">2주</button>
+          </div>
+          <!-- 날짜순 / 사람별 보기 전환 -->
+          <div class="inline-flex items-center bg-[#F5F1EB] p-0.5 rounded-xl border border-[#E6DFD5] text-xs font-semibold">
+            <button id="btn-weekly-view-timeline" type="button" class="px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition">날짜순</button>
+            <button id="btn-weekly-view-owner" type="button" class="px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition">사람별</button>
+          </div>
+          <!-- 빠른 메모 추가 -->
+          <button id="btn-weekly-quick-memo" type="button" title="일정 메모 빠르게 추가"
+            class="px-2.5 py-1.5 rounded-xl bg-[#8B6B4F] hover:bg-[#2E2620] active:scale-95 transition text-white text-xs font-bold">
+            + 메모
+          </button>
         </div>
       </div>
 
-      <!-- 3단 구분 보드: 공동 일정 / 승원 일정 / 한울 일정 -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <!-- 1) 공동 일정 -->
-        <div class="rounded-2xl bg-[#4A6B53]/[0.06] border border-[#4A6B53]/20 p-3 flex flex-col">
-          <div class="flex items-center justify-between gap-1.5 pb-2 mb-2 border-b border-[#4A6B53]/15">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#4A6B53] shrink-0"></span>
-              <h3 class="text-sm font-bold text-[#2E2620] truncate">공동 일정</h3>
-              <span id="weekly-count-joint" class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-[#4A6B53]/15 text-[#4A6B53]">0</span>
-            </div>
-            <button type="button" data-quick-memo-owner="joint" title="공동 일정 메모 추가"
-              class="w-6 h-6 rounded-lg bg-white/90 hover:bg-[#4A6B53] hover:text-white text-[#4A6B53] border border-[#4A6B53]/25 text-xs font-bold flex items-center justify-center transition active:scale-95">
-              +
-            </button>
-          </div>
-          <div id="weekly-list-joint" class="space-y-2 max-h-56 overflow-y-auto pr-0.5">
-            <!-- JS로 렌더링 -->
-          </div>
-        </div>
+      <!-- 사람 필터 칩 (날짜순 타임라인에서 원하는 사람만 쏙 골라보기) -->
+      <div id="weekly-owner-filters" class="flex items-center gap-1.5 flex-wrap mb-3 text-xs font-semibold">
+        <button type="button" data-weekly-filter="all" class="weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#2E2620] text-white transition">
+          전체
+        </button>
+        <button type="button" data-weekly-filter="joint" class="weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#F5F1EB] text-[#4A6B53] border border-[#4A6B53]/25 hover:bg-[#4A6B53]/10 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#4A6B53]"></span>
+          <span>공동</span>
+          <span id="weekly-chip-count-joint" class="opacity-80 tabular-nums">0</span>
+        </button>
+        <button type="button" data-weekly-filter="mine" class="weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#F5F1EB] text-[#527A9E] border border-[#527A9E]/25 hover:bg-[#527A9E]/10 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#527A9E]"></span>
+          <span>승원</span>
+          <span id="weekly-chip-count-mine" class="opacity-80 tabular-nums">0</span>
+        </button>
+        <button type="button" data-weekly-filter="wife" class="weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#F5F1EB] text-[#C86D67] border border-[#C86D67]/25 hover:bg-[#C86D67]/10 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#C86D67]"></span>
+          <span>한울</span>
+          <span id="weekly-chip-count-wife" class="opacity-80 tabular-nums">0</span>
+        </button>
+      </div>
 
-        <!-- 2) 승원 일정 -->
-        <div class="rounded-2xl bg-[#527A9E]/[0.06] border border-[#527A9E]/20 p-3 flex flex-col">
-          <div class="flex items-center justify-between gap-1.5 pb-2 mb-2 border-b border-[#527A9E]/15">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#527A9E] shrink-0"></span>
-              <h3 class="text-sm font-bold text-[#2E2620] truncate">승원 일정</h3>
-              <span id="weekly-count-mine" class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-[#527A9E]/15 text-[#527A9E]">0</span>
-            </div>
-            <button type="button" data-quick-memo-owner="mine" title="승원 일정 메모 추가"
-              class="w-6 h-6 rounded-lg bg-white/90 hover:bg-[#527A9E] hover:text-white text-[#527A9E] border border-[#527A9E]/25 text-xs font-bold flex items-center justify-center transition active:scale-95">
-              +
-            </button>
-          </div>
-          <div id="weekly-list-mine" class="space-y-2 max-h-56 overflow-y-auto pr-0.5">
-            <!-- JS로 렌더링 -->
-          </div>
-        </div>
-
-        <!-- 3) 한울 일정 -->
-        <div class="rounded-2xl bg-[#C86D67]/[0.06] border border-[#C86D67]/20 p-3 flex flex-col">
-          <div class="flex items-center justify-between gap-1.5 pb-2 mb-2 border-b border-[#C86D67]/15">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#C86D67] shrink-0"></span>
-              <h3 class="text-sm font-bold text-[#2E2620] truncate">한울 일정</h3>
-              <span id="weekly-count-wife" class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-[#C86D67]/15 text-[#C86D67]">0</span>
-            </div>
-            <button type="button" data-quick-memo-owner="wife" title="한울 일정 메모 추가"
-              class="w-6 h-6 rounded-lg bg-white/90 hover:bg-[#C86D67] hover:text-white text-[#C86D67] border border-[#C86D67]/25 text-xs font-bold flex items-center justify-center transition active:scale-95">
-              +
-            </button>
-          </div>
-          <div id="weekly-list-wife" class="space-y-2 max-h-56 overflow-y-auto pr-0.5">
-            <!-- JS로 렌더링 -->
-          </div>
-        </div>
+      <!-- 직관 일정 렌더링 컨테이너 (오늘·내일·모레·N일 뒤 타임라인 또는 사람별 3단 보드) -->
+      <div id="weekly-board-container" class="space-y-2.5">
+        <!-- JS로 렌더링 -->
       </div>
     </section>
 
@@ -357,9 +359,9 @@
             <button type="button" data-filter="실온" class="fridge-tab py-1 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition truncate">실온</button>
           </div>
 
-          <!-- 휴대폰 전용 모드 빠른 검색창 -->
+          <!-- 빠른 재료 검색창 (냉장고 단독 모드 등에서 자동 표시) -->
           <div id="fridge-search-wrap" class="hidden mb-2.5">
-            <input id="fridge-search-input" type="search" placeholder="재료명·구매처·비고 빠른 검색 (장볼 때 확인용)"
+            <input id="fridge-search-input" type="search" placeholder="재료명·비고 빠른 검색 (장볼 때 확인용)"
               class="w-full bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-[#2E2620] placeholder:text-[#7A6E65]/70 focus:outline-none focus:border-[#8B6B4F]" />
           </div>
 
@@ -404,6 +406,104 @@
       </section>
     </main>
 
+    <!-- ================= 5. 선택 모듈: 장보기 가격 비교 · 가계부 준비 보드 ================= -->
+    <section id="ledger-section" class="hidden bg-white border border-[#E6DFD5] rounded-3xl p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg sm:text-xl font-bold text-[#2E2620] tracking-tight">장보기 가격 비교 · 가계부</h2>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#8B6B4F]/12 text-[#8B6B4F]">영수증 데이터 연동</span>
+        </div>
+        <button id="btn-export-ledger-csv" type="button"
+          class="px-3 py-1.5 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/80 active:scale-95 transition border border-[#E6DFD5] text-xs font-semibold text-[#2E2620]">
+          📥 엑셀(CSV) 내보내기
+        </button>
+      </div>
+
+      <!-- 이번 달 장보기 요약 카드 3종 -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="p-3 rounded-2xl bg-[#F5F1EB]/80 border border-[#E6DFD5]">
+          <div class="text-[11px] font-semibold text-[#7A6E65]">이번 달 식재료 지출</div>
+          <div id="ledger-month-total" class="text-base sm:text-lg font-bold text-[#8B6B4F] tabular-nums mt-0.5">0원</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-[#F5F1EB]/80 border border-[#E6DFD5]">
+          <div class="text-[11px] font-semibold text-[#7A6E65]">기록된 품목 수</div>
+          <div id="ledger-item-count" class="text-base sm:text-lg font-bold text-[#2E2620] tabular-nums mt-0.5">0건</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-[#F5F1EB]/80 border border-[#E6DFD5]">
+          <div class="text-[11px] font-semibold text-[#7A6E65]">최다 이용 구매처</div>
+          <div id="ledger-top-store" class="text-sm sm:text-base font-bold text-[#4A6B53] truncate mt-1">-</div>
+        </div>
+      </div>
+
+      <!-- 가격 비교 검색 -->
+      <div class="flex items-center gap-2">
+        <input id="ledger-search-input" type="search" placeholder="품목명이나 구매처로 최저가 비교 (예: 우유, 계란, 코스트코)"
+          class="flex-1 bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl px-4 py-2.5 text-sm text-[#2E2620] placeholder:text-[#7A6E65]/70 focus:outline-none focus:border-[#8B6B4F]" />
+      </div>
+
+      <!-- 가격 비교 리스트 -->
+      <div id="ledger-list" class="space-y-2 max-h-80 overflow-y-auto pr-0.5">
+        <!-- JS로 렌더링 -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= 화면 모듈 켜기/끄기 모달 ================= -->
+  <div id="module-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2E2620]/45 backdrop-blur-sm p-4">
+    <div class="bg-white border border-[#E6DFD5] rounded-3xl w-full max-w-md max-h-[88vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-[#E6DFD5] bg-[#F5F1EB]/60">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-[#2E2620]">화면 모듈 커스텀</h3>
+          <p class="text-[11px] text-[#7A6E65] mt-0.5">이 기기에 보여줄 카드만 자유롭게 켜고 끌 수 있어요.</p>
+        </div>
+        <button id="module-modal-close" type="button" class="p-1.5 rounded-xl hover:bg-[#E6DFD5]/60 text-[#7A6E65]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- 원터치 프리셋 -->
+        <div>
+          <div class="text-[11px] font-bold text-[#8B6B4F] uppercase tracking-wider mb-2">빠른 조합 프리셋</div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+            <button type="button" data-module-preset="all" class="px-3 py-2 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 border border-[#E6DFD5] text-[#2E2620] text-left transition active:scale-95">
+              🖥️ 아이패드 기본 전체
+            </button>
+            <button type="button" data-module-preset="fridge" class="px-3 py-2 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 border border-[#E6DFD5] text-[#2E2620] text-left transition active:scale-95">
+              🧊 휴대폰 냉장고 전용
+            </button>
+            <button type="button" data-module-preset="morning" class="px-3 py-2 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 border border-[#E6DFD5] text-[#2E2620] text-left transition active:scale-95">
+              🌤️ 아침 브리핑 (날씨·일정)
+            </button>
+            <button type="button" data-module-preset="shopping" class="px-3 py-2 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 border border-[#E6DFD5] text-[#2E2620] text-left transition active:scale-95">
+              🏷️ 장보기 (냉장고+가격비교)
+            </button>
+          </div>
+        </div>
+
+        <!-- 개별 모듈 토글 스위치 -->
+        <div class="space-y-2">
+          <div class="text-[11px] font-bold text-[#8B6B4F] uppercase tracking-wider">개별 모듈 선택</div>
+          <div id="module-toggle-list" class="space-y-2">
+            <!-- JS로 렌더링 -->
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-4 border-t border-[#E6DFD5] bg-[#F5F1EB]/60 flex items-center justify-between gap-2">
+        <button id="btn-copy-module-url" type="button"
+          class="px-3.5 py-2.5 rounded-2xl bg-white border border-[#E6DFD5] hover:bg-[#F5F1EB] text-xs font-bold text-[#8B6B4F] transition active:scale-95">
+          🔗 이 조합 주소 복사
+        </button>
+        <button id="module-modal-done" type="button"
+          class="px-5 py-2.5 rounded-2xl bg-[#8B6B4F] hover:bg-[#2E2620] text-white text-xs font-bold transition active:scale-95">
+          적용 완료
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- ================= 냉장고 추천 요리 & 소비기한 임박 재료 활용 모달 ================= -->
@@ -532,41 +632,41 @@
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-[#7A6E65] mb-1.5">구매처 (가격 비교용)</label>
-            <input id="fridge-input-store" type="text" placeholder="예: 코스트코, 쿠팡, 이마트"
-              class="w-full bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl px-3.5 py-2.5 text-sm text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
+          <div class="min-w-0">
+            <label class="block text-xs font-semibold text-[#7A6E65] mb-1.5">구매처 (가계부·가격비교용)</label>
+            <input id="fridge-input-store" type="text" placeholder="예: 코스트코, 쿠팡"
+              class="w-full min-w-0 bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl px-3.5 py-2.5 text-sm text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs font-semibold text-[#7A6E65] mb-1.5">가격 (원)</label>
             <div class="relative">
               <input id="fridge-input-price" type="number" inputmode="numeric" min="0" step="10" placeholder="예: 2980"
-                class="w-full bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl pl-3.5 pr-8 py-2.5 text-sm text-[#2E2620] tabular-nums focus:outline-none focus:border-[#8B6B4F]" />
+                class="w-full min-w-0 bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl pl-3.5 pr-8 py-2.5 text-sm text-[#2E2620] tabular-nums focus:outline-none focus:border-[#8B6B4F]" />
               <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#7A6E65]">원</span>
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs font-semibold text-[#7A6E65] mb-1.5">보관 위치</label>
             <select id="fridge-input-storage"
-              class="w-full bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl px-3.5 py-2.5 text-sm text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]">
+              class="w-full min-w-0 bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl px-3.5 py-2.5 text-sm text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]">
               <option value="냉장">냉장</option>
               <option value="냉동">냉동</option>
               <option value="김치냉장고">김치냉장고</option>
               <option value="실온">실온</option>
             </select>
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs font-semibold text-[#7A6E65] mb-1.5">비고 (수량 · 용량 · 메모)</label>
-            <input id="fridge-input-note" type="text" placeholder="예: 1팩 / 900ml, 할인구매"
-              class="w-full bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl px-3.5 py-2.5 text-sm text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
+            <input id="fridge-input-note" type="text" placeholder="예: 1팩 / 900ml"
+              class="w-full min-w-0 bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl px-3.5 py-2.5 text-sm text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
           </div>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
+        <div class="min-w-0 overflow-hidden">
+          <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
             <label class="block text-xs font-semibold text-[#7A6E65]">소비기한 (유통기한) *</label>
             <div class="flex gap-1">
               <button type="button" data-add-days="3" class="quick-date-btn px-2 py-0.5 rounded-lg bg-[#F5F1EB] text-[11px] font-semibold text-[#8B6B4F] hover:bg-[#E6DFD5]">+3일</button>
@@ -575,8 +675,10 @@
               <button type="button" data-add-days="30" class="quick-date-btn px-2 py-0.5 rounded-lg bg-[#F5F1EB] text-[11px] font-semibold text-[#8B6B4F] hover:bg-[#E6DFD5]">+1달</button>
             </div>
           </div>
-          <input id="fridge-input-expiry" type="date" required
-            class="w-full bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl px-4 py-2.5 text-sm text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
+          <div class="w-full max-w-full overflow-hidden rounded-2xl border border-[#E6DFD5] bg-[#F5F1EB]">
+            <input id="fridge-input-expiry" type="date" required
+              class="w-full min-w-0 max-w-full bg-transparent px-4 py-2.5 text-sm text-[#2E2620] focus:outline-none" />
+          </div>
         </div>
 
         <div class="flex justify-end gap-2 pt-2">
@@ -591,13 +693,13 @@
     </div>
   </div>
 
-  <!-- ================= AI 사진 인식 결과 확인 모달 ================= -->
-  <div id="ai-scan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2E2620]/50 backdrop-blur-sm p-4">
-    <div class="bg-white border border-[#E6DFD5] rounded-3xl w-full max-w-lg max-h-[88vh] flex flex-col shadow-xl overflow-hidden">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-[#E6DFD5] bg-[#F5F1EB]/60">
+  <!-- ================= AI 사진 인식 (1단계: 영역 자르기 -> 2단계: 인식 결과 확인) 모달 ================= -->
+  <div id="ai-scan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2E2620]/50 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white border border-[#E6DFD5] rounded-3xl w-full max-w-lg max-h-[92vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[#E6DFD5] bg-[#F5F1EB]/60">
         <div class="flex items-center gap-2">
           <span class="text-lg">✨</span>
-          <h3 class="text-base sm:text-lg font-bold text-[#2E2620]">AI 식재료 사진 인식</h3>
+          <h3 id="ai-scan-modal-title" class="text-base sm:text-lg font-bold text-[#2E2620]">AI 식재료 사진 인식</h3>
         </div>
         <button id="ai-scan-close" type="button" class="p-1.5 rounded-xl hover:bg-[#E6DFD5]/60 text-[#7A6E65]">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -606,13 +708,67 @@
         </button>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4">
+      <!-- 1단계: 인식할 영역 자르기 & 해상도(속도) 선택 -->
+      <div id="ai-crop-stage" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <p class="text-xs text-[#7A6E65] leading-snug">
+            영수증 품목란이나 제품명 등 <strong class="text-[#2E2620]">필요한 영역만</strong> 맞추면 인식 속도와 정확도가 올라갑니다.
+          </p>
+        </div>
+
+        <!-- 인터랙티브 자르기 캔버스 영역 -->
+        <div id="crop-stage-wrap" class="relative w-full bg-[#2E2620]/90 rounded-2xl overflow-hidden flex items-center justify-center min-h-[220px] max-h-[46vh]">
+          <div id="crop-image-box" class="relative inline-block max-w-full max-h-[46vh] select-none">
+            <img id="crop-source-img" src="" alt="자르기 대상 사진" class="block max-w-full max-h-[46vh] object-contain pointer-events-none select-none" draggable="false" />
+            <!-- 선택 영역 박스 -->
+            <div id="crop-selection" class="absolute border-2 border-white shadow-[0_0_0_9999px_rgba(0,0,0,0.52)] cursor-move">
+              <!-- 가이드 격자 -->
+              <div class="absolute inset-0 grid grid-cols-3 grid-rows-3 pointer-events-none opacity-35">
+                <div class="border-r border-b border-white/70"></div>
+                <div class="border-r border-b border-white/70"></div>
+                <div class="border-b border-white/70"></div>
+                <div class="border-r border-b border-white/70"></div>
+                <div class="border-r border-b border-white/70"></div>
+                <div class="border-b border-white/70"></div>
+                <div class="border-r border-white/70"></div>
+                <div class="border-r border-white/70"></div>
+                <div></div>
+              </div>
+              <!-- 4개 모서리 리사이즈 핸들 (터치하기 쉽게 충분한 크기) -->
+              <div data-handle="nw" class="crop-handle absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full bg-white border-2 border-[#8B6B4F] shadow cursor-nwse-resize"></div>
+              <div data-handle="ne" class="crop-handle absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-white border-2 border-[#8B6B4F] shadow cursor-nesw-resize"></div>
+              <div data-handle="sw" class="crop-handle absolute -bottom-2.5 -left-2.5 w-6 h-6 rounded-full bg-white border-2 border-[#8B6B4F] shadow cursor-nesw-resize"></div>
+              <div data-handle="se" class="crop-handle absolute -bottom-2.5 -right-2.5 w-6 h-6 rounded-full bg-white border-2 border-[#8B6B4F] shadow cursor-nwse-resize"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 빠른 영역 프리셋 & 속도(해상도) 옵션 -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 text-xs font-semibold">
+            <button id="btn-crop-full" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5] border border-[#E6DFD5] text-[#2E2620] transition">전체</button>
+            <button id="btn-crop-receipt" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5] border border-[#E6DFD5] text-[#2E2620] transition">영수증 중앙</button>
+            <button id="btn-crop-center" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#F5F1EB] hover:bg-[#E6DFD5] border border-[#E6DFD5] text-[#2E2620] transition">제품 중앙</button>
+          </div>
+          <div class="inline-flex items-center bg-[#F5F1EB] p-0.5 rounded-xl border border-[#E6DFD5] text-[11px] font-semibold">
+            <button id="btn-crop-quality-fast" type="button" class="px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition">⚡ 빠른 인식</button>
+            <button id="btn-crop-quality-hd" type="button" class="px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition">🔍 고화질</button>
+          </div>
+        </div>
+        <p id="crop-size-hint" class="text-[11px] text-[#7A6E65] tabular-nums">전송 예정 크기 계산 중...</p>
+      </div>
+
+      <!-- 2단계: AI 분석 및 인식 결과 확인 -->
+      <div id="ai-analyze-stage" class="hidden p-5 overflow-y-auto space-y-4 flex-1">
         <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#F5F1EB] border border-[#E6DFD5]">
           <img id="ai-scan-preview" src="" alt="업로드된 식재료 사진" class="w-16 h-16 rounded-xl object-cover bg-white border border-[#E6DFD5] shrink-0" />
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <p id="ai-scan-status" class="text-sm font-bold text-[#2E2620]">사진을 분석하고 있습니다...</p>
-            <p class="text-xs text-[#7A6E65] mt-0.5">식재료·소비기한·구매처·가격·비고를 자동 추출하며, 아래에서 바로 수정할 수 있어요.</p>
+            <p class="text-xs text-[#7A6E65] mt-0.5">구매처·가격 정보는 가계부/가격비교용으로 자동 보관됩니다.</p>
           </div>
+          <button id="btn-recrop-photo" type="button" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-[#E6DFD5] text-[11px] font-bold text-[#8B6B4F] hover:bg-[#E6DFD5]/40">
+            다시 자르기
+          </button>
         </div>
 
         <div id="ai-bulk-store-bar" class="hidden p-3 rounded-2xl bg-[#F5F1EB]/70 border border-[#E6DFD5] flex items-center gap-2">
@@ -627,7 +783,7 @@
 
         <div id="ai-scan-loading" class="py-8 flex flex-col items-center justify-center gap-3">
           <div class="w-9 h-9 border-4 border-[#E6DFD5] border-t-[#8B6B4F] rounded-full animate-spin"></div>
-          <span class="text-xs font-medium text-[#7A6E65]">Gemini AI가 식재료·가격·유통기한을 분석 중...</span>
+          <span class="text-xs font-medium text-[#7A6E65]">선택한 영역에서 식재료·가격·유통기한을 분석 중...</span>
         </div>
 
         <div id="ai-scan-results" class="hidden space-y-3">
@@ -635,12 +791,17 @@
         </div>
       </div>
 
-      <div class="px-6 py-4 border-t border-[#E6DFD5] bg-[#F5F1EB]/60 flex justify-end gap-2">
+      <!-- 푸터 버튼 (단계별 전환) -->
+      <div class="px-5 sm:px-6 py-4 border-t border-[#E6DFD5] bg-[#F5F1EB]/60 flex justify-end gap-2">
         <button id="ai-scan-cancel" type="button" class="px-4 py-2.5 rounded-2xl bg-white border border-[#E6DFD5] text-sm font-semibold text-[#7A6E65] hover:bg-[#F5F1EB] transition">
           취소
         </button>
+        <button id="btn-crop-submit" type="button"
+          class="px-5 py-2.5 rounded-2xl bg-[#8B6B4F] text-white text-sm font-semibold hover:bg-[#2E2620] active:scale-95 transition">
+          ✨ 선택 영역 AI 인식 시작
+        </button>
         <button id="ai-scan-confirm" type="button" disabled
-          class="px-5 py-2.5 rounded-2xl bg-[#8B6B4F] disabled:opacity-40 text-white text-sm font-semibold hover:bg-[#2E2620] active:scale-95 transition">
+          class="hidden px-5 py-2.5 rounded-2xl bg-[#8B6B4F] disabled:opacity-40 text-white text-sm font-semibold hover:bg-[#2E2620] active:scale-95 transition">
           냉장고에 모두 등록
         </button>
       </div>
@@ -755,31 +916,26 @@
       </div>
 
       <div class="p-6 overflow-y-auto space-y-6">
-        <!-- 0) 화면 모드 설정 -->
+        <!-- 0) 이 기기 화면 모듈 커스텀 안내 -->
         <div class="p-4 rounded-2xl bg-[#F5F1EB]/70 border border-[#E6DFD5] space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-sm font-bold text-[#8B6B4F] uppercase tracking-wider">이 기기 화면 모드</h4>
-            <button id="btn-copy-fridge-url" type="button"
-              class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#E6DFD5]/60 border border-[#E6DFD5] text-xs font-semibold text-[#2E2620] transition active:scale-95">
-              🔗 휴대폰 전용 주소 복사
-            </button>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h4 class="text-sm font-bold text-[#8B6B4F] uppercase tracking-wider">이 기기 화면 모듈 설정</h4>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-settings-open-modules" type="button"
+                class="px-3 py-1.5 rounded-xl bg-[#8B6B4F] hover:bg-[#2E2620] text-white text-xs font-semibold transition active:scale-95">
+                🧩 모듈 켜기/끄기
+              </button>
+              <button id="btn-copy-fridge-url" type="button"
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#E6DFD5]/60 border border-[#E6DFD5] text-xs font-semibold text-[#2E2620] transition active:scale-95">
+                🔗 현재 조합 주소 복사
+              </button>
+            </div>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="cursor-pointer">
-              <input type="radio" name="setting-view-mode" value="full" class="peer hidden" checked />
-              <div class="text-center py-2.5 px-2 rounded-2xl border border-[#E6DFD5] bg-white text-xs font-semibold text-[#7A6E65] peer-checked:bg-[#8B6B4F] peer-checked:text-white peer-checked:border-[#8B6B4F] transition">
-                🖥️ 아이패드 전체 대시보드
-              </div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="setting-view-mode" value="fridge" class="peer hidden" />
-              <div class="text-center py-2.5 px-2 rounded-2xl border border-[#E6DFD5] bg-white text-xs font-semibold text-[#7A6E65] peer-checked:bg-[#8B6B4F] peer-checked:text-white peer-checked:border-[#8B6B4F] transition">
-                📱 휴대폰 냉장고 전용
-              </div>
-            </label>
-          </div>
+          <p id="settings-active-modules-summary" class="text-xs font-semibold text-[#2E2620]">
+            켜진 모듈: 시계·D-Day, 날씨, 다가오는 일정, 월간 달력, 냉장고
+          </p>
           <p class="text-[11px] text-[#7A6E65] leading-relaxed">
-            같은 대시보드 파일 하나를 쓰기 때문에 향후 업데이트가 자동 반영됩니다. 휴대폰에서 <strong>전용 주소(?mode=fridge)</strong>로 열어 홈 화면에 추가하면 냉장고 전용 앱처럼 쓸 수 있어요.
+            기기마다 원하는 모듈만 켜고 끌 수 있습니다. 휴대폰에서는 <strong>냉장고만</strong> 또는 <strong>냉장고+가격비교</strong> 조합으로 주소를 복사해 홈 화면에 추가해 보세요.
           </p>
         </div>
 
@@ -950,7 +1106,26 @@
       MEMOS: 'home_dash_memos_v2',
       CAL_EVENTS: 'home_dash_cal_events_v2',
       VIEW_MODE: 'home_dash_view_mode_v1',
+      MODULES: 'home_dash_modules_v1',
       RECIPE_CACHE: 'home_dash_recipe_cache_v1',
+    };
+
+    const MODULE_DEFINITIONS = [
+      { key: 'header', icon: '🕒', label: '시계 · 날짜 · D-Day', desc: '상단 실시간 시계 및 임박순 D-Day 배지' },
+      { key: 'weather', icon: '🌤️', label: '생활 날씨 브리핑', desc: '어제 기온 비교 · 우산 · 옷차림 가이드' },
+      { key: 'weekly', icon: '📋', label: '오늘 · 다가오는 일정', desc: '오늘/내일/모레 기준 직관적 일정 타임라인' },
+      { key: 'calendar', icon: '📅', label: '전체 월간 달력', desc: '한 달 일정 점 표시 및 날짜별 상세 보기' },
+      { key: 'fridge', icon: '🧊', label: '냉장고 재료 · 요리 추천', desc: '보유 재료 소비기한 관리 및 AI 요리 제안' },
+      { key: 'ledger', icon: '🏷️', label: '장보기 가격 비교 · 가계부', desc: '영수증/구매처별 최저가 비교 및 월 지출 요약' },
+    ];
+
+    const DEFAULT_MODULES = {
+      header: true,
+      weather: true,
+      weekly: true,
+      calendar: true,
+      fridge: true,
+      ledger: false,
     };
 
     const STORAGE_TYPES = ['냉장', '냉동', '김치냉장고', '실온'];
@@ -1202,6 +1377,7 @@
         store: String(item.store || '').trim(),
         price: (numPrice && !Number.isNaN(numPrice) && numPrice > 0) ? numPrice : null,
         note: String(item.note || item.qty || '').trim(),
+        purchasedAt: item.purchasedAt || formatDateKey(new Date()),
         consumedAt: item.consumedAt || null,
       };
     }
@@ -1234,103 +1410,248 @@
     let selectedDateStr = formatDateKey(nowInit);
     let currentCalendarFilter = 'all';
     let weeklyRangeDays = 7;
+    let weeklyViewMode = 'timeline'; // 'timeline' (오늘/내일/모레 직관순) | 'owner' (사람별 3단)
+    let weeklyOwnerFilter = 'all';
     let currentFridgeFilter = '전체';
     let currentHistoryTab = 'consumed';
     let currentRecipeTheme = '임박 재료 우선 홈쿡';
     let ddayPickerShowAll = false;
-    let isFridgeOnlyMode = false;
+    let activeModules = deepClone(DEFAULT_MODULES);
     let fridgeSearchQuery = '';
     let lastConsumedItemId = null;
     let scannedPendingItems = [];
     let isRecipeUpdating = false;
     let lastRecipeAutoAttemptAt = 0;
 
+    // 사진 자르기(Crop) 상태
+    let cropState = {
+      img: null,
+      dataUrl: '',
+      rect: { x: 0.05, y: 0.05, w: 0.9, h: 0.9 }, // 정규화 좌표 (0~1)
+      maxDim: 800, // 기본: 빠른 인식 (800px) / 고화질 (1280px)
+      dragMode: null,
+      startClientX: 0,
+      startClientY: 0,
+      startRect: null,
+    };
+
     // =========================================================================
-    // 4. 기기별 화면 모드 전환 (아이패드 전체 <-> 휴대폰 냉장고 전용)
+    // 4. 기기별 화면 모듈 ON/OFF 관리 (URL 파라미터 + 기기별 저장)
     // =========================================================================
-    function resolveInitialViewMode() {
+    function resolveInitialModules() {
+      let mods = deepClone(DEFAULT_MODULES);
       try {
+        const saved = localStorage.getItem(STORAGE_KEYS.MODULES);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          MODULE_DEFINITIONS.forEach((m) => {
+            if (typeof parsed[m.key] === 'boolean') mods[m.key] = parsed[m.key];
+          });
+        } else if (localStorage.getItem(STORAGE_KEYS.VIEW_MODE) === 'fridge') {
+          mods = { header: false, weather: false, weekly: false, calendar: false, fridge: true, ledger: false };
+        }
+
         const params = new URLSearchParams(window.location.search);
+        const modulesParam = params.get('modules');
         const modeParam = params.get('mode');
-        if (modeParam === 'fridge') {
-          localStorage.setItem(STORAGE_KEYS.VIEW_MODE, 'fridge');
-          return true;
+
+        if (modulesParam) {
+          const allowSet = new Set(modulesParam.split(',').map((s) => s.trim()).filter(Boolean));
+          if (allowSet.size > 0) {
+            MODULE_DEFINITIONS.forEach((m) => {
+              mods[m.key] = allowSet.has(m.key);
+            });
+            saveJSON(STORAGE_KEYS.MODULES, mods);
+          }
+        } else if (modeParam === 'fridge') {
+          mods = { header: false, weather: false, weekly: false, calendar: false, fridge: true, ledger: false };
+          saveJSON(STORAGE_KEYS.MODULES, mods);
+        } else if (modeParam === 'full') {
+          mods = deepClone(DEFAULT_MODULES);
+          saveJSON(STORAGE_KEYS.MODULES, mods);
         }
-        if (modeParam === 'full') {
-          localStorage.setItem(STORAGE_KEYS.VIEW_MODE, 'full');
-          return false;
-        }
-        return localStorage.getItem(STORAGE_KEYS.VIEW_MODE) === 'fridge';
-      } catch (e) {
-        return false;
+      } catch (e) {}
+
+      // 최소 1개 모듈은 켜져 있도록 보장
+      if (!Object.values(mods).some(Boolean)) {
+        mods.fridge = true;
       }
+      return mods;
     }
 
-    function applyViewMode() {
-      const mobileHeader = document.getElementById('fridge-mobile-header');
+    function getEnabledModuleKeys() {
+      return MODULE_DEFINITIONS.filter((m) => activeModules[m.key]).map((m) => m.key);
+    }
+
+    function isOnlyFridgeActive() {
+      return activeModules.fridge && !activeModules.header && !activeModules.weather && !activeModules.weekly && !activeModules.calendar;
+    }
+
+    function buildShareableModulesUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('mode');
+      const keys = getEnabledModuleKeys();
+      url.searchParams.set('modules', keys.join(','));
+      return url.toString();
+    }
+
+    function applyModulesLayout() {
+      const compactTopbar = document.getElementById('compact-topbar');
+      const compactIcon = document.getElementById('compact-topbar-icon');
+      const compactTitle = document.getElementById('compact-topbar-title');
+      const compactSubtitle = document.getElementById('compact-topbar-subtitle');
+
       const dashHeader = document.getElementById('dashboard-header');
       const weatherSec = document.getElementById('weather-section');
       const weeklySec = document.getElementById('weekly-section');
+      const mainGrid = document.getElementById('main-grid');
       const calSec = document.getElementById('calendar-section');
       const fridgeSec = document.getElementById('fridge-section');
-      const mainGrid = document.getElementById('main-grid');
+      const ledgerSec = document.getElementById('ledger-section');
       const searchWrap = document.getElementById('fridge-search-wrap');
       const fridgeList = document.getElementById('fridge-list');
       const appTitleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
 
-      if (isFridgeOnlyMode) {
-        mobileHeader.classList.remove('hidden');
-        mobileHeader.classList.add('flex');
+      // 시계/헤더가 꺼져 있을 때만 미니 상단 바 표시 (설정/모듈 접근 보장)
+      if (!activeModules.header) {
+        compactTopbar.classList.remove('hidden');
+        compactTopbar.classList.add('flex');
         dashHeader.classList.add('hidden');
-        weatherSec.classList.add('hidden');
-        weeklySec.classList.add('hidden');
-        calSec.classList.add('hidden');
-        searchWrap.classList.remove('hidden');
-
-        mainGrid.classList.remove('sm:grid-cols-12');
-        mainGrid.classList.add('grid-cols-1');
-        fridgeSec.classList.remove('sm:col-span-6');
-        fridgeSec.classList.add('col-span-1');
-        fridgeList.classList.remove('max-h-80', 'sm:max-h-[340px]');
-        fridgeList.classList.add('max-h-[58vh]');
-
-        document.title = '우리집 냉장고';
-        if (appTitleMeta) appTitleMeta.setAttribute('content', '우리집 냉장고');
       } else {
-        mobileHeader.classList.add('hidden');
-        mobileHeader.classList.remove('flex');
+        compactTopbar.classList.add('hidden');
+        compactTopbar.classList.remove('flex');
         dashHeader.classList.remove('hidden');
-        weatherSec.classList.remove('hidden');
-        weeklySec.classList.remove('hidden');
-        calSec.classList.remove('hidden');
-        searchWrap.classList.add('hidden');
+      }
 
+      weatherSec.classList.toggle('hidden', !activeModules.weather);
+      weeklySec.classList.toggle('hidden', !activeModules.weekly);
+      calSec.classList.toggle('hidden', !activeModules.calendar);
+      fridgeSec.classList.toggle('hidden', !activeModules.fridge);
+      ledgerSec.classList.toggle('hidden', !activeModules.ledger);
+
+      // 하단 2단 그리드(달력 + 냉장고) 자동 폭 맞춤
+      const bothGrid = activeModules.calendar && activeModules.fridge;
+      const anyGrid = activeModules.calendar || activeModules.fridge;
+      mainGrid.classList.toggle('hidden', !anyGrid);
+
+      if (bothGrid) {
         mainGrid.classList.add('sm:grid-cols-12');
-        fridgeSec.classList.remove('col-span-1');
+        mainGrid.classList.remove('grid-cols-1');
+        calSec.classList.add('sm:col-span-6');
+        calSec.classList.remove('sm:col-span-12');
         fridgeSec.classList.add('sm:col-span-6');
+        fridgeSec.classList.remove('sm:col-span-12');
         fridgeList.classList.remove('max-h-[58vh]');
         fridgeList.classList.add('max-h-80', 'sm:max-h-[340px]');
+      } else if (anyGrid) {
+        mainGrid.classList.add('sm:grid-cols-12');
+        calSec.classList.remove('sm:col-span-6');
+        calSec.classList.add('sm:col-span-12');
+        fridgeSec.classList.remove('sm:col-span-6');
+        fridgeSec.classList.add('sm:col-span-12');
+        fridgeList.classList.remove('max-h-80', 'sm:max-h-[340px]');
+        fridgeList.classList.add('max-h-[58vh]');
+      }
 
+      // 냉장고 단독 또는 넓은 화면일 때 빠른 검색창 표시
+      searchWrap.classList.toggle('hidden', bothGrid);
+
+      // 미니 바 및 PWA 타이틀 동적 반영
+      const enabledDefs = MODULE_DEFINITIONS.filter((m) => activeModules[m.key]);
+      if (isOnlyFridgeActive()) {
+        compactIcon.textContent = '🧊';
+        compactTitle.textContent = activeModules.ledger ? '냉장고 · 장보기' : '우리집 냉장고';
+        document.title = compactTitle.textContent;
+        if (appTitleMeta) appTitleMeta.setAttribute('content', compactTitle.textContent);
+      } else {
+        compactIcon.textContent = enabledDefs[0]?.icon || '🏠';
+        compactTitle.textContent = enabledDefs.length === 1 ? enabledDefs[0].label : '우리집 대시보드';
+        compactSubtitle.textContent = enabledDefs.map((m) => m.label.split(' ')[0]).join(' · ');
         document.title = '홈 대시보드';
         if (appTitleMeta) appTitleMeta.setAttribute('content', '홈 대시보드');
       }
 
       renderFridgeList();
+      if (activeModules.ledger) renderLedgerSection();
     }
 
-    function setFridgeOnlyMode(enabled, silent = false) {
-      isFridgeOnlyMode = Boolean(enabled);
+    function saveAndApplyModules(silent = false) {
+      saveJSON(STORAGE_KEYS.MODULES, activeModules);
       try {
-        localStorage.setItem(STORAGE_KEYS.VIEW_MODE, isFridgeOnlyMode ? 'fridge' : 'full');
         const url = new URL(window.location.href);
-        if (isFridgeOnlyMode) url.searchParams.set('mode', 'fridge');
-        else url.searchParams.delete('mode');
+        url.searchParams.delete('mode');
+        url.searchParams.set('modules', getEnabledModuleKeys().join(','));
         window.history.replaceState({}, '', url.toString());
       } catch (e) {}
-      applyViewMode();
-      if (!silent) {
-        showToast(isFridgeOnlyMode ? '휴대폰 냉장고 전용 모드로 전환했습니다.' : '전체 대시보드 모드로 전환했습니다.');
+      applyModulesLayout();
+      if (!silent) showToast('화면 모듈 구성을 적용했습니다.');
+    }
+
+    function openModuleModal() {
+      renderModuleToggleList();
+      const modal = document.getElementById('module-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModuleModal() {
+      const modal = document.getElementById('module-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderModuleToggleList() {
+      const container = document.getElementById('module-toggle-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      MODULE_DEFINITIONS.forEach((mod) => {
+        const isOn = Boolean(activeModules[mod.key]);
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = `w-full p-3 rounded-2xl border transition flex items-center justify-between gap-3 text-left ${
+          isOn ? 'bg-[#8B6B4F]/[0.08] border-[#8B6B4F]/40' : 'bg-[#F5F1EB]/60 border-[#E6DFD5] opacity-75'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-lg shrink-0 select-none">${mod.icon}</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold text-[#2E2620] truncate">${mod.label}</div>
+              <div class="text-[11px] text-[#7A6E65] truncate">${mod.desc}</div>
+            </div>
+          </div>
+          <div class="w-11 h-6 rounded-full p-0.5 transition shrink-0 flex items-center ${
+            isOn ? 'bg-[#8B6B4F] justify-end' : 'bg-[#D8CEC0] justify-start'
+          }">
+            <div class="w-5 h-5 rounded-full bg-white shadow-sm"></div>
+          </div>
+        `;
+        row.addEventListener('click', () => {
+          const nextState = !activeModules[mod.key];
+          if (!nextState && getEnabledModuleKeys().length <= 1) {
+            showToast('최소 1개 이상의 모듈은 켜져 있어야 합니다.');
+            return;
+          }
+          activeModules[mod.key] = nextState;
+          renderModuleToggleList();
+          saveAndApplyModules(true);
+        });
+        container.appendChild(row);
+      });
+    }
+
+    function applyModulePreset(presetName) {
+      if (presetName === 'all') {
+        activeModules = { header: true, weather: true, weekly: true, calendar: true, fridge: true, ledger: false };
+      } else if (presetName === 'fridge') {
+        activeModules = { header: false, weather: false, weekly: false, calendar: false, fridge: true, ledger: false };
+      } else if (presetName === 'morning') {
+        activeModules = { header: true, weather: true, weekly: true, calendar: false, fridge: false, ledger: false };
+      } else if (presetName === 'shopping') {
+        activeModules = { header: false, weather: false, weekly: false, calendar: false, fridge: true, ledger: true };
       }
+      renderModuleToggleList();
+      saveAndApplyModules(false);
     }
 
     // =========================================================================
@@ -1683,11 +2004,32 @@
       const today = new Date();
       const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
-      (appSettings.ddays || []).forEach((item) => {
-        if (!item || !item.title || !item.date) return;
-        const target = parseDateKey(item.date);
-        const diffDays = Math.round((target - todayStart) / 86400000);
+      // D-Day 임박순 정렬:
+      // 1) 다가오는 일정(오늘 D-DAY=0, D-1, D-2 ... 오름차순)
+      // 2) 경과 일수 카운트업(+일수)
+      // 3) 이미 지난 일정(가장 최근에 지난 순)
+      const enriched = (appSettings.ddays || [])
+        .filter((item) => item && item.title && item.date)
+        .map((item) => {
+          const target = parseDateKey(item.date);
+          const diffDays = Math.round((target - todayStart) / 86400000);
+          let group = 0;
+          let sortVal = diffDays;
+          if (item.mode === 'countup') {
+            group = 1;
+            sortVal = -diffDays;
+          } else if (diffDays < 0) {
+            group = 2;
+            sortVal = Math.abs(diffDays);
+          }
+          return { item, target, diffDays, group, sortVal };
+        })
+        .sort((a, b) => {
+          if (a.group !== b.group) return a.group - b.group;
+          return a.sortVal - b.sortVal;
+        });
 
+      enriched.forEach(({ item, target, diffDays }) => {
         let badgeLabel = '';
         let badgeColor = 'bg-[#F5F1EB] text-[#8B6B4F] border-[#E6DFD5]';
 
@@ -1811,9 +2153,44 @@
       });
     }
 
+    function getRelativeDayMeta(diffDays, dateObj) {
+      const dateStr = `${dateObj.getMonth() + 1}/${dateObj.getDate()}(${WEEKDAYS_SHORT[dateObj.getDay()]})`;
+      if (diffDays === 0) {
+        return {
+          primary: '오늘',
+          sub: dateStr,
+          cardCls: 'bg-[#8B6B4F]/[0.09] border-[#8B6B4F]/40',
+          badgeCls: 'bg-[#8B6B4F] text-white',
+        };
+      }
+      if (diffDays === 1) {
+        return {
+          primary: '내일',
+          sub: `D-1 · ${dateStr}`,
+          cardCls: 'bg-[#4A6B53]/[0.07] border-[#4A6B53]/30',
+          badgeCls: 'bg-[#4A6B53] text-white',
+        };
+      }
+      if (diffDays === 2) {
+        return {
+          primary: '모레',
+          sub: `D-2 · ${dateStr}`,
+          cardCls: 'bg-[#527A9E]/[0.06] border-[#527A9E]/25',
+          badgeCls: 'bg-[#527A9E] text-white',
+        };
+      }
+      return {
+        primary: `${diffDays}일 뒤`,
+        sub: dateStr,
+        cardCls: 'bg-[#F5F1EB]/75 border-[#E6DFD5]',
+        badgeCls: 'bg-white text-[#8B6B4F] border border-[#E6DFD5]',
+      };
+    }
+
     function renderWeeklySchedule() {
       const today = new Date();
       const startKey = formatDateKey(today);
+      const todayStart = parseDateKey(startKey);
       const endDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + weeklyRangeDays - 1);
       const endKey = formatDateKey(endDate);
 
@@ -1833,75 +2210,185 @@
         }
       }
 
-      const allEvents = getAllEventsMerged().filter((ev) => ev.date >= startKey && ev.date <= endKey);
-      const grouped = { joint: [], mine: [], wife: [] };
-      allEvents.forEach((ev) => {
-        if (grouped[ev.owner]) grouped[ev.owner].push(ev);
+      const allInRange = getAllEventsMerged().filter((ev) => ev.date >= startKey && ev.date <= endKey);
+      const counts = { joint: 0, mine: 0, wife: 0 };
+      allInRange.forEach((ev) => {
+        if (counts[ev.owner] !== undefined) counts[ev.owner]++;
+      });
+      ['joint', 'mine', 'wife'].forEach((o) => {
+        const el = document.getElementById(`weekly-chip-count-${o}`);
+        if (el) el.textContent = String(counts[o]);
       });
 
-      const todayStart = parseDateKey(startKey);
-      ['joint', 'mine', 'wife'].forEach((owner) => {
-        const listEl = document.getElementById(`weekly-list-${owner}`);
-        const countEl = document.getElementById(`weekly-count-${owner}`);
-        const items = grouped[owner];
-        if (countEl) countEl.textContent = String(items.length);
-        if (!listEl) return;
+      const filtersRow = document.getElementById('weekly-owner-filters');
+      const boardEl = document.getElementById('weekly-board-container');
+      if (!boardEl) return;
 
-        if (items.length === 0) {
-          listEl.innerHTML = `<div class="py-6 text-center text-xs text-[#7A6E65]/80">예정된 일정이 없어요</div>`;
-          return;
+      if (weeklyViewMode === 'timeline') {
+        if (filtersRow) filtersRow.classList.remove('hidden');
+        boardEl.className = 'space-y-2.5';
+        boardEl.innerHTML = '';
+
+        const filtered = weeklyOwnerFilter === 'all'
+          ? allInRange
+          : allInRange.filter((ev) => ev.owner === weeklyOwnerFilter);
+
+        const byDate = {};
+        filtered.forEach((ev) => {
+          if (!byDate[ev.date]) byDate[ev.date] = [];
+          byDate[ev.date].push(ev);
+        });
+
+        // 오늘(0)과 내일(1)은 일정이 비어 있어도 항상 표시해 한눈에 확인 가능하게 함
+        const daysToRender = [];
+        for (let offset = 0; offset < weeklyRangeDays; offset++) {
+          const dKey = addDaysStr(offset, todayStart);
+          const dayEvs = byDate[dKey] || [];
+          if (offset <= 1 || dayEvs.length > 0) {
+            daysToRender.push({ offset, dKey, dateObj: parseDateKey(dKey), events: dayEvs });
+          }
         }
 
-        listEl.innerHTML = '';
-        items.forEach((ev) => {
-          const evDate = parseDateKey(ev.date);
-          const diff = Math.round((evDate - todayStart) / 86400000);
-          let dayBadge = formatShortDateLabel(evDate);
-          let dayBadgeClass = 'bg-[#F5F1EB] text-[#7A6E65]';
-          if (diff === 0) {
-            dayBadge = '오늘';
-            dayBadgeClass = `${OWNER_META[owner].dotClass} text-white`;
-          } else if (diff === 1) {
-            dayBadge = `내일(${WEEKDAYS_SHORT[evDate.getDay()]})`;
-            dayBadgeClass = `${OWNER_META[owner].softBgClass} ${OWNER_META[owner].textClass}`;
+        daysToRender.forEach(({ offset, dKey, dateObj, events }) => {
+          const rel = getRelativeDayMeta(offset, dateObj);
+          const block = document.createElement('div');
+          block.className = `rounded-2xl border p-3.5 transition ${rel.cardCls}`;
+
+          block.innerHTML = `
+            <div class="flex items-center justify-between gap-2 ${events.length > 0 ? 'mb-2.5' : ''}">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold tracking-tight ${rel.badgeCls}">${rel.primary}</span>
+                <span class="text-xs sm:text-sm font-bold text-[#7A6E65] tabular-nums">${rel.sub}</span>
+              </div>
+              <button type="button" class="btn-day-add-memo text-[11px] font-semibold text-[#8B6B4F] hover:underline">+ 메모</button>
+            </div>
+          `;
+          block.querySelector('.btn-day-add-memo').addEventListener('click', () => openMemoModal(dKey));
+
+          if (events.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'text-xs sm:text-sm font-medium text-[#7A6E65]/80 mt-2 pl-1';
+            empty.textContent = offset === 0 ? '오늘 예정된 일정이 없습니다.' : '내일 예정된 일정이 없습니다.';
+            block.appendChild(empty);
+          } else {
+            const listWrap = document.createElement('div');
+            listWrap.className = 'space-y-2';
+            events.forEach((ev) => {
+              const meta = OWNER_META[ev.owner] || OWNER_META.joint;
+              const isPinned = findDDayIndexForEvent(ev.title, ev.date) >= 0;
+              const row = document.createElement('div');
+              row.className = 'px-3 py-2.5 rounded-xl bg-white/95 border border-[#E6DFD5]/90 hover:border-[#8B6B4F]/45 transition cursor-pointer flex items-center justify-between gap-2.5';
+              row.innerHTML = `
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold ${meta.softBgClass} ${meta.textClass} border ${meta.borderClass}">
+                    <span class="w-1.5 h-1.5 rounded-full ${meta.dotClass}"></span>
+                    <span>${meta.label}</span>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm sm:text-base font-bold text-[#2E2620] leading-snug break-words">${escapeHTML(ev.title)}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${ev.time ? `<span class="text-xs sm:text-sm font-bold text-[#8B6B4F] tabular-nums">${escapeHTML(ev.time)}</span>` : `<span class="text-[11px] font-semibold text-[#7A6E65]">종일</span>`}
+                  <button type="button" class="btn-pin-dday px-2 py-1 rounded-lg text-[11px] font-bold transition ${
+                    isPinned
+                      ? 'bg-[#8B6B4F] text-white'
+                      : 'bg-[#F5F1EB] text-[#7A6E65] hover:bg-[#8B6B4F]/15 hover:text-[#8B6B4F]'
+                  }" title="상단 D-Day 고정/해제">
+                    ${isPinned ? '📌' : 'D-Day'}
+                  </button>
+                </div>
+              `;
+              row.addEventListener('click', (e) => {
+                if (e.target.closest('.btn-pin-dday')) return;
+                selectedDateStr = ev.date;
+                viewYear = dateObj.getFullYear();
+                viewMonth = dateObj.getMonth();
+                renderCalendar();
+              });
+              row.querySelector('.btn-pin-dday').addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleEventDDay(ev);
+              });
+              listWrap.appendChild(row);
+            });
+            block.appendChild(listWrap);
           }
 
-          const isPinned = findDDayIndexForEvent(ev.title, ev.date) >= 0;
-
-          const card = document.createElement('div');
-          card.className = 'p-2.5 rounded-xl bg-white/95 border border-[#E6DFD5]/80 hover:border-[#8B6B4F]/40 transition cursor-pointer flex items-start justify-between gap-2';
-          card.innerHTML = `
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${dayBadgeClass}">${dayBadge}</span>
-                ${ev.time ? `<span class="text-[10px] font-semibold text-[#7A6E65] tabular-nums">${escapeHTML(ev.time)}</span>` : ''}
-              </div>
-              <div class="text-xs font-bold text-[#2E2620] mt-1 leading-snug break-words">${escapeHTML(ev.title)}</div>
-            </div>
-            <button type="button" class="btn-pin-dday shrink-0 px-1.5 py-1 rounded-lg text-[10px] font-bold transition ${
-              isPinned
-                ? 'bg-[#8B6B4F] text-white'
-                : 'bg-[#F5F1EB] text-[#7A6E65] hover:bg-[#8B6B4F]/15 hover:text-[#8B6B4F]'
-            }" title="상단 D-Day 고정/해제">
-              ${isPinned ? '📌' : 'D-Day'}
-            </button>
-          `;
-
-          card.addEventListener('click', (e) => {
-            if (e.target.closest('.btn-pin-dday')) return;
-            selectedDateStr = ev.date;
-            viewYear = evDate.getFullYear();
-            viewMonth = evDate.getMonth();
-            renderCalendar();
-          });
-          card.querySelector('.btn-pin-dday').addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleEventDDay(ev);
-          });
-
-          listEl.appendChild(card);
+          boardEl.appendChild(block);
         });
-      });
+      } else {
+        // 사람별 3단 보드 보기 (공동 / 승원 / 한울)
+        if (filtersRow) filtersRow.classList.add('hidden');
+        boardEl.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3';
+        boardEl.innerHTML = '';
+
+        const grouped = { joint: [], mine: [], wife: [] };
+        allInRange.forEach((ev) => {
+          if (grouped[ev.owner]) grouped[ev.owner].push(ev);
+        });
+
+        ['joint', 'mine', 'wife'].forEach((owner) => {
+          const meta = OWNER_META[owner];
+          const items = grouped[owner];
+          const col = document.createElement('div');
+          col.className = `rounded-2xl p-3 flex flex-col border ${meta.borderClass} ${meta.softBgClass}`;
+          col.innerHTML = `
+            <div class="flex items-center justify-between gap-1.5 pb-2 mb-2 border-b ${meta.borderClass}">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full ${meta.dotClass} shrink-0"></span>
+                <h3 class="text-sm font-bold text-[#2E2620] truncate">${meta.fullLabel}</h3>
+                <span class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-white/80 ${meta.textClass}">${items.length}</span>
+              </div>
+              <button type="button" class="btn-col-add w-6 h-6 rounded-lg bg-white/90 hover:bg-[#2E2620] hover:text-white ${meta.textClass} border ${meta.borderClass} text-xs font-bold flex items-center justify-center transition">+</button>
+            </div>
+            <div class="col-items space-y-2 max-h-64 overflow-y-auto pr-0.5"></div>
+          `;
+          col.querySelector('.btn-col-add').addEventListener('click', () => openMemoModal(startKey, owner));
+
+          const listWrap = col.querySelector('.col-items');
+          if (items.length === 0) {
+            listWrap.innerHTML = `<div class="py-6 text-center text-xs text-[#7A6E65]/80">예정된 일정이 없어요</div>`;
+          } else {
+            items.forEach((ev) => {
+              const evDate = parseDateKey(ev.date);
+              const diff = Math.round((evDate - todayStart) / 86400000);
+              const rel = getRelativeDayMeta(diff, evDate);
+              const isPinned = findDDayIndexForEvent(ev.title, ev.date) >= 0;
+
+              const card = document.createElement('div');
+              card.className = 'p-2.5 rounded-xl bg-white/95 border border-[#E6DFD5]/80 hover:border-[#8B6B4F]/40 transition cursor-pointer flex items-start justify-between gap-2';
+              card.innerHTML = `
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md ${rel.badgeCls}">${rel.primary}</span>
+                    <span class="text-[11px] font-semibold text-[#7A6E65] tabular-nums">${formatShortDateLabel(evDate)}${ev.time ? ` ${ev.time}` : ''}</span>
+                  </div>
+                  <div class="text-sm font-bold text-[#2E2620] mt-1 leading-snug break-words">${escapeHTML(ev.title)}</div>
+                </div>
+                <button type="button" class="btn-pin-dday shrink-0 px-1.5 py-1 rounded-lg text-[10px] font-bold transition ${
+                  isPinned ? 'bg-[#8B6B4F] text-white' : 'bg-[#F5F1EB] text-[#7A6E65] hover:bg-[#8B6B4F]/15 hover:text-[#8B6B4F]'
+                }">
+                  ${isPinned ? '📌' : 'D-Day'}
+                </button>
+              `;
+              card.addEventListener('click', (e) => {
+                if (e.target.closest('.btn-pin-dday')) return;
+                selectedDateStr = ev.date;
+                viewYear = evDate.getFullYear();
+                viewMonth = evDate.getMonth();
+                renderCalendar();
+              });
+              card.querySelector('.btn-pin-dday').addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleEventDDay(ev);
+              });
+              listWrap.appendChild(card);
+            });
+          }
+          boardEl.appendChild(col);
+        });
+      }
     }
 
     function renderCalendar() {
@@ -2079,7 +2566,7 @@
       const listEl = document.getElementById('fridge-list');
       const urgentBadge = document.getElementById('fridge-urgent-badge');
       const recipeUrgentPill = document.getElementById('recipe-urgent-pill');
-      const mobileSummary = document.getElementById('fridge-mobile-summary');
+      const compactSubtitle = document.getElementById('compact-topbar-subtitle');
       if (!listEl) return;
 
       // 탭별 개수 업데이트
@@ -2108,8 +2595,8 @@
       updateRecipeButtonPreview();
       updateFridgeHistoryControls();
 
-      if (mobileSummary) {
-        mobileSummary.textContent = `보유 ${fridgeItems.length}개${urgentCount > 0 ? ` · 임박 ${urgentCount}개` : ''}`;
+      if (compactSubtitle && isOnlyFridgeActive()) {
+        compactSubtitle.textContent = `보유 ${fridgeItems.length}개${urgentCount > 0 ? ` · 임박 ${urgentCount}개` : ''}`;
       }
 
       const q = (fridgeSearchQuery || '').trim().toLowerCase();
@@ -2117,12 +2604,13 @@
         .filter((item) => (currentFridgeFilter === '전체' ? true : item.storage === currentFridgeFilter))
         .filter((item) => {
           if (!q) return true;
-          return `${item.name} ${item.store} ${item.note} ${item.storage}`.toLowerCase().includes(q);
+          return `${item.name} ${item.note} ${item.storage}`.toLowerCase().includes(q);
         })
         .sort((a, b) => getDaysUntilExpiry(a.expiryDate) - getDaysUntilExpiry(b.expiryDate));
 
       if (filtered.length === 0) {
         listEl.innerHTML = `<li class="py-10 text-center text-xs text-[#7A6E65]">등록된 재료가 없습니다.</li>`;
+        if (activeModules.ledger) renderLedgerSection();
         return;
       }
 
@@ -2131,16 +2619,9 @@
         const daysLeft = getDaysUntilExpiry(item.expiryDate);
         const badge = getExpiryBadgeInfo(daysLeft);
         const sMeta = STORAGE_META[item.storage] || STORAGE_META.냉장;
-        const priceStr = formatPrice(item.price);
 
-        const subParts = [];
-        if (item.store || priceStr) {
-          subParts.push(`🏷️ ${escapeHTML([item.store, priceStr].filter(Boolean).join(' · '))}`);
-        }
-        if (item.note) {
-          subParts.push(`📝 ${escapeHTML(item.note)}`);
-        }
-
+        // 냉장고 메인 카드에서는 핵심 정보(재료명·소비기한·비고)만 깔끔하게 표시
+        // (구매처·가격 데이터는 내부 저장 및 가격비교·가계부 모듈에서 그대로 활용)
         const li = document.createElement('li');
         li.className = 'p-3 rounded-2xl bg-[#F5F1EB]/75 border border-[#E6DFD5] hover:border-[#8B6B4F]/40 transition flex items-center justify-between gap-2.5';
         li.innerHTML = `
@@ -2152,7 +2633,7 @@
             </div>
             <div class="text-[11px] text-[#7A6E65] mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <span class="tabular-nums">${escapeHTML(item.expiryDate)}까지</span>
-              ${subParts.map((p) => `<span class="truncate max-w-[200px]">${p}</span>`).join('')}
+              ${item.note ? `<span class="truncate max-w-[200px] font-medium text-[#2E2620]/80">📝 ${escapeHTML(item.note)}</span>` : ''}
             </div>
           </div>
           <button type="button" class="btn-consume-item shrink-0 px-3 py-2 rounded-xl bg-white hover:bg-[#4A6B53] hover:text-white hover:border-[#4A6B53] active:scale-95 transition border border-[#D8CEC0] shadow-sm text-xs font-bold text-[#4A6B53] flex items-center gap-1">
@@ -2165,53 +2646,114 @@
         li.querySelector('.btn-consume-item').addEventListener('click', () => consumeFridgeItem(item.id));
         listEl.appendChild(li);
       });
+
+      if (activeModules.ledger) renderLedgerSection();
     }
 
+    // --- 냉장고 수동 등록/수정 모달 ---
+    function openFridgeModal(editItem = null) {
+      const titleEl = document.getElementById('fridge-modal-title');
+      const editIdEl = document.getElementById('fridge-edit-id');
+      const nameEl = document.getElementById('fridge-input-name');
+      const storeEl = document.getElementById('fridge-input-store');
+      const priceEl = document.getElementById('fridge-input-price');
+      const storageEl = document.getElementById('fridge-input-storage');
+      const noteEl = document.getElementById('fridge-input-note');
+      const expiryEl = document.getElementById('fridge-input-expiry');
+
+      if (editItem) {
+        titleEl.textContent = '냉장고 재료 수정';
+        editIdEl.value = editItem.id;
+        nameEl.value = editItem.name || '';
+        storeEl.value = editItem.store || '';
+        priceEl.value = editItem.price || '';
+        storageEl.value = STORAGE_TYPES.includes(editItem.storage) ? editItem.storage : '냉장';
+        noteEl.value = editItem.note || '';
+        expiryEl.value = editItem.expiryDate || addDaysStr(7);
+      } else {
+        titleEl.textContent = '냉장고 재료 등록';
+        editIdEl.value = '';
+        nameEl.value = '';
+        storeEl.value = '';
+        priceEl.value = '';
+        // 현재 보고 있는 탭에 맞춰 보관 위치 자동 선택
+        storageEl.value = STORAGE_TYPES.includes(currentFridgeFilter) ? currentFridgeFilter : '냉장';
+        noteEl.value = '';
+        expiryEl.value = addDaysStr(7);
+      }
+
+      const modal = document.getElementById('fridge-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFridgeModal() {
+      const modal = document.getElementById('fridge-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // --- 소비 완료 및 되돌리기 / 소비 기록·가격 비교 모달 ---
     function consumeFridgeItem(id) {
       const idx = fridgeItems.findIndex((i) => i.id === id);
       if (idx < 0) return;
+
       const [removed] = fridgeItems.splice(idx, 1);
-      const historyEntry = Object.assign({}, removed, { consumedAt: new Date().toISOString() });
-      fridgeHistory.unshift(historyEntry);
+      const historyItem = Object.assign({}, removed, { consumedAt: new Date().toISOString() });
+      fridgeHistory.unshift(historyItem);
       if (fridgeHistory.length > 120) fridgeHistory = fridgeHistory.slice(0, 120);
-      lastConsumedItemId = historyEntry.id;
+      lastConsumedItemId = historyItem.id;
 
       saveJSON(STORAGE_KEYS.FRIDGE, fridgeItems);
       saveJSON(STORAGE_KEYS.FRIDGE_HISTORY, fridgeHistory);
       renderFridgeList();
       pushFridgeToCloud();
 
-      showToast(`'${removed.name}' 소비 완료 처리했습니다.`, {
-        actionLabel: '↩ 되돌리기',
+      showToast(`'${removed.name}' 소비 완료!`, {
         duration: 6000,
-        onAction: () => restoreFridgeItem(historyEntry.id),
+        actionLabel: '↩ 되돌리기',
+        onAction: () => restoreFridgeItem(historyItem.id),
       });
     }
 
     function restoreFridgeItem(id) {
-      const idx = fridgeHistory.findIndex((i) => i.id === id);
-      if (idx < 0) return;
+      const idx = fridgeHistory.findIndex((h) => h.id === id);
+      if (idx < 0) {
+        showToast('되돌릴 재료를 찾지 못했습니다.');
+        return;
+      }
+
       const [restored] = fridgeHistory.splice(idx, 1);
       delete restored.consumedAt;
       fridgeItems.push(restored);
-      if (lastConsumedItemId === id) lastConsumedItemId = null;
+      if (lastConsumedItemId === id) {
+        lastConsumedItemId = fridgeHistory[0]?.id || null;
+      }
 
       saveJSON(STORAGE_KEYS.FRIDGE, fridgeItems);
       saveJSON(STORAGE_KEYS.FRIDGE_HISTORY, fridgeHistory);
       renderFridgeList();
-      renderFridgeHistoryModal();
+      const historyModal = document.getElementById('fridge-history-modal');
+      if (historyModal && !historyModal.classList.contains('hidden')) {
+        renderFridgeHistoryModal();
+      }
       pushFridgeToCloud();
-      showToast(`'${restored.name}'을(를) 냉장고로 되돌렸습니다.`);
+      showToast(`'${restored.name}' 재료를 냉장고로 되돌렸습니다!`);
     }
 
-    function deleteHistoryItem(id) {
-      fridgeHistory = fridgeHistory.filter((i) => i.id !== id);
-      if (lastConsumedItemId === id) lastConsumedItemId = null;
+    function deleteFridgeHistoryItem(id) {
+      const idx = fridgeHistory.findIndex((h) => h.id === id);
+      if (idx < 0) return;
+      const [removed] = fridgeHistory.splice(idx, 1);
+      if (lastConsumedItemId === id) {
+        lastConsumedItemId = fridgeHistory[0]?.id || null;
+      }
       saveJSON(STORAGE_KEYS.FRIDGE_HISTORY, fridgeHistory);
       updateFridgeHistoryControls();
       renderFridgeHistoryModal();
+      if (activeModules.ledger) renderLedgerSection();
       pushFridgeToCloud();
-      showToast('소비 기록에서 영구 삭제했습니다.');
+      showToast(`'${removed.name}' 소비 기록을 삭제했습니다.`);
     }
 
     function openFridgeHistoryModal(tab = 'consumed') {
@@ -2231,88 +2773,93 @@
     }
 
     function updateHistoryTabStyles() {
-      const cBtn = document.getElementById('history-tab-consumed');
-      const pBtn = document.getElementById('history-tab-compare');
+      const consumedTab = document.getElementById('history-tab-consumed');
+      const compareTab = document.getElementById('history-tab-compare');
+      const hintEl = document.getElementById('fridge-history-footer-hint');
       if (currentHistoryTab === 'consumed') {
-        cBtn.className = 'py-2 rounded-xl bg-white text-[#2E2620] shadow-sm transition';
-        pBtn.className = 'py-2 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition';
+        consumedTab.className = 'py-2 rounded-xl bg-white text-[#2E2620] shadow-sm transition';
+        compareTab.className = 'py-2 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition';
+        if (hintEl) hintEl.textContent = '실수로 소비 처리한 재료는 언제든 냉장고로 되돌릴 수 있어요.';
       } else {
-        pBtn.className = 'py-2 rounded-xl bg-white text-[#2E2620] shadow-sm transition';
-        cBtn.className = 'py-2 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition';
+        compareTab.className = 'py-2 rounded-xl bg-white text-[#2E2620] shadow-sm transition';
+        consumedTab.className = 'py-2 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition';
+        if (hintEl) hintEl.textContent = '보유 중 + 소비 완료 기록을 합쳐 최저가를 비교합니다.';
       }
     }
 
     function renderFridgeHistoryModal() {
-      const body = document.getElementById('fridge-history-body');
+      const bodyEl = document.getElementById('fridge-history-body');
       const q = (document.getElementById('fridge-history-search').value || '').trim().toLowerCase();
-      if (!body) return;
+      if (!bodyEl) return;
+
+      bodyEl.innerHTML = '';
 
       if (currentHistoryTab === 'consumed') {
-        const list = fridgeHistory.filter((item) =>
-          !q ? true : `${item.name} ${item.store} ${item.note}`.toLowerCase().includes(q)
-        );
-        if (list.length === 0) {
-          body.innerHTML = `<div class="py-10 text-center text-xs text-[#7A6E65]">소비 완료 기록이 없습니다.</div>`;
-          return;
-        }
-        body.innerHTML = '';
-        list.forEach((item) => {
-          const priceStr = formatPrice(item.price);
-          const consumedTime = formatUpdatedTimeLabel(item.consumedAt);
-          const card = document.createElement('div');
-          card.className = 'p-3 rounded-2xl bg-[#F5F1EB]/75 border border-[#E6DFD5] flex items-center justify-between gap-2';
-          card.innerHTML = `
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold text-[#2E2620] truncate">${escapeHTML(item.name)}</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-white border border-[#E6DFD5] text-[#7A6E65]">${escapeHTML(item.storage)}</span>
-              </div>
-              <div class="text-[11px] text-[#7A6E65] mt-1 flex flex-wrap gap-x-2">
-                ${consumedTime ? `<span>소비: ${consumedTime}</span>` : ''}
-                ${(item.store || priceStr) ? `<span>🏷️ ${escapeHTML([item.store, priceStr].filter(Boolean).join(' · '))}</span>` : ''}
-                ${item.note ? `<span>📝 ${escapeHTML(item.note)}</span>` : ''}
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" class="btn-restore px-2.5 py-1.5 rounded-xl bg-[#8B6B4F] hover:bg-[#2E2620] text-white text-[11px] font-bold transition">
-                ↩ 복구
-              </button>
-              <button type="button" class="btn-del-hist px-2 py-1.5 rounded-xl bg-white border border-[#E6DFD5] text-[#C85A53] hover:bg-red-50 text-[11px] font-bold transition">
-                삭제
-              </button>
-            </div>
-          `;
-          card.querySelector('.btn-restore').addEventListener('click', () => restoreFridgeItem(item.id));
-          card.querySelector('.btn-del-hist').addEventListener('click', () => deleteHistoryItem(item.id));
-          body.appendChild(card);
-        });
-      } else {
-        // 가격 비교 탭: 보유 + 소비 기록 모두 합산하여 가격 있는 항목 최저가순 비교
-        const combined = [
-          ...fridgeItems.map((i) => Object.assign({}, i, { _status: '보유중' })),
-          ...fridgeHistory.map((i) => Object.assign({}, i, { _status: '소비완료' })),
-        ].filter((item) => {
-          if (!item.price && !item.store) return false;
+        const list = fridgeHistory.filter((item) => {
           if (!q) return true;
           return `${item.name} ${item.store} ${item.note}`.toLowerCase().includes(q);
         });
 
-        combined.sort((a, b) => {
-          if (a.price && b.price) return a.price - b.price;
-          if (a.price) return -1;
-          if (b.price) return 1;
-          return a.name.localeCompare(b.name);
-        });
-
-        if (combined.length === 0) {
-          body.innerHTML = `<div class="py-10 text-center text-xs text-[#7A6E65]">구매처나 가격이 기록된 항목이 없습니다.</div>`;
+        if (list.length === 0) {
+          bodyEl.innerHTML = `<div class="py-10 text-center text-xs text-[#7A6E65]">소비 완료 기록이 없습니다.</div>`;
           return;
         }
 
-        const minPrice = combined.find((i) => i.price > 0)?.price || null;
-        body.innerHTML = '';
-        combined.forEach((item) => {
-          const isCheapest = q && minPrice && item.price === minPrice;
+        list.forEach((item) => {
+          const sMeta = STORAGE_META[item.storage] || STORAGE_META.냉장;
+          const timeLabel = formatUpdatedTimeLabel(item.consumedAt);
+          const priceStr = formatPrice(item.price);
+          const metaParts = [];
+          if (item.store) metaParts.push(`🏷️ ${item.store}`);
+          if (priceStr) metaParts.push(priceStr);
+          if (item.note) metaParts.push(`📝 ${item.note}`);
+
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-2xl bg-[#F5F1EB]/75 border border-[#E6DFD5] flex items-center justify-between gap-2';
+          row.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs">${sMeta.icon}</span>
+                <span class="text-sm font-bold text-[#2E2620] truncate">${escapeHTML(item.name)}</span>
+                ${timeLabel ? `<span class="text-[10px] text-[#7A6E65] tabular-nums">${timeLabel} 소비</span>` : ''}
+              </div>
+              <div class="text-[11px] text-[#7A6E65] mt-0.5 truncate">
+                ${metaParts.length > 0 ? escapeHTML(metaParts.join(' · ')) : `소비기한 ${escapeHTML(item.expiryDate)}`}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="btn-restore px-2.5 py-1.5 rounded-xl bg-[#8B6B4F] hover:bg-[#2E2620] text-white text-xs font-bold transition active:scale-95">
+                ↩ 되돌리기
+              </button>
+              <button type="button" class="btn-del-history p-1.5 rounded-xl bg-white border border-[#E6DFD5] text-[#C85A53] hover:bg-red-50 text-xs font-bold" title="기록 영구 삭제">
+                ✕
+              </button>
+            </div>
+          `;
+          row.querySelector('.btn-restore').addEventListener('click', () => restoreFridgeItem(item.id));
+          row.querySelector('.btn-del-history').addEventListener('click', () => deleteFridgeHistoryItem(item.id));
+          bodyEl.appendChild(row);
+        });
+      } else {
+        const records = getAllLedgerRecords()
+          .filter((item) => (!q ? true : `${item.name} ${item.store} ${item.note}`.toLowerCase().includes(q)))
+          .sort((a, b) => {
+            if (q) {
+              if (a.price && b.price) return a.price - b.price;
+              if (a.price) return -1;
+              if (b.price) return 1;
+            }
+            return (b.purchasedAt || '').localeCompare(a.purchasedAt || '');
+          });
+
+        if (records.length === 0) {
+          bodyEl.innerHTML = `<div class="py-10 text-center text-xs text-[#7A6E65]">비교할 구매처·가격 기록이 없습니다.</div>`;
+          return;
+        }
+
+        const minPrice = q ? (records.find((r) => r.price > 0)?.price || null) : null;
+        records.forEach((item) => {
+          const isCheapest = Boolean(q && minPrice && item.price === minPrice);
           const card = document.createElement('div');
           card.className = `p-3 rounded-2xl border flex items-center justify-between gap-2 ${
             isCheapest ? 'bg-[#4A6B53]/10 border-[#4A6B53]/35' : 'bg-[#F5F1EB]/75 border-[#E6DFD5]'
@@ -2320,108 +2867,298 @@
           card.innerHTML = `
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold text-[#2E2620] truncate">${escapeHTML(item.name)}</span>
+                <span class="text-sm font-bold text-[#2E2620] truncate">${escapeHTML(item.name)}</span>
                 ${isCheapest ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#4A6B53] text-white">최저가</span>` : ''}
                 <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-white border border-[#E6DFD5] text-[#7A6E65]">${item._status}</span>
               </div>
-              <div class="text-[11px] text-[#7A6E65] mt-1">
-                ${escapeHTML(item.store || '구매처 미입력')}${item.note ? ` · ${escapeHTML(item.note)}` : ''}
+              <div class="text-xs text-[#7A6E65] mt-0.5 truncate">
+                🏷️ ${escapeHTML(item.store || '구매처 미입력')}${item.note ? ` · ${escapeHTML(item.note)}` : ''}
               </div>
             </div>
             <div class="text-right shrink-0">
               <div class="text-sm font-bold text-[#8B6B4F] tabular-nums">${formatPrice(item.price) || '-'}</div>
-              <div class="text-[10px] text-[#7A6E65] tabular-nums">${escapeHTML(item.expiryDate)}</div>
+              <div class="text-[10px] text-[#7A6E65] tabular-nums">${escapeHTML(item.purchasedAt || '')}</div>
             </div>
           `;
-          body.appendChild(card);
+          bodyEl.appendChild(card);
         });
       }
     }
 
-    function openFridgeModal(item = null) {
-      const titleEl = document.getElementById('fridge-modal-title');
-      const editIdEl = document.getElementById('fridge-edit-id');
-      const nameEl = document.getElementById('fridge-input-name');
-      const storeEl = document.getElementById('fridge-input-store');
-      const priceEl = document.getElementById('fridge-input-price');
-      const storageEl = document.getElementById('fridge-input-storage');
-      const noteEl = document.getElementById('fridge-input-note');
-      const expiryEl = document.getElementById('fridge-input-expiry');
+    // --- 선택 모듈: 장보기 가격 비교 · 가계부 준비 보드 렌더링 ---
+    function getAllLedgerRecords() {
+      return [
+        ...fridgeItems.map((i) => Object.assign({}, i, { _status: '보유중' })),
+        ...fridgeHistory.map((i) => Object.assign({}, i, { _status: '소비완료' })),
+      ].filter((item) => Boolean(item.store || item.price));
+    }
 
-      if (item) {
-        titleEl.textContent = '냉장고 재료 수정';
-        editIdEl.value = item.id;
-        nameEl.value = item.name;
-        storeEl.value = item.store || '';
-        priceEl.value = item.price || '';
-        storageEl.value = STORAGE_TYPES.includes(item.storage) ? item.storage : '냉장';
-        noteEl.value = item.note || '';
-        expiryEl.value = item.expiryDate || addDaysStr(7);
-      } else {
-        titleEl.textContent = '냉장고 재료 등록';
-        editIdEl.value = '';
-        nameEl.value = '';
-        storeEl.value = '';
-        priceEl.value = '';
-        // 현재 보고 있는 탭에 맞춰 보관 위치 자동 선택
-        storageEl.value = STORAGE_TYPES.includes(currentFridgeFilter) ? currentFridgeFilter : '냉장';
-        noteEl.value = '';
-        expiryEl.value = addDaysStr(7);
+    function renderLedgerSection() {
+      const monthTotalEl = document.getElementById('ledger-month-total');
+      const countEl = document.getElementById('ledger-item-count');
+      const topStoreEl = document.getElementById('ledger-top-store');
+      const listEl = document.getElementById('ledger-list');
+      if (!listEl) return;
+
+      const records = getAllLedgerRecords();
+      const now = new Date();
+      const ymPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+      let monthSum = 0;
+      const storeFreq = {};
+      records.forEach((r) => {
+        const refDate = r.purchasedAt || (r.consumedAt ? r.consumedAt.slice(0, 10) : '');
+        if (r.price && refDate.startsWith(ymPrefix)) {
+          monthSum += Number(r.price) || 0;
+        }
+        if (r.store) {
+          storeFreq[r.store] = (storeFreq[r.store] || 0) + 1;
+        }
+      });
+
+      const topStore = Object.entries(storeFreq).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
+      monthTotalEl.textContent = `${monthSum.toLocaleString('ko-KR')}원`;
+      countEl.textContent = `${records.length}건`;
+      topStoreEl.textContent = topStore;
+
+      const q = (document.getElementById('ledger-search-input')?.value || '').trim().toLowerCase();
+      const filtered = records
+        .filter((r) => (!q ? true : `${r.name} ${r.store} ${r.note}`.toLowerCase().includes(q)))
+        .sort((a, b) => {
+          if (q) {
+            if (a.price && b.price) return a.price - b.price;
+            if (a.price) return -1;
+            if (b.price) return 1;
+          }
+          return (b.purchasedAt || '').localeCompare(a.purchasedAt || '');
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="py-8 text-center text-xs text-[#7A6E65]">저장된 구매처·가격 데이터가 없습니다. 영수증 AI 인식이나 수동 입력 시 자동으로 쌓입니다.</div>`;
+        return;
       }
 
-      const modal = document.getElementById('fridge-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => nameEl.focus(), 50);
+      const minPrice = q ? (filtered.find((i) => i.price > 0)?.price || null) : null;
+      listEl.innerHTML = '';
+      filtered.forEach((item) => {
+        const isCheapest = Boolean(q && minPrice && item.price === minPrice);
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-2xl border flex items-center justify-between gap-2 ${
+          isCheapest ? 'bg-[#4A6B53]/10 border-[#4A6B53]/35' : 'bg-[#F5F1EB]/70 border-[#E6DFD5]'
+        }`;
+        card.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-sm font-bold text-[#2E2620] truncate">${escapeHTML(item.name)}</span>
+              ${isCheapest ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#4A6B53] text-white">최저가</span>` : ''}
+              <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-white border border-[#E6DFD5] text-[#7A6E65]">${item._status}</span>
+            </div>
+            <div class="text-xs text-[#7A6E65] mt-0.5">
+              🏷️ ${escapeHTML(item.store || '구매처 미입력')}${item.note ? ` · ${escapeHTML(item.note)}` : ''}
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-sm font-bold text-[#8B6B4F] tabular-nums">${formatPrice(item.price) || '-'}</div>
+            <div class="text-[10px] text-[#7A6E65] tabular-nums">구매 ${escapeHTML(item.purchasedAt || '-')}</div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
     }
 
-    function closeFridgeModal() {
-      const modal = document.getElementById('fridge-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    function exportLedgerCSV() {
+      const records = getAllLedgerRecords();
+      if (records.length === 0) {
+        showToast('내보낼 구매 데이터가 아직 없습니다.');
+        return;
+      }
+      const header = ['구매일', '품목명', '구매처', '가격(원)', '비고', '보관위치', '소비기한', '상태'];
+      const rows = records.map((r) => [
+        r.purchasedAt || '',
+        r.name || '',
+        r.store || '',
+        r.price || '',
+        r.note || '',
+        r.storage || '',
+        r.expiryDate || '',
+        r._status || '',
+      ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+      const csvContent = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `장보기_가계부_${formatDateKey(new Date())}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('장보기 가격 데이터를 CSV 파일로 내보냈습니다.');
     }
 
-    // --- AI 사진 인식 (식재료·영수증) ---
-    function resizeImageToBase64(file, maxDim = 1024) {
+    // --- AI 사진 인식 (1단계: 인터랙티브 영역 자르기 -> 2단계: 고속/정밀 인식) ---
+    function loadImageFromFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error('파일 읽기 실패'));
         reader.onload = (e) => {
           const img = new Image();
           img.onerror = () => reject(new Error('이미지 디코딩 실패'));
-          img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-              else { w = Math.round((w * maxDim) / h); h = maxDim; }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-            resolve({ dataUrl, base64: dataUrl.split(',')[1], mimeType: 'image/jpeg' });
-          };
+          img.onload = () => resolve({ img, dataUrl: e.target.result });
           img.src = e.target.result;
         };
         reader.readAsDataURL(file);
       });
     }
 
-    function openAIScanModal(previewDataUrl) {
-      document.getElementById('ai-scan-preview').src = previewDataUrl;
-      document.getElementById('ai-scan-status').textContent = '사진을 분석하고 있습니다...';
-      document.getElementById('ai-scan-loading').classList.remove('hidden');
-      document.getElementById('ai-scan-results').classList.add('hidden');
-      document.getElementById('ai-bulk-store-bar').classList.add('hidden');
-      document.getElementById('ai-bulk-store-input').value = '';
-      document.getElementById('ai-scan-confirm').disabled = true;
+    function showAIScanStage(stage) {
+      const cropStage = document.getElementById('ai-crop-stage');
+      const analyzeStage = document.getElementById('ai-analyze-stage');
+      const titleEl = document.getElementById('ai-scan-modal-title');
+      const cropSubmitBtn = document.getElementById('btn-crop-submit');
+      const confirmBtn = document.getElementById('ai-scan-confirm');
 
-      const modal = document.getElementById('ai-scan-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      if (stage === 'crop') {
+        titleEl.textContent = '1단계: 인식할 영역 자르기';
+        cropStage.classList.remove('hidden');
+        analyzeStage.classList.add('hidden');
+        cropSubmitBtn.classList.remove('hidden');
+        confirmBtn.classList.add('hidden');
+      } else {
+        titleEl.textContent = '2단계: AI 식재료 인식 결과';
+        cropStage.classList.add('hidden');
+        analyzeStage.classList.remove('hidden');
+        cropSubmitBtn.classList.add('hidden');
+        confirmBtn.classList.remove('hidden');
+      }
+    }
+
+    function updateCropBoxVisual() {
+      const selEl = document.getElementById('crop-selection');
+      const hintEl = document.getElementById('crop-size-hint');
+      if (!selEl || !cropState.img) return;
+
+      const { x, y, w, h } = cropState.rect;
+      selEl.style.left = `${(x * 100).toFixed(2)}%`;
+      selEl.style.top = `${(y * 100).toFixed(2)}%`;
+      selEl.style.width = `${(w * 100).toFixed(2)}%`;
+      selEl.style.height = `${(h * 100).toFixed(2)}%`;
+
+      const srcW = Math.round(cropState.img.naturalWidth * w);
+      const srcH = Math.round(cropState.img.naturalHeight * h);
+      let outW = srcW;
+      let outH = srcH;
+      if (outW > cropState.maxDim || outH > cropState.maxDim) {
+        if (outW >= outH) { outH = Math.round((outH * cropState.maxDim) / outW); outW = cropState.maxDim; }
+        else { outW = Math.round((outW * cropState.maxDim) / outH); outH = cropState.maxDim; }
+      }
+      const modeLabel = cropState.maxDim <= 800 ? '⚡ 빠른 인식' : '🔍 고화질';
+      if (hintEl) {
+        hintEl.textContent = `${modeLabel} · 선택 영역 ${outW} × ${outH}px로 축소 전송 (원본 대비 용량 절감)`;
+      }
+    }
+
+    function setCropPreset(type) {
+      if (type === 'full') cropState.rect = { x: 0.02, y: 0.02, w: 0.96, h: 0.96 };
+      else if (type === 'receipt') cropState.rect = { x: 0.08, y: 0.16, w: 0.84, h: 0.64 };
+      else if (type === 'center') cropState.rect = { x: 0.14, y: 0.14, w: 0.72, h: 0.72 };
+      updateCropBoxVisual();
+    }
+
+    function setupCropPointerEvents() {
+      const selEl = document.getElementById('crop-selection');
+      const imgBox = document.getElementById('crop-image-box');
+      if (!selEl || !imgBox) return;
+
+      const getPoint = (e) => (e.touches && e.touches[0]) ? e.touches[0] : e;
+
+      const onStart = (e) => {
+        const handleEl = e.target.closest('.crop-handle');
+        const mode = handleEl ? handleEl.dataset.handle : (e.target.closest('#crop-selection') ? 'move' : null);
+        if (!mode) return;
+        e.preventDefault();
+        const pt = getPoint(e);
+        cropState.dragMode = mode;
+        cropState.startClientX = pt.clientX;
+        cropState.startClientY = pt.clientY;
+        cropState.startRect = Object.assign({}, cropState.rect);
+      };
+
+      const onMove = (e) => {
+        if (!cropState.dragMode || !cropState.startRect) return;
+        e.preventDefault();
+        const bounds = imgBox.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+
+        const pt = getPoint(e);
+        const dx = (pt.clientX - cropState.startClientX) / bounds.width;
+        const dy = (pt.clientY - cropState.startClientY) / bounds.height;
+        const sr = cropState.startRect;
+        const minSize = 0.12;
+        let { x, y, w, h } = sr;
+
+        if (cropState.dragMode === 'move') {
+          x = Math.max(0, Math.min(1 - w, sr.x + dx));
+          y = Math.max(0, Math.min(1 - h, sr.y + dy));
+        } else {
+          let left = sr.x;
+          let top = sr.y;
+          let right = sr.x + sr.w;
+          let bottom = sr.y + sr.h;
+
+          if (cropState.dragMode.includes('w')) left = Math.max(0, Math.min(right - minSize, sr.x + dx));
+          if (cropState.dragMode.includes('e')) right = Math.min(1, Math.max(left + minSize, sr.x + sr.w + dx));
+          if (cropState.dragMode.includes('n')) top = Math.max(0, Math.min(bottom - minSize, sr.y + dy));
+          if (cropState.dragMode.includes('s')) bottom = Math.min(1, Math.max(top + minSize, sr.y + sr.h + dy));
+
+          x = left;
+          y = top;
+          w = right - left;
+          h = bottom - top;
+        }
+
+        cropState.rect = { x, y, w, h };
+        updateCropBoxVisual();
+      };
+
+      const onEnd = () => {
+        cropState.dragMode = null;
+        cropState.startRect = null;
+      };
+
+      selEl.addEventListener('mousedown', onStart);
+      selEl.addEventListener('touchstart', onStart, { passive: false });
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('mouseup', onEnd);
+      window.addEventListener('touchend', onEnd);
+    }
+
+    function exportCroppedBase64() {
+      const img = cropState.img;
+      const { x, y, w, h } = cropState.rect;
+      const sx = Math.round(img.naturalWidth * x);
+      const sy = Math.round(img.naturalHeight * y);
+      const sw = Math.max(10, Math.round(img.naturalWidth * w));
+      const sh = Math.max(10, Math.round(img.naturalHeight * h));
+
+      let dw = sw;
+      let dh = sh;
+      const maxDim = cropState.maxDim || 800;
+      if (dw > maxDim || dh > maxDim) {
+        if (dw >= dh) { dh = Math.round((dh * maxDim) / dw); dw = maxDim; }
+        else { dw = Math.round((dw * maxDim) / dh); dh = maxDim; }
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = dw;
+      canvas.height = dh;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
+      const quality = maxDim <= 800 ? 0.78 : 0.86;
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      return { dataUrl, base64: dataUrl.split(',')[1], mimeType: 'image/jpeg' };
     }
 
     function closeAIScanModal() {
@@ -2430,6 +3167,8 @@
       modal.classList.remove('flex');
       document.getElementById('fridge-photo-input').value = '';
       scannedPendingItems = [];
+      cropState.img = null;
+      cropState.dataUrl = '';
     }
 
     function syncAIScanInputsToState() {
@@ -2511,8 +3250,36 @@
 
     async function handleFridgePhotoSelected(file) {
       try {
-        const { dataUrl, base64, mimeType } = await resizeImageToBase64(file);
-        openAIScanModal(dataUrl);
+        const { img, dataUrl } = await loadImageFromFile(file);
+        cropState.img = img;
+        cropState.dataUrl = dataUrl;
+        cropState.rect = { x: 0.04, y: 0.06, w: 0.92, h: 0.88 };
+
+        const srcImgEl = document.getElementById('crop-source-img');
+        srcImgEl.src = dataUrl;
+        showAIScanStage('crop');
+
+        const modal = document.getElementById('ai-scan-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(updateCropBoxVisual);
+      } catch (err) {
+        showToast('사진을 불러오지 못했습니다. 다시 시도해 주세요.');
+      }
+    }
+
+    async function runAIScanFromCrop() {
+      if (!cropState.img) return;
+      try {
+        const { dataUrl, base64, mimeType } = exportCroppedBase64();
+        document.getElementById('ai-scan-preview').src = dataUrl;
+        document.getElementById('ai-scan-status').textContent = '선택한 영역을 분석하고 있습니다...';
+        document.getElementById('ai-scan-loading').classList.remove('hidden');
+        document.getElementById('ai-scan-results').classList.add('hidden');
+        document.getElementById('ai-bulk-store-bar').classList.add('hidden');
+        document.getElementById('ai-bulk-store-input').value = '';
+        document.getElementById('ai-scan-confirm').disabled = true;
+        showAIScanStage('analyze');
 
         const apiKey = (appSettings.geminiApiKey || '').trim();
         const todayStr = formatDateKey(new Date());
@@ -2523,7 +3290,8 @@
 - expiryDate: YYYY-MM-DD 형식. 사진에 소비기한이 보이면 그대로, 없으면 오늘(${todayStr}) 기준으로 해당 식재료의 일반적인 권장 소비기한을 추정
 - store: 영수증이나 포장지에 구매처(코스트코, 이마트, 쿠팡 등)가 보이면 입력, 없으면 ""
 - price: 원 단위 숫자만 (없으면 0)
-- note: 수량·용량·할인 여부 등 짧은 메모 (없으면 "")`;
+- note: 수량·용량·할인 여부 등 짧은 메모 (없으면 "")
+- purchasedAt: 영수증에 구매일이 보이면 YYYY-MM-DD, 없으면 "${todayStr}"`;
 
         const payload = {
           contents: [{
@@ -2549,6 +3317,7 @@
                       store: { type: 'STRING' },
                       price: { type: 'NUMBER' },
                       note: { type: 'STRING' },
+                      purchasedAt: { type: 'STRING' },
                     },
                     required: ['name', 'storage', 'expiryDate', 'store', 'price', 'note'],
                   },
@@ -2588,6 +3357,7 @@
           store: String(it.store || '').trim(),
           price: Number(it.price) > 0 ? Math.round(Number(it.price)) : null,
           note: String(it.note || '').trim(),
+          purchasedAt: /^\d{4}-\d{2}-\d{2}$/.test(it.purchasedAt || '') ? it.purchasedAt : todayStr,
         })).filter((it) => it.name);
 
         document.getElementById('ai-scan-status').textContent = `${scannedPendingItems.length}개 식재료를 인식했습니다! 확인 후 등록해 주세요.`;
@@ -3117,7 +3887,7 @@ ${ingredientsSummary}
       const gasUrl = (appSettings.gasUrl || '').trim();
       if (!gasUrl) {
         if (showFeedback) {
-          showToast(isFridgeOnlyMode
+          showToast(isOnlyFridgeActive()
             ? '설정에서 Apps Script URL을 넣으면 기기 간 동기화됩니다.'
             : '날씨를 새로고침했습니다. (일정은 샘플 모드)');
         }
@@ -3211,7 +3981,7 @@ ${ingredientsSummary}
         }
 
         if (showFeedback) {
-          showToast(isFridgeOnlyMode
+          showToast(isOnlyFridgeActive()
             ? '냉장고·추천 요리를 최신으로 동기화했습니다.'
             : '날씨·일정·D-Day·냉장고를 모두 동기화했습니다.');
         }
@@ -3409,8 +4179,11 @@ function doPost(e) {
     }
 
     function openSettingsModal() {
-      const modeRadio = document.querySelector(`input[name="setting-view-mode"][value="${isFridgeOnlyMode ? 'fridge' : 'full'}"]`);
-      if (modeRadio) modeRadio.checked = true;
+      const activeNames = MODULE_DEFINITIONS.filter((m) => activeModules[m.key]).map((m) => m.label.split(' ')[0]);
+      const summaryEl = document.getElementById('settings-active-modules-summary');
+      if (summaryEl) {
+        summaryEl.textContent = `켜진 모듈: ${activeNames.join(', ')}`;
+      }
 
       const mapping = appSettings.calendarMapping || DEFAULT_SETTINGS.calendarMapping;
       document.getElementById('input-map-joint').value = mapping.joint || '';
@@ -3467,7 +4240,6 @@ function doPost(e) {
     }
 
     async function saveSettingsFromModal() {
-      const selectedViewMode = document.querySelector('input[name="setting-view-mode"]:checked')?.value || 'full';
       const prevGasUrl = (appSettings.gasUrl || '').trim();
 
       appSettings.calendarMapping = {
@@ -3500,7 +4272,7 @@ function doPost(e) {
 
       saveJSON(STORAGE_KEYS.SETTINGS, appSettings);
       closeSettingsModal();
-      setFridgeOnlyMode(selectedViewMode === 'fridge', true);
+      applyModulesLayout();
       renderDDays();
       renderWeeklySchedule();
       renderCalendar();
@@ -3525,7 +4297,7 @@ function doPost(e) {
     // 11. 이벤트 바인딩 및 초기화
     // =========================================================================
     function init() {
-      isFridgeOnlyMode = resolveInitialViewMode();
+      activeModules = resolveInitialModules();
 
       updateClock();
       setInterval(updateClock, 1000);
@@ -3533,8 +4305,9 @@ function doPost(e) {
       renderDDays();
       renderWeeklySchedule();
       renderCalendar();
-      applyViewMode();
+      applyModulesLayout();
       updateRecipeButtonPreview();
+      setupCropPointerEvents();
 
       fetchWeather(false);
       setInterval(() => {
@@ -3556,11 +4329,34 @@ function doPost(e) {
         if (typeof fn === 'function') fn();
       });
 
-      // 상단 버튼 및 화면 모드 전환
-      document.getElementById('btn-enter-fridge-mode').addEventListener('click', () => setFridgeOnlyMode(true));
-      document.getElementById('btn-exit-fridge-mode').addEventListener('click', () => setFridgeOnlyMode(false));
-      document.getElementById('btn-fridge-mode-refresh').addEventListener('click', () => syncFromCloud(true));
-      document.getElementById('btn-fridge-mode-settings').addEventListener('click', openSettingsModal);
+      // 상단 버튼 및 화면 모듈 커스텀 모달
+      document.getElementById('btn-open-modules').addEventListener('click', openModuleModal);
+      document.getElementById('btn-compact-modules').addEventListener('click', openModuleModal);
+      document.getElementById('btn-settings-open-modules').addEventListener('click', () => {
+        closeSettingsModal();
+        openModuleModal();
+      });
+      document.getElementById('module-modal-close').addEventListener('click', closeModuleModal);
+      document.getElementById('module-modal-done').addEventListener('click', closeModuleModal);
+      document.querySelectorAll('[data-module-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => applyModulePreset(btn.dataset.modulePreset));
+      });
+
+      const copyModulesUrlHandler = () => {
+        try {
+          copyTextToClipboard(buildShareableModulesUrl(), '현재 모듈 조합 주소가 복사되었습니다!');
+        } catch (e) {
+          showToast('주소 복사에 실패했습니다.');
+        }
+      };
+      document.getElementById('btn-copy-module-url').addEventListener('click', copyModulesUrlHandler);
+      document.getElementById('btn-copy-fridge-url').addEventListener('click', copyModulesUrlHandler);
+
+      document.getElementById('btn-compact-refresh').addEventListener('click', () => {
+        if (activeModules.weather) fetchWeather(false);
+        syncFromCloud(true);
+      });
+      document.getElementById('btn-compact-settings').addEventListener('click', openSettingsModal);
       document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
       document.getElementById('btn-weather-loc').addEventListener('click', openSettingsModal);
       document.getElementById('btn-refresh').addEventListener('click', () => {
@@ -3571,17 +4367,72 @@ function doPost(e) {
         fridgeSearchQuery = e.target.value;
         renderFridgeList();
       });
-      document.getElementById('btn-copy-fridge-url').addEventListener('click', () => {
-        try {
-          const url = new URL(window.location.href);
-          url.searchParams.set('mode', 'fridge');
-          copyTextToClipboard(url.toString(), '휴대폰 냉장고 전용 주소가 복사되었습니다!');
-        } catch (e) {
-          showToast('배포된 주소 뒤에 ?mode=fridge 를 붙여 접속해 주세요.');
-        }
+      document.getElementById('ledger-search-input').addEventListener('input', renderLedgerSection);
+      document.getElementById('btn-export-ledger-csv').addEventListener('click', exportLedgerCSV);
+      // 주간 일정 7일/2주 전환, 날짜순/사람별 전환, 필터 칩 및 빠른 메모
+      const btnRange7 = document.getElementById('btn-range-7');
+      const btnRange14 = document.getElementById('btn-range-14');
+      btnRange7.addEventListener('click', () => {
+        weeklyRangeDays = 7;
+        btnRange7.className = 'px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
+        btnRange14.className = 'px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
+        renderWeeklySchedule();
+      });
+      btnRange14.addEventListener('click', () => {
+        weeklyRangeDays = 14;
+        btnRange14.className = 'px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
+        btnRange7.className = 'px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
+        renderWeeklySchedule();
       });
 
-      // D-Day 선택 모달
+      const btnViewTimeline = document.getElementById('btn-weekly-view-timeline');
+      const btnViewOwner = document.getElementById('btn-weekly-view-owner');
+      btnViewTimeline.addEventListener('click', () => {
+        weeklyViewMode = 'timeline';
+        btnViewTimeline.className = 'px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
+        btnViewOwner.className = 'px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
+        renderWeeklySchedule();
+      });
+      btnViewOwner.addEventListener('click', () => {
+        weeklyViewMode = 'owner';
+        btnViewOwner.className = 'px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
+        btnViewTimeline.className = 'px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
+        renderWeeklySchedule();
+      });
+
+      document.getElementById('btn-weekly-quick-memo').addEventListener('click', () => {
+        openMemoModal(formatDateKey(new Date()));
+      });
+
+      document.querySelectorAll('.weekly-filter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          weeklyOwnerFilter = chip.dataset.weeklyFilter;
+          document.querySelectorAll('.weekly-filter-chip').forEach((c) => {
+            const key = c.dataset.weeklyFilter;
+            const active = key === weeklyOwnerFilter;
+            if (key === 'all') {
+              c.className = active
+                ? 'weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#2E2620] text-white transition'
+                : 'weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#F5F1EB] text-[#7A6E65] border border-[#E6DFD5] transition';
+            } else if (key === 'joint') {
+              c.className = active
+                ? 'weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#4A6B53] text-white transition flex items-center gap-1.5'
+                : 'weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#F5F1EB] text-[#4A6B53] border border-[#4A6B53]/25 hover:bg-[#4A6B53]/10 transition flex items-center gap-1.5';
+            } else if (key === 'mine') {
+              c.className = active
+                ? 'weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#527A9E] text-white transition flex items-center gap-1.5'
+                : 'weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#F5F1EB] text-[#527A9E] border border-[#527A9E]/25 hover:bg-[#527A9E]/10 transition flex items-center gap-1.5';
+            } else if (key === 'wife') {
+              c.className = active
+                ? 'weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#C86D67] text-white transition flex items-center gap-1.5'
+                : 'weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#F5F1EB] text-[#C86D67] border border-[#C86D67]/25 hover:bg-[#C86D67]/10 transition flex items-center gap-1.5';
+            }
+          });
+          renderWeeklySchedule();
+        });
+      });
+
+      // 일정에서 D-Day 선택 모달
       document.getElementById('btn-open-dday-picker').addEventListener('click', openDDayPickerModal);
       document.getElementById('btn-settings-pick-dday').addEventListener('click', openDDayPickerModal);
       document.getElementById('dday-picker-close').addEventListener('click', closeDDayPickerModal);
@@ -3598,7 +4449,7 @@ function doPost(e) {
         renderDDayPickerList();
       });
 
-      // 추천 요리 모달
+      // AI 추천 요리 모달
       document.getElementById('btn-open-recipe-modal').addEventListener('click', openRecipeModal);
       document.getElementById('recipe-modal-close').addEventListener('click', closeRecipeModal);
       document.getElementById('recipe-modal-done').addEventListener('click', closeRecipeModal);
@@ -3610,28 +4461,8 @@ function doPost(e) {
             b.className = 'recipe-theme-btn px-2.5 py-1.5 rounded-xl bg-[#F5F1EB] text-[#7A6E65] hover:text-[#2E2620] transition';
           });
           btn.className = 'recipe-theme-btn px-2.5 py-1.5 rounded-xl bg-[#4A6B53] text-white transition';
-          generateRecipeSuggestions(true, false);
+          generateRecipeSuggestions(false, false);
         });
-      });
-
-      // 주간 일정 7일/2주 전환 및 빠른 메모
-      const btnRange7 = document.getElementById('btn-range-7');
-      const btnRange14 = document.getElementById('btn-range-14');
-      btnRange7.addEventListener('click', () => {
-        weeklyRangeDays = 7;
-        btnRange7.className = 'px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
-        btnRange14.className = 'px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
-        renderWeeklySchedule();
-      });
-      btnRange14.addEventListener('click', () => {
-        weeklyRangeDays = 14;
-        btnRange14.className = 'px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
-        btnRange7.className = 'px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
-        renderWeeklySchedule();
-      });
-
-      document.querySelectorAll('[data-quick-memo-owner]').forEach((btn) => {
-        btn.addEventListener('click', () => openMemoModal(formatDateKey(new Date()), btn.dataset.quickMemoOwner));
       });
 
       // 날씨 프리셋 & 위치 감지
@@ -3803,6 +4634,7 @@ function doPost(e) {
             storage,
             note,
             expiryDate,
+            purchasedAt: formatDateKey(new Date()),
           });
           showToast(`'${name}' 냉장고에 등록되었습니다.`);
         }
@@ -3813,11 +4645,36 @@ function doPost(e) {
         pushFridgeToCloud();
       });
 
-      // AI 사진 인식
+      // AI 사진 인식 & 1단계 영역 자르기
       document.getElementById('fridge-photo-input').addEventListener('change', (e) => {
         const file = e.target.files?.[0];
         if (file) handleFridgePhotoSelected(file);
       });
+      document.getElementById('btn-crop-full').addEventListener('click', () => setCropPreset('full'));
+      document.getElementById('btn-crop-receipt').addEventListener('click', () => setCropPreset('receipt'));
+      document.getElementById('btn-crop-center').addEventListener('click', () => setCropPreset('center'));
+
+      const btnFast = document.getElementById('btn-crop-quality-fast');
+      const btnHd = document.getElementById('btn-crop-quality-hd');
+      btnFast.addEventListener('click', () => {
+        cropState.maxDim = 800;
+        btnFast.className = 'px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
+        btnHd.className = 'px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
+        updateCropBoxVisual();
+      });
+      btnHd.addEventListener('click', () => {
+        cropState.maxDim = 1280;
+        btnHd.className = 'px-2.5 py-1 rounded-lg bg-white text-[#2E2620] shadow-sm transition';
+        btnFast.className = 'px-2.5 py-1 rounded-lg text-[#7A6E65] hover:text-[#2E2620] transition';
+        updateCropBoxVisual();
+      });
+
+      document.getElementById('btn-crop-submit').addEventListener('click', runAIScanFromCrop);
+      document.getElementById('btn-recrop-photo').addEventListener('click', () => {
+        showAIScanStage('crop');
+        requestAnimationFrame(updateCropBoxVisual);
+      });
+
       document.getElementById('btn-apply-bulk-store').addEventListener('click', () => {
         const bulkStore = document.getElementById('ai-bulk-store-input').value.trim();
         if (!bulkStore) {
@@ -3846,6 +4703,7 @@ function doPost(e) {
               storage: STORAGE_TYPES.includes(item.storage) ? item.storage : '냉장',
               note: item.note || '',
               expiryDate: item.expiryDate,
+              purchasedAt: item.purchasedAt || formatDateKey(new Date()),
             });
             addedCount++;
           }
