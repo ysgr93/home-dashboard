@@ -123,7 +123,7 @@
       </div>
     </header>
 
-    <!-- ================= 2. 오늘의 생활 날씨 브리핑 카드 ================= -->
+    <!-- ================= 2. 생활 날씨 브리핑 카드 (18시 이후 자동 내일 옷차림 전환) ================= -->
     <section id="weather-section" class="bg-white border border-[#E6DFD5] rounded-3xl p-4 sm:p-5 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <!-- 좌측: 현재 기온 및 기본 상태 -->
@@ -151,36 +151,36 @@
           </div>
         </div>
 
-        <!-- 우측: 어제 비교 / 우산 / 옷차림 3종 가이드 -->
+        <!-- 우측: 기온 비교 / 우산 / 옷차림 3종 가이드 -->
         <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <!-- 어제 대비 기온 비교 -->
+          <!-- 기온 비교 (낮: 어제와 비교 / 저녁 18시 이후: 오늘과 내일 비교) -->
           <div id="weather-compare-card" class="p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5">
             <span id="weather-compare-icon" class="text-lg shrink-0 select-none">🌡️</span>
             <div class="min-w-0">
-              <div class="text-[11px] font-semibold text-[#7A6E65]">어제와 비교</div>
+              <div id="weather-compare-label" class="text-[11px] font-semibold text-[#7A6E65]">어제와 비교</div>
               <div id="weather-compare-text" class="text-xs sm:text-[13px] font-bold text-[#2E2620] leading-snug">기온 비교 중...</div>
             </div>
           </div>
 
-          <!-- 우산 필요 여부 -->
+          <!-- 우산 필요 여부 (낮: 오늘 남은 시간 / 저녁 18시 이후: 내일) -->
           <div id="weather-umbrella-card" class="p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5">
             <span id="weather-umbrella-icon" class="text-lg shrink-0 select-none">🌂</span>
             <div class="min-w-0">
-              <div class="text-[11px] font-semibold text-[#7A6E65]">우산 챙기기</div>
+              <div id="weather-umbrella-label" class="text-[11px] font-semibold text-[#7A6E65]">우산 챙기기</div>
               <div id="weather-umbrella-text" class="text-xs sm:text-[13px] font-bold text-[#2E2620] leading-snug">강수 확인 중...</div>
             </div>
           </div>
 
-          <!-- 옷차림 추천 (전체 가로폭) -->
+          <!-- 옷차림 추천 (낮: 오늘의 옷차림 / 저녁 18시 이후: 내일의 옷차림) -->
           <div id="weather-outfit-card" class="sm:col-span-2 p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5">
             <span id="weather-outfit-icon" class="text-lg shrink-0 select-none">🧥</span>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="text-[11px] font-semibold text-[#8B6B4F]">오늘의 옷차림 가이드</span>
+                <span id="weather-outfit-title" class="text-[11px] font-semibold text-[#8B6B4F]">오늘의 옷차림 가이드</span>
                 <span id="weather-outfit-tag" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#8B6B4F] border border-[#E6DFD5]"></span>
               </div>
               <div id="weather-outfit-text" class="text-xs sm:text-[13px] font-bold text-[#2E2620] mt-0.5 leading-snug">
-                어제와 오늘 기온을 분석해 옷차림을 추천해 드립니다.
+                기온을 분석해 옷차림을 추천해 드립니다.
               </div>
             </div>
           </div>
@@ -221,7 +221,7 @@
         </div>
       </div>
 
-      <!-- 사람 필터 칩 (날짜순 타임라인에서 원하는 사람만 쏙 골라보기) -->
+      <!-- 사람 필터 칩 -->
       <div id="weekly-owner-filters" class="flex items-center gap-1.5 flex-wrap mb-3 text-xs font-semibold">
         <button type="button" data-weekly-filter="all" class="weekly-filter-chip px-3 py-1.5 rounded-xl bg-[#2E2620] text-white transition">
           전체
@@ -243,7 +243,7 @@
         </button>
       </div>
 
-      <!-- 직관 일정 렌더링 컨테이너 (오늘·내일·모레·N일 뒤 타임라인 또는 사람별 3단 보드) -->
+      <!-- 직관 일정 렌더링 컨테이너 -->
       <div id="weekly-board-container" class="space-y-2.5">
         <!-- JS로 렌더링 -->
       </div>
@@ -359,7 +359,7 @@
             <button type="button" data-filter="실온" class="fridge-tab py-1 rounded-xl text-[#7A6E65] hover:text-[#2E2620] transition truncate">실온</button>
           </div>
 
-          <!-- 빠른 재료 검색창 (냉장고 단독 모드 등에서 자동 표시) -->
+          <!-- 빠른 재료 검색창 -->
           <div id="fridge-search-wrap" class="hidden mb-2.5">
             <input id="fridge-search-input" type="search" placeholder="재료명·비고 빠른 검색 (장볼 때 확인용)"
               class="w-full bg-[#F5F1EB] border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-[#2E2620] placeholder:text-[#7A6E65]/70 focus:outline-none focus:border-[#8B6B4F]" />
@@ -734,7 +734,7 @@
                 <div class="border-r border-white/70"></div>
                 <div></div>
               </div>
-              <!-- 4개 모서리 리사이즈 핸들 (터치하기 쉽게 충분한 크기) -->
+              <!-- 4개 모서리 리사이즈 핸들 -->
               <div data-handle="nw" class="crop-handle absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full bg-white border-2 border-[#8B6B4F] shadow cursor-nwse-resize"></div>
               <div data-handle="ne" class="crop-handle absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-white border-2 border-[#8B6B4F] shadow cursor-nesw-resize"></div>
               <div data-handle="sw" class="crop-handle absolute -bottom-2.5 -left-2.5 w-6 h-6 rounded-full bg-white border-2 border-[#8B6B4F] shadow cursor-nesw-resize"></div>
@@ -939,37 +939,51 @@
           </p>
         </div>
 
-        <!-- 1) 일정 구분 (캘린더 이름 매핑) -->
+        <!-- 1) 동기화할 캘린더 선택 + 소유자 구분 매핑 -->
         <div class="p-4 rounded-2xl bg-[#F5F1EB]/70 border border-[#E6DFD5] space-y-3">
           <div>
-            <h4 class="text-sm font-bold text-[#8B6B4F] uppercase tracking-wider">일정 구분 (캘린더 이름 매핑)</h4>
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-[#8B6B4F] uppercase tracking-wider">표시할 캘린더 선택 · 소유자 구분</h4>
+              <div class="flex items-center gap-1 text-[11px] font-semibold">
+                <button id="btn-cal-select-all" type="button" class="px-2 py-1 rounded-lg bg-white border border-[#E6DFD5] text-[#2E2620] hover:bg-[#F5F1EB]">전체 선택</button>
+                <button id="btn-cal-select-none" type="button" class="px-2 py-1 rounded-lg bg-white border border-[#E6DFD5] text-[#7A6E65] hover:bg-[#F5F1EB]">전체 해제</button>
+              </div>
+            </div>
             <p class="text-[11px] text-[#7A6E65] mt-1 leading-relaxed">
-              아이폰·네이버·구글 캘린더 이름을 쉼표(,)로 구분해 적어두면 공동·승원·한울 일정으로 자동 분류됩니다.
+              단축어에서 넘어온 캘린더 중 <strong>체크한 캘린더만</strong> 대시보드(일정표·월간 달력·D-Day 선택)에 표시됩니다. (모든 기기에 자동 동기화)
             </p>
           </div>
-          <div>
-            <label class="flex items-center gap-1.5 text-xs font-semibold text-[#4A6B53] mb-1">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#4A6B53]"></span>
-              공동 일정 (가족/기념일) 캘린더명
-            </label>
-            <input id="input-map-joint" type="text"
-              class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs text-[#2E2620] focus:outline-none focus:border-[#4A6B53]" />
+
+          <!-- 감지된 캘린더 체크박스 목록 -->
+          <div id="settings-calendar-selector" class="flex flex-wrap gap-1.5 p-2.5 rounded-2xl bg-white border border-[#E6DFD5]">
+            <!-- JS로 렌더링 -->
           </div>
-          <div>
-            <label class="flex items-center gap-1.5 text-xs font-semibold text-[#527A9E] mb-1">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#527A9E]"></span>
-              승원 일정 캘린더명
-            </label>
-            <input id="input-map-mine" type="text"
-              class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs text-[#2E2620] focus:outline-none focus:border-[#527A9E]" />
-          </div>
-          <div>
-            <label class="flex items-center gap-1.5 text-xs font-semibold text-[#C86D67] mb-1">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#C86D67]"></span>
-              한울 일정 캘린더명
-            </label>
-            <input id="input-map-wife" type="text"
-              class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs text-[#2E2620] focus:outline-none focus:border-[#C86D67]" />
+
+          <div class="pt-1 border-t border-[#E6DFD5]/80 space-y-2.5">
+            <div>
+              <label class="flex items-center gap-1.5 text-xs font-semibold text-[#4A6B53] mb-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#4A6B53]"></span>
+                공동 일정 (가족/기념일) 캘린더명
+              </label>
+              <input id="input-map-joint" type="text"
+                class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs text-[#2E2620] focus:outline-none focus:border-[#4A6B53]" />
+            </div>
+            <div>
+              <label class="flex items-center gap-1.5 text-xs font-semibold text-[#527A9E] mb-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#527A9E]"></span>
+                승원 일정 캘린더명
+              </label>
+              <input id="input-map-mine" type="text"
+                class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs text-[#2E2620] focus:outline-none focus:border-[#527A9E]" />
+            </div>
+            <div>
+              <label class="flex items-center gap-1.5 text-xs font-semibold text-[#C86D67] mb-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#C86D67]"></span>
+                한울 일정 캘린더명
+              </label>
+              <input id="input-map-wife" type="text"
+                class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2 text-xs text-[#2E2620] focus:outline-none focus:border-[#C86D67]" />
+            </div>
           </div>
         </div>
 
@@ -987,7 +1001,7 @@
             <input id="input-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec"
               class="w-full bg-white border border-[#E6DFD5] rounded-2xl px-3.5 py-2.5 text-xs font-mono text-[#2E2620] focus:outline-none focus:border-[#8B6B4F]" />
             <p class="text-[11px] text-[#7A6E65] mt-1 leading-relaxed">
-              <strong>일정 · 냉장고 · 소비기록 · D-Day · 메모 · 날씨 지역 · 캘린더 구분 · 일일 AI 추천 요리</strong>가 모든 기기에 자동 동기화됩니다. (보안상 Gemini API 키와 화면 모드만 기기별로 저장)
+              <strong>일정 · 캘린더 선택 · 냉장고 · 소비기록 · D-Day · 메모 · 날씨 지역 · 일일 AI 추천 요리</strong>가 모든 기기에 자동 동기화됩니다.
             </p>
           </div>
           <div>
@@ -1048,7 +1062,7 @@
         <!-- 4) 기념일 디데이 설정 -->
         <div>
           <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
-            <h4 class="text-sm font-bold text-[#8B6B4F] uppercase tracking-wider">기념일 / 디데이 관리</h4>
+            <h4 class="text-sm font-bold text-[#8B6B4F] uppercase tracking-wider">기념일 / 디데이 관리 (기기 간 동기화)</h4>
             <div class="flex items-center gap-1.5">
               <button id="btn-settings-pick-dday" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#8B6B4F]/12 text-[#8B6B4F] hover:bg-[#8B6B4F]/20 border border-[#8B6B4F]/25">
                 📌 등록 일정에서 선택
@@ -1088,12 +1102,12 @@
 
   <script>
     /**
-     * 아이패드 미니 홈 대시보드 메인 스크립트 (완전판)
-     * - 실시간 시계 & 기념일/등록 일정 D-Day (기기 간 동기화)
-     * - Open-Meteo 생활 날씨 브리핑 (어제 기온 비교 + 우산 + 옷차림 + 미세먼지)
-     * - 앞으로 7일/2주 3단 일정 보드 (공동 · 승원 · 한울) + 전체 월간 달력
-     * - 냉장고 재료 관리 (냉장·냉동·김치냉장고·실온 + AI 사진 인식 + 가격 비교·되돌리기 + 휴대폰 전용 모드)
-     * - 정상 한국 집밥 위주 AI 추천 요리 & 소비기한 임박 재료 활용 팁 (하루 1회 자동 갱신 & 기기 간 공유)
+     * 아이패드 미니 홈 대시보드 메인 스크립트
+     * - 실시간 시계 & 기념일/등록 일정 D-Day (기기 간 타임스탬프 기반 동기화)
+     * - Open-Meteo 생활 날씨 브리핑 (18시 이후 자동 내일 옷차림·우산 가이드 전환)
+     * - 원하는 캘린더만 선택 동기화/표시 + 오늘·내일·모레 직관 타임라인 & 월간 달력
+     * - 냉장고 재료 관리 (소비기한순 + 사진 영역 자르기 AI 인식 + 가격 비교·되돌리기)
+     * - 검증된 홈쿡 AI 추천 요리 & 소비기한 임박 재료 활용 팁
      */
 
     // =========================================================================
@@ -1112,7 +1126,7 @@
 
     const MODULE_DEFINITIONS = [
       { key: 'header', icon: '🕒', label: '시계 · 날짜 · D-Day', desc: '상단 실시간 시계 및 임박순 D-Day 배지' },
-      { key: 'weather', icon: '🌤️', label: '생활 날씨 브리핑', desc: '어제 기온 비교 · 우산 · 옷차림 가이드' },
+      { key: 'weather', icon: '🌤️', label: '생활 날씨 브리핑', desc: '기온 비교 · 우산 · 저녁엔 내일 옷차림 안내' },
       { key: 'weekly', icon: '📋', label: '오늘 · 다가오는 일정', desc: '오늘/내일/모레 기준 직관적 일정 타임라인' },
       { key: 'calendar', icon: '📅', label: '전체 월간 달력', desc: '한 달 일정 점 표시 및 날짜별 상세 보기' },
       { key: 'fridge', icon: '🧊', label: '냉장고 재료 · 요리 추천', desc: '보유 재료 소비기한 관리 및 AI 요리 제안' },
@@ -1256,6 +1270,8 @@
     let toastTimer = null;
     let currentToastAction = null;
     let lastClockDateKey = formatDateKey(new Date());
+    let lastWeatherIsEvening = new Date().getHours() >= 18;
+    let lastWeatherPayload = null;
 
     function hideToast() {
       const toast = document.getElementById('toast');
@@ -1314,6 +1330,15 @@
         dateEl.textContent = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 ${WEEKDAYS_FULL[now.getDay()]}`;
       }
 
+      // 18시(저녁) 진입 시 날씨·옷차림 가이드를 즉시 '내일' 기준으로 재렌더링
+      const isEveningNow = hours >= 18;
+      if (isEveningNow !== lastWeatherIsEvening) {
+        lastWeatherIsEvening = isEveningNow;
+        if (lastWeatherPayload) {
+          renderWeather(lastWeatherPayload.wData, lastWeatherPayload.aData);
+        }
+      }
+
       const currentDateKey = formatDateKey(now);
       if (currentDateKey !== lastClockDateKey) {
         lastClockDateKey = currentDateKey;
@@ -1341,9 +1366,12 @@
         mine: '승원 일정, swyang.work@gmail.com, 구글 캘린더, 내 캘린더, 연구실_iCloud, 개인',
         wife: '한울 일정',
       },
+      // null이면 감지된 모든 캘린더 표시, 배열이면 선택한 캘린더명만 표시
+      selectedCalendars: null,
       ddays: [
         { id: 'd_sample_1', title: '결혼기념일', date: addDaysStr(28), mode: 'countdown', eventKey: '' },
       ],
+      ddaysUpdatedAt: 0,
     };
 
     const DEFAULT_FRIDGE = [
@@ -1396,6 +1424,8 @@
     appSettings.weatherLocation = Object.assign(deepClone(DEFAULT_SETTINGS.weatherLocation), loadedSettings.weatherLocation || {});
     appSettings.calendarMapping = Object.assign(deepClone(DEFAULT_SETTINGS.calendarMapping), loadedSettings.calendarMapping || {});
     if (!Array.isArray(appSettings.ddays)) appSettings.ddays = deepClone(DEFAULT_SETTINGS.ddays);
+    if (typeof appSettings.ddaysUpdatedAt !== 'number') appSettings.ddaysUpdatedAt = 0;
+    if (!Array.isArray(appSettings.selectedCalendars)) appSettings.selectedCalendars = null;
 
     let fridgeItems = loadJSON(STORAGE_KEYS.FRIDGE, DEFAULT_FRIDGE).map(normalizeFridgeItem).filter(Boolean);
     let fridgeHistory = loadJSON(STORAGE_KEYS.FRIDGE_HISTORY, []).map(normalizeFridgeItem).filter(Boolean);
@@ -1410,7 +1440,7 @@
     let selectedDateStr = formatDateKey(nowInit);
     let currentCalendarFilter = 'all';
     let weeklyRangeDays = 7;
-    let weeklyViewMode = 'timeline'; // 'timeline' (오늘/내일/모레 직관순) | 'owner' (사람별 3단)
+    let weeklyViewMode = 'timeline';
     let weeklyOwnerFilter = 'all';
     let currentFridgeFilter = '전체';
     let currentHistoryTab = 'consumed';
@@ -1427,8 +1457,8 @@
     let cropState = {
       img: null,
       dataUrl: '',
-      rect: { x: 0.05, y: 0.05, w: 0.9, h: 0.9 }, // 정규화 좌표 (0~1)
-      maxDim: 800, // 기본: 빠른 인식 (800px) / 고화질 (1280px)
+      rect: { x: 0.05, y: 0.05, w: 0.9, h: 0.9 },
+      maxDim: 800,
       dragMode: null,
       startClientX: 0,
       startClientY: 0,
@@ -1472,7 +1502,6 @@
         }
       } catch (e) {}
 
-      // 최소 1개 모듈은 켜져 있도록 보장
       if (!Object.values(mods).some(Boolean)) {
         mods.fridge = true;
       }
@@ -1512,7 +1541,6 @@
       const fridgeList = document.getElementById('fridge-list');
       const appTitleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
 
-      // 시계/헤더가 꺼져 있을 때만 미니 상단 바 표시 (설정/모듈 접근 보장)
       if (!activeModules.header) {
         compactTopbar.classList.remove('hidden');
         compactTopbar.classList.add('flex');
@@ -1529,7 +1557,6 @@
       fridgeSec.classList.toggle('hidden', !activeModules.fridge);
       ledgerSec.classList.toggle('hidden', !activeModules.ledger);
 
-      // 하단 2단 그리드(달력 + 냉장고) 자동 폭 맞춤
       const bothGrid = activeModules.calendar && activeModules.fridge;
       const anyGrid = activeModules.calendar || activeModules.fridge;
       mainGrid.classList.toggle('hidden', !anyGrid);
@@ -1553,10 +1580,8 @@
         fridgeList.classList.add('max-h-[58vh]');
       }
 
-      // 냉장고 단독 또는 넓은 화면일 때 빠른 검색창 표시
       searchWrap.classList.toggle('hidden', bothGrid);
 
-      // 미니 바 및 PWA 타이틀 동적 반영
       const enabledDefs = MODULE_DEFINITIONS.filter((m) => activeModules[m.key]);
       if (isOnlyFridgeActive()) {
         compactIcon.textContent = '🧊';
@@ -1655,7 +1680,7 @@
     }
 
     // =========================================================================
-    // 5. 생활 날씨 브리핑 (Open-Meteo + 어제 비교 + 우산 + 옷차림 + 미세먼지)
+    // 5. 생활 날씨 브리핑 (18시 이후 자동 내일 옷차림·우산 가이드 전환)
     // =========================================================================
     function getWeatherCodeInfo(code) {
       if (code === 0) return { icon: '☀️', desc: '맑음', isPrecip: false };
@@ -1678,9 +1703,9 @@
         const weatherUrl =
           `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}` +
           `&current=temperature_2m,apparent_temperature,weather_code,precipitation` +
-          `&hourly=temperature_2m,precipitation_probability,weather_code` +
+          `&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code` +
           `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
-          `&past_days=1&forecast_days=2&timezone=Asia%2FSeoul`;
+          `&past_days=1&forecast_days=3&timezone=Asia%2FSeoul`;
 
         const airUrl =
           `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${loc.lat}&longitude=${loc.lon}` +
@@ -1694,12 +1719,24 @@
 
         const wData = await wRes.json();
         const aData = aRes && aRes.ok ? await aRes.json() : null;
+        lastWeatherPayload = { wData, aData };
         renderWeather(wData, aData);
         if (showFeedback) showToast('날씨 정보를 새로고침했습니다.');
       } catch (err) {
         const descEl = document.getElementById('weather-desc');
         if (descEl) descEl.textContent = '날씨 연결 지연';
       }
+    }
+
+    function getOutfitLayerGuide(baseTemp) {
+      if (baseTemp <= 4) return { emoji: '🧥', guide: '패딩·두꺼운 코트, 목도리·기모 이너 필수' };
+      if (baseTemp <= 8) return { emoji: '🧥', guide: '울 코트·경량패딩 + 니트 레이어드' };
+      if (baseTemp <= 11) return { emoji: '🧥', guide: '트렌치코트·자켓 + 니트나 맨투맨' };
+      if (baseTemp <= 16) return { emoji: '🧶', guide: '가디건·자켓 + 긴팔 티셔츠' };
+      if (baseTemp <= 19) return { emoji: '👕', guide: '얇은 가디건·맨투맨·긴팔 셔츠' };
+      if (baseTemp <= 22) return { emoji: '👕', guide: '얇은 긴팔 또는 반팔 + 얇은 겉옷' };
+      if (baseTemp <= 27) return { emoji: '🩳', guide: '반팔·얇은 셔츠·면바지' };
+      return { emoji: '🥵', guide: '민소매·린넨·통풍 잘 되는 시원한 옷' };
     }
 
     function renderWeather(wData, aData) {
@@ -1711,10 +1748,12 @@
       const feelsTemp = typeof cur.apparent_temperature === 'number' ? cur.apparent_temperature : curTemp;
       const codeInfo = getWeatherCodeInfo(cur.weather_code ?? 0);
 
-      // past_days=1 이므로 daily index 0 = 어제, index 1 = 오늘
+      // past_days=1 이므로 daily index 0 = 어제, index 1 = 오늘, index 2 = 내일
       const yMax = daily.temperature_2m_max?.[0];
       const tMax = daily.temperature_2m_max?.[1];
       const tMin = daily.temperature_2m_min?.[1];
+      const tmMax = daily.temperature_2m_max?.[2];
+      const tmMin = daily.temperature_2m_min?.[2];
 
       document.getElementById('weather-icon').textContent = codeInfo.icon;
       document.getElementById('weather-temp').textContent = `${Math.round(curTemp)}°`;
@@ -1743,149 +1782,223 @@
         dustBadge.classList.add('hidden');
       }
 
-      // 1) 어제 동시간 기온 비교
       const now = new Date();
+      const isEvening = now.getHours() >= 18; // 저녁 6시 이후부터는 내일 외출 준비 모드
       const todayKey = formatDateKey(now);
-      const yestDate = new Date(now);
-      yestDate.setDate(yestDate.getDate() - 1);
-      const yestKey = formatDateKey(yestDate);
-      const curHourStr = String(now.getHours()).padStart(2, '0');
+      const yestKey = addDaysStr(-1, now);
+      const tomorrowKey = addDaysStr(1, now);
 
       const hourlyTimes = hourly.time || [];
       const hourlyTemps = hourly.temperature_2m || [];
+      const hourlyFeels = hourly.apparent_temperature || [];
       const hourlyProbs = hourly.precipitation_probability || [];
       const hourlyCodes = hourly.weather_code || [];
 
-      const yestSameIdx = hourlyTimes.findIndex((t) => t.startsWith(`${yestKey}T${curHourStr}`));
-      const yestSameTemp = yestSameIdx >= 0 ? hourlyTemps[yestSameIdx] : null;
-      const diffNow = yestSameTemp !== null ? Number((curTemp - yestSameTemp).toFixed(1)) : null;
-      const diffMax = (typeof tMax === 'number' && typeof yMax === 'number') ? Number((tMax - yMax).toFixed(1)) : null;
-
       const compCard = document.getElementById('weather-compare-card');
       const compIcon = document.getElementById('weather-compare-icon');
+      const compLabel = document.getElementById('weather-compare-label');
       const compText = document.getElementById('weather-compare-text');
-
-      let outfitRelTag = '어제와 비슷하게';
-      let outfitRelPrefix = '어제와 기온이 비슷해요.';
-      if (diffNow !== null) {
-        const absDiff = Math.abs(diffNow).toFixed(1);
-        if (diffNow <= -3) {
-          compIcon.textContent = '🥶';
-          compText.textContent = `어제보다 ${absDiff}° 낮아요 (확실히 추움)`;
-          compCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/10 border border-[#527A9E]/25 flex items-center gap-2.5';
-          outfitRelTag = '어제보다 따뜻하게';
-          outfitRelPrefix = `어제보다 ${absDiff}° 추우니 더 따뜻하게 입으세요.`;
-        } else if (diffNow <= -1.2) {
-          compIcon.textContent = '🌬️';
-          compText.textContent = `어제보다 ${absDiff}° 조금 쌀쌀해요`;
-          compCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/[0.07] border border-[#527A9E]/20 flex items-center gap-2.5';
-          outfitRelTag = '어제보다 한 겹 더';
-          outfitRelPrefix = `어제보다 살짝 쌀쌀하니 겉옷을 챙기세요.`;
-        } else if (diffNow >= 3) {
-          compIcon.textContent = '🌤️';
-          compText.textContent = `어제보다 ${absDiff}° 높아요 (훨씬 포근)`;
-          compCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
-          outfitRelTag = '어제보다 가볍게';
-          outfitRelPrefix = `어제보다 ${absDiff}° 따뜻하니 한결 가볍게 입으세요.`;
-        } else if (diffNow >= 1.2) {
-          compIcon.textContent = '☀️';
-          compText.textContent = `어제보다 ${absDiff}° 조금 따뜻해요`;
-          compCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/[0.07] border border-[#D97706]/20 flex items-center gap-2.5';
-          outfitRelTag = '어제보다 살짝 얇게';
-          outfitRelPrefix = `어제보다 조금 풀렸어요.`;
-        } else {
-          compIcon.textContent = '🌡️';
-          compText.textContent = `어제 이 시간과 비슷해요 (${diffNow >= 0 ? '+' : ''}${diffNow}°)`;
-          compCard.className = 'p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5';
-        }
-      } else if (diffMax !== null) {
-        compText.textContent = `오늘 낮 최고는 어제보다 ${diffMax >= 0 ? '+' : ''}${diffMax}°`;
-      }
-
-      // 2) 오늘 남은 시간 우산 필요 여부 분석
-      let maxRemainProb = 0;
-      let firstRainHour = null;
-      let isSnowExpected = false;
-
-      hourlyTimes.forEach((t, idx) => {
-        if (!t.startsWith(todayKey)) return;
-        const h = Number(t.slice(11, 13));
-        if (h < now.getHours()) return;
-        const prob = hourlyProbs[idx] ?? 0;
-        const cInfo = getWeatherCodeInfo(hourlyCodes[idx] ?? 0);
-        if (prob > maxRemainProb) maxRemainProb = prob;
-        if ((prob >= 40 || cInfo.isPrecip) && firstRainHour === null) {
-          firstRainHour = h;
-        }
-        if ((hourlyCodes[idx] >= 71 && hourlyCodes[idx] <= 77) || hourlyCodes[idx] === 85 || hourlyCodes[idx] === 86) {
-          isSnowExpected = true;
-        }
-      });
 
       const umbCard = document.getElementById('weather-umbrella-card');
       const umbIcon = document.getElementById('weather-umbrella-icon');
+      const umbLabel = document.getElementById('weather-umbrella-label');
       const umbText = document.getElementById('weather-umbrella-text');
 
-      if (codeInfo.isPrecip || (cur.precipitation ?? 0) > 0) {
-        umbIcon.textContent = '☔';
-        umbText.textContent = `우산 필수! 지금 ${isSnowExpected ? '눈' : '비'}가 오고 있어요`;
-        umbCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/12 border border-[#527A9E]/30 flex items-center gap-2.5';
-      } else if (maxRemainProb >= 60) {
-        umbIcon.textContent = '☔';
-        umbText.textContent = `우산 꼭 챙기세요 (${firstRainHour !== null ? `${firstRainHour}시경 · ` : ''}${maxRemainProb}%)`;
-        umbCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/12 border border-[#527A9E]/30 flex items-center gap-2.5';
-      } else if (maxRemainProb >= 35) {
-        umbIcon.textContent = '🌂';
-        umbText.textContent = `접이식 우산 추천 (강수확률 ${maxRemainProb}%)`;
-        umbCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
-      } else {
-        umbIcon.textContent = '✨';
-        umbText.textContent = `우산 필요 없어요 (강수확률 ${maxRemainProb}%)`;
-        umbCard.className = 'p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5';
-      }
-
-      // 3) 기온대 + 일교차 기반 옷차림 가이드
-      const baseTemp = typeof feelsTemp === 'number' ? feelsTemp : curTemp;
-      let layerGuide = '';
-      let outfitEmoji = '🧥';
-      if (baseTemp <= 4) {
-        outfitEmoji = '🧥';
-        layerGuide = '패딩·두꺼운 코트, 목도리·기모 이너 필수';
-      } else if (baseTemp <= 8) {
-        outfitEmoji = '🧥';
-        layerGuide = '울 코트·경량패딩 + 니트 레이어드';
-      } else if (baseTemp <= 11) {
-        outfitEmoji = '🧥';
-        layerGuide = '트렌치코트·자켓 + 니트나 맨투맨';
-      } else if (baseTemp <= 16) {
-        outfitEmoji = '🧶';
-        layerGuide = '가디건·자켓 + 긴팔 티셔츠';
-      } else if (baseTemp <= 19) {
-        outfitEmoji = '👕';
-        layerGuide = '얇은 가디건·맨투맨·긴팔 셔츠';
-      } else if (baseTemp <= 22) {
-        outfitEmoji = '👕';
-        layerGuide = '얇은 긴팔 또는 반팔 + 얇은 겉옷';
-      } else if (baseTemp <= 27) {
-        outfitEmoji = '🩳';
-        layerGuide = '반팔·얇은 셔츠·면바지';
-      } else {
-        outfitEmoji = '🥵';
-        layerGuide = '민소매·린넨·통풍 잘 되는 시원한 옷';
-      }
-
-      const dayRange = (typeof tMax === 'number' && typeof tMin === 'number') ? (tMax - tMin) : 0;
-      const rangeNote = dayRange >= 10 ? ` (일교차 ${Math.round(dayRange)}° 주의)` : '';
-
-      document.getElementById('weather-outfit-icon').textContent = outfitEmoji;
+      const outfitTitle = document.getElementById('weather-outfit-title');
       const outfitTag = document.getElementById('weather-outfit-tag');
-      outfitTag.textContent = outfitRelTag;
-      outfitTag.classList.remove('hidden');
-      document.getElementById('weather-outfit-text').textContent = `${outfitRelPrefix} ${layerGuide}${rangeNote}`;
+      const outfitText = document.getElementById('weather-outfit-text');
+
+      if (isEvening && typeof tmMax === 'number' && typeof tmMin === 'number') {
+        // ================= 저녁 모드 (18:00~23:59): 내일 옷차림·기온·우산 안내 =================
+        compLabel.textContent = '내일 기온 예보';
+        umbLabel.textContent = '내일 우산 챙기기';
+        outfitTitle.textContent = '내일의 옷차림 가이드 (저녁 브리핑)';
+
+        const diffTomorrowMax = typeof tMax === 'number' ? Number((tmMax - tMax).toFixed(1)) : null;
+        let outfitRelTag = '오늘과 비슷하게';
+        let outfitRelPrefix = `내일은 최저 ${Math.round(tmMin)}° / 최고 ${Math.round(tmMax)}°로 오늘과 비슷해요.`;
+
+        if (diffTomorrowMax !== null) {
+          const absDiff = Math.abs(diffTomorrowMax).toFixed(1);
+          if (diffTomorrowMax <= -3) {
+            compIcon.textContent = '🥶';
+            compText.textContent = `내일 낮 ${Math.round(tmMax)}° (오늘보다 ${absDiff}° 추움)`;
+            compCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/10 border border-[#527A9E]/25 flex items-center gap-2.5';
+            outfitRelTag = '오늘보다 따뜻하게';
+            outfitRelPrefix = `내일은 오늘보다 ${absDiff}° 낮으니 더 따뜻하게 입으세요.`;
+          } else if (diffTomorrowMax <= -1.2) {
+            compIcon.textContent = '🌬️';
+            compText.textContent = `내일 낮 ${Math.round(tmMax)}° (오늘보다 ${absDiff}° 쌀쌀)`;
+            compCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/[0.07] border border-[#527A9E]/20 flex items-center gap-2.5';
+            outfitRelTag = '오늘보다 한 겹 더';
+            outfitRelPrefix = `내일은 오늘보다 살짝 쌀쌀하니 겉옷을 챙기세요.`;
+          } else if (diffTomorrowMax >= 3) {
+            compIcon.textContent = '🌤️';
+            compText.textContent = `내일 낮 ${Math.round(tmMax)}° (오늘보다 ${absDiff}° 포근)`;
+            compCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
+            outfitRelTag = '오늘보다 가볍게';
+            outfitRelPrefix = `내일은 오늘보다 ${absDiff}° 따뜻하니 한결 가볍게 입으세요.`;
+          } else if (diffTomorrowMax >= 1.2) {
+            compIcon.textContent = '☀️';
+            compText.textContent = `내일 낮 ${Math.round(tmMax)}° (오늘보다 ${absDiff}° 따뜻)`;
+            compCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/[0.07] border border-[#D97706]/20 flex items-center gap-2.5';
+            outfitRelTag = '오늘보다 살짝 얇게';
+            outfitRelPrefix = `내일은 오늘보다 조금 풀려요.`;
+          } else {
+            compIcon.textContent = '🌡️';
+            compText.textContent = `내일 최저 ${Math.round(tmMin)}° / 최고 ${Math.round(tmMax)}° (오늘과 비슷)`;
+            compCard.className = 'p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5';
+          }
+        }
+
+        // 내일 시간대(06~22시) 강수 및 체감온도 분석
+        let maxTomProb = 0;
+        let firstTomRainHour = null;
+        let tomSnow = false;
+        const tomDayFeels = [];
+
+        hourlyTimes.forEach((t, idx) => {
+          if (!t.startsWith(tomorrowKey)) return;
+          const h = Number(t.slice(11, 13));
+          const prob = hourlyProbs[idx] ?? 0;
+          const cInfo = getWeatherCodeInfo(hourlyCodes[idx] ?? 0);
+          if (prob > maxTomProb) maxTomProb = prob;
+          if ((prob >= 40 || cInfo.isPrecip) && firstTomRainHour === null) {
+            firstTomRainHour = h;
+          }
+          if ((hourlyCodes[idx] >= 71 && hourlyCodes[idx] <= 77) || hourlyCodes[idx] === 85 || hourlyCodes[idx] === 86) {
+            tomSnow = true;
+          }
+          if (h >= 7 && h <= 21 && typeof hourlyFeels[idx] === 'number') {
+            tomDayFeels.push(hourlyFeels[idx]);
+          }
+        });
+
+        if (maxTomProb >= 60) {
+          umbIcon.textContent = '☔';
+          umbText.textContent = `내일 우산 꼭 챙기세요 (${firstTomRainHour !== null ? `${firstTomRainHour}시경 ${tomSnow ? '눈·비' : '비'} · ` : ''}${maxTomProb}%)`;
+          umbCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/12 border border-[#527A9E]/30 flex items-center gap-2.5';
+        } else if (maxTomProb >= 35) {
+          umbIcon.textContent = '🌂';
+          umbText.textContent = `내일 접이식 우산 추천 (강수확률 ${maxTomProb}%)`;
+          umbCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
+        } else {
+          umbIcon.textContent = '✨';
+          umbText.textContent = `내일 우산 필요 없어요 (강수확률 ${maxTomProb}%)`;
+          umbCard.className = 'p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5';
+        }
+
+        const avgTomFeels = tomDayFeels.length > 0
+          ? (tomDayFeels.reduce((s, v) => s + v, 0) / tomDayFeels.length)
+          : ((tmMin + tmMax) / 2);
+        const { emoji, guide } = getOutfitLayerGuide(avgTomFeels);
+        const tomRange = tmMax - tmMin;
+        const rangeNote = tomRange >= 10 ? ` (일교차 ${Math.round(tomRange)}° 주의)` : '';
+
+        document.getElementById('weather-outfit-icon').textContent = emoji;
+        outfitTag.textContent = outfitRelTag;
+        outfitTag.classList.remove('hidden');
+        outfitText.textContent = `${outfitRelPrefix} ${guide}${rangeNote}`;
+      } else {
+        // ================= 낮 시간대 (00:00~17:59): 오늘 기준 안내 =================
+        compLabel.textContent = '어제와 비교';
+        umbLabel.textContent = '우산 챙기기';
+        outfitTitle.textContent = '오늘의 옷차림 가이드';
+
+        const curHourStr = String(now.getHours()).padStart(2, '0');
+        const yestSameIdx = hourlyTimes.findIndex((t) => t.startsWith(`${yestKey}T${curHourStr}`));
+        const yestSameTemp = yestSameIdx >= 0 ? hourlyTemps[yestSameIdx] : null;
+        const diffNow = yestSameTemp !== null ? Number((curTemp - yestSameTemp).toFixed(1)) : null;
+        const diffMax = (typeof tMax === 'number' && typeof yMax === 'number') ? Number((tMax - yMax).toFixed(1)) : null;
+
+        let outfitRelTag = '어제와 비슷하게';
+        let outfitRelPrefix = '어제와 기온이 비슷해요.';
+        if (diffNow !== null) {
+          const absDiff = Math.abs(diffNow).toFixed(1);
+          if (diffNow <= -3) {
+            compIcon.textContent = '🥶';
+            compText.textContent = `어제보다 ${absDiff}° 낮아요 (확실히 추움)`;
+            compCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/10 border border-[#527A9E]/25 flex items-center gap-2.5';
+            outfitRelTag = '어제보다 따뜻하게';
+            outfitRelPrefix = `어제보다 ${absDiff}° 추우니 더 따뜻하게 입으세요.`;
+          } else if (diffNow <= -1.2) {
+            compIcon.textContent = '🌬️';
+            compText.textContent = `어제보다 ${absDiff}° 조금 쌀쌀해요`;
+            compCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/[0.07] border border-[#527A9E]/20 flex items-center gap-2.5';
+            outfitRelTag = '어제보다 한 겹 더';
+            outfitRelPrefix = `어제보다 살짝 쌀쌀하니 겉옷을 챙기세요.`;
+          } else if (diffNow >= 3) {
+            compIcon.textContent = '🌤️';
+            compText.textContent = `어제보다 ${absDiff}° 높아요 (훨씬 포근)`;
+            compCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
+            outfitRelTag = '어제보다 가볍게';
+            outfitRelPrefix = `어제보다 ${absDiff}° 따뜻하니 한결 가볍게 입으세요.`;
+          } else if (diffNow >= 1.2) {
+            compIcon.textContent = '☀️';
+            compText.textContent = `어제보다 ${absDiff}° 조금 따뜻해요`;
+            compCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/[0.07] border border-[#D97706]/20 flex items-center gap-2.5';
+            outfitRelTag = '어제보다 살짝 얇게';
+            outfitRelPrefix = `어제보다 조금 풀렸어요.`;
+          } else {
+            compIcon.textContent = '🌡️';
+            compText.textContent = `어제 이 시간과 비슷해요 (${diffNow >= 0 ? '+' : ''}${diffNow}°)`;
+            compCard.className = 'p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5';
+          }
+        } else if (diffMax !== null) {
+          compText.textContent = `오늘 낮 최고는 어제보다 ${diffMax >= 0 ? '+' : ''}${diffMax}°`;
+        }
+
+        let maxRemainProb = 0;
+        let firstRainHour = null;
+        let isSnowExpected = false;
+
+        hourlyTimes.forEach((t, idx) => {
+          if (!t.startsWith(todayKey)) return;
+          const h = Number(t.slice(11, 13));
+          if (h < now.getHours()) return;
+          const prob = hourlyProbs[idx] ?? 0;
+          const cInfo = getWeatherCodeInfo(hourlyCodes[idx] ?? 0);
+          if (prob > maxRemainProb) maxRemainProb = prob;
+          if ((prob >= 40 || cInfo.isPrecip) && firstRainHour === null) {
+            firstRainHour = h;
+          }
+          if ((hourlyCodes[idx] >= 71 && hourlyCodes[idx] <= 77) || hourlyCodes[idx] === 85 || hourlyCodes[idx] === 86) {
+            isSnowExpected = true;
+          }
+        });
+
+        if (codeInfo.isPrecip || (cur.precipitation ?? 0) > 0) {
+          umbIcon.textContent = '☔';
+          umbText.textContent = `우산 필수! 지금 ${isSnowExpected ? '눈' : '비'}가 오고 있어요`;
+          umbCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/12 border border-[#527A9E]/30 flex items-center gap-2.5';
+        } else if (maxRemainProb >= 60) {
+          umbIcon.textContent = '☔';
+          umbText.textContent = `우산 꼭 챙기세요 (${firstRainHour !== null ? `${firstRainHour}시경 · ` : ''}${maxRemainProb}%)`;
+          umbCard.className = 'p-2.5 rounded-2xl bg-[#527A9E]/12 border border-[#527A9E]/30 flex items-center gap-2.5';
+        } else if (maxRemainProb >= 35) {
+          umbIcon.textContent = '🌂';
+          umbText.textContent = `접이식 우산 추천 (강수확률 ${maxRemainProb}%)`;
+          umbCard.className = 'p-2.5 rounded-2xl bg-[#D97706]/10 border border-[#D97706]/25 flex items-center gap-2.5';
+        } else {
+          umbIcon.textContent = '✨';
+          umbText.textContent = `우산 필요 없어요 (강수확률 ${maxRemainProb}%)`;
+          umbCard.className = 'p-2.5 rounded-2xl bg-[#F5F1EB]/85 border border-[#E6DFD5] flex items-center gap-2.5';
+        }
+
+        const baseTemp = typeof feelsTemp === 'number' ? feelsTemp : curTemp;
+        const { emoji, guide } = getOutfitLayerGuide(baseTemp);
+        const dayRange = (typeof tMax === 'number' && typeof tMin === 'number') ? (tMax - tMin) : 0;
+        const rangeNote = dayRange >= 10 ? ` (일교차 ${Math.round(dayRange)}° 주의)` : '';
+
+        document.getElementById('weather-outfit-icon').textContent = emoji;
+        outfitTag.textContent = outfitRelTag;
+        outfitTag.classList.remove('hidden');
+        outfitText.textContent = `${outfitRelPrefix} ${guide}${rangeNote}`;
+      }
     }
 
     // =========================================================================
-    // 6. 일정 분류, D-Day, 주간 일정 보드 & 전체 월간 달력
+    // 6. 일정 분류, 캘린더 선택 필터, D-Day 동기화, 일정 보드 & 월간 달력
     // =========================================================================
     function parseNameList(str) {
       return String(str || '')
@@ -1912,12 +2025,35 @@
       return 'mine';
     }
 
+    function getDiscoveredCalendarNames() {
+      const source = isRemoteSynced ? remoteCalendarEvents : DEFAULT_SAMPLE_EVENTS;
+      const set = new Set();
+      (source || []).forEach((ev) => {
+        const c = String(ev?.calendarName || '').trim();
+        if (c) set.add(c);
+      });
+      if (Array.isArray(appSettings.selectedCalendars)) {
+        appSettings.selectedCalendars.forEach((c) => {
+          if (c) set.add(c);
+        });
+      }
+      return Array.from(set);
+    }
+
+    function isCalendarAllowed(calendarName) {
+      if (!Array.isArray(appSettings.selectedCalendars)) return true; // null이면 전체 표시
+      const name = String(calendarName || '').trim();
+      if (!name) return true;
+      return appSettings.selectedCalendars.includes(name);
+    }
+
     function getAllEventsMerged() {
       const source = isRemoteSynced ? remoteCalendarEvents : DEFAULT_SAMPLE_EVENTS;
       const list = [];
 
       (source || []).forEach((ev, idx) => {
         if (!ev || !ev.date || !ev.title) return;
+        if (!isCalendarAllowed(ev.calendarName)) return;
         list.push({
           id: `cal_${idx}_${ev.date}`,
           date: ev.date,
@@ -1971,8 +2107,9 @@
       const existingIdx = findDDayIndexForEvent(ev.title, ev.date);
       if (existingIdx >= 0) {
         const removed = appSettings.ddays.splice(existingIdx, 1)[0];
+        appSettings.ddaysUpdatedAt = Date.now();
         saveJSON(STORAGE_KEYS.SETTINGS, appSettings);
-        pushSharedStateToCloud({ ddays: appSettings.ddays });
+        pushSharedStateToCloud({ ddays: appSettings.ddays, ddaysUpdatedAt: appSettings.ddaysUpdatedAt });
         renderDDays();
         renderWeeklySchedule();
         renderCalendar();
@@ -1986,8 +2123,9 @@
           mode: 'countdown',
           eventKey: getEventDDayKey(ev.title, ev.date),
         });
+        appSettings.ddaysUpdatedAt = Date.now();
         saveJSON(STORAGE_KEYS.SETTINGS, appSettings);
-        pushSharedStateToCloud({ ddays: appSettings.ddays });
+        pushSharedStateToCloud({ ddays: appSettings.ddays, ddaysUpdatedAt: appSettings.ddaysUpdatedAt });
         renderDDays();
         renderWeeklySchedule();
         renderCalendar();
@@ -2004,10 +2142,6 @@
       const today = new Date();
       const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
-      // D-Day 임박순 정렬:
-      // 1) 다가오는 일정(오늘 D-DAY=0, D-1, D-2 ... 오름차순)
-      // 2) 경과 일수 카운트업(+일수)
-      // 3) 이미 지난 일정(가장 최근에 지난 순)
       const enriched = (appSettings.ddays || [])
         .filter((item) => item && item.title && item.date)
         .map((item) => {
@@ -2202,7 +2336,11 @@
       const syncBadge = document.getElementById('weekly-sync-badge');
       if (syncBadge) {
         if (isRemoteSynced) {
-          syncBadge.textContent = '캘린더 연동됨';
+          const totalCals = getDiscoveredCalendarNames().length;
+          const activeCals = Array.isArray(appSettings.selectedCalendars) ? appSettings.selectedCalendars.length : totalCals;
+          syncBadge.textContent = (Array.isArray(appSettings.selectedCalendars) && totalCals > 0)
+            ? `캘린더 ${activeCals}/${totalCals}개 선택됨`
+            : '캘린더 연동됨';
           syncBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#4A6B53]/12 text-[#4A6B53] border border-[#4A6B53]/25';
         } else {
           syncBadge.textContent = '샘플 미리보기';
@@ -2239,7 +2377,6 @@
           byDate[ev.date].push(ev);
         });
 
-        // 오늘(0)과 내일(1)은 일정이 비어 있어도 항상 표시해 한눈에 확인 가능하게 함
         const daysToRender = [];
         for (let offset = 0; offset < weeklyRangeDays; offset++) {
           const dKey = addDaysStr(offset, todayStart);
@@ -2318,7 +2455,6 @@
           boardEl.appendChild(block);
         });
       } else {
-        // 사람별 3단 보드 보기 (공동 / 승원 / 한울)
         if (filtersRow) filtersRow.classList.add('hidden');
         boardEl.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3';
         boardEl.innerHTML = '';
@@ -2569,7 +2705,6 @@
       const compactSubtitle = document.getElementById('compact-topbar-subtitle');
       if (!listEl) return;
 
-      // 탭별 개수 업데이트
       const counts = { 전체: fridgeItems.length, 냉장: 0, 냉동: 0, 김치냉장고: 0, 실온: 0 };
       let urgentCount = 0;
       fridgeItems.forEach((item) => {
@@ -2620,8 +2755,6 @@
         const badge = getExpiryBadgeInfo(daysLeft);
         const sMeta = STORAGE_META[item.storage] || STORAGE_META.냉장;
 
-        // 냉장고 메인 카드에서는 핵심 정보(재료명·소비기한·비고)만 깔끔하게 표시
-        // (구매처·가격 데이터는 내부 저장 및 가격비교·가계부 모듈에서 그대로 활용)
         const li = document.createElement('li');
         li.className = 'p-3 rounded-2xl bg-[#F5F1EB]/75 border border-[#E6DFD5] hover:border-[#8B6B4F]/40 transition flex items-center justify-between gap-2.5';
         li.innerHTML = `
@@ -2650,7 +2783,6 @@
       if (activeModules.ledger) renderLedgerSection();
     }
 
-    // --- 냉장고 수동 등록/수정 모달 ---
     function openFridgeModal(editItem = null) {
       const titleEl = document.getElementById('fridge-modal-title');
       const editIdEl = document.getElementById('fridge-edit-id');
@@ -2676,7 +2808,6 @@
         nameEl.value = '';
         storeEl.value = '';
         priceEl.value = '';
-        // 현재 보고 있는 탭에 맞춰 보관 위치 자동 선택
         storageEl.value = STORAGE_TYPES.includes(currentFridgeFilter) ? currentFridgeFilter : '냉장';
         noteEl.value = '';
         expiryEl.value = addDaysStr(7);
@@ -2693,7 +2824,6 @@
       modal.classList.remove('flex');
     }
 
-    // --- 소비 완료 및 되돌리기 / 소비 기록·가격 비교 모달 ---
     function consumeFridgeItem(id) {
       const idx = fridgeItems.findIndex((i) => i.id === id);
       if (idx < 0) return;
@@ -2885,7 +3015,6 @@
       }
     }
 
-    // --- 선택 모듈: 장보기 가격 비교 · 가계부 준비 보드 렌더링 ---
     function getAllLedgerRecords() {
       return [
         ...fridgeItems.map((i) => Object.assign({}, i, { _status: '보유중' })),
@@ -3268,6 +3397,32 @@
       }
     }
 
+    // 공통 Gemini API 호출 함수
+    async function callGeminiAPI(payload) {
+      const apiKey = (appSettings.geminiApiKey || '').trim();
+      const models = apiKey
+        ? ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest']
+        : ['gemini-3-flash-preview'];
+
+      let lastErr = null;
+      for (const model of models) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+          const res = await fetchWithBackoff(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+            body: JSON.stringify(payload),
+          }, 1);
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (rawText) return rawText;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error('AI 응답 실패');
+    }
+
     async function runAIScanFromCrop() {
       if (!cropState.img) return;
       try {
@@ -3281,7 +3436,6 @@
         document.getElementById('ai-scan-confirm').disabled = true;
         showAIScanStage('analyze');
 
-        const apiKey = (appSettings.geminiApiKey || '').trim();
         const todayStr = formatDateKey(new Date());
         const prompt = `오늘 날짜는 ${todayStr}입니다. 이 사진(식재료, 식품 포장, 또는 장보기 영수증)에서 냉장고에 등록할 식재료 목록을 추출해 JSON으로 응답하세요.
 규칙:
@@ -3328,27 +3482,7 @@
           },
         };
 
-        const models = apiKey ? ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest'] : ['gemini-3-flash-preview'];
-        let rawText = null;
-        let lastErr = null;
-
-        for (const model of models) {
-          try {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-            const res = await fetchWithBackoff(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-              body: JSON.stringify(payload),
-            }, 1);
-            const data = await res.json();
-            rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (rawText) break;
-          } catch (e) {
-            lastErr = e;
-          }
-        }
-
-        if (!rawText) throw lastErr || new Error('인식 실패');
+        const rawText = await callGeminiAPI(payload);
         const parsed = JSON.parse(rawText);
         scannedPendingItems = (parsed.items || []).map((it) => ({
           name: String(it.name || '').trim(),
@@ -3372,7 +3506,7 @@
     }
 
     // =========================================================================
-    // 8. 냉장고 재료 기반 추천 요리 & 임박 재료 활용 (검증된 한국 집밥 + 1일 1회 자동 갱신)
+    // 8. 냉장고 재료 기반 추천 요리 & 임박 재료 활용
     // =========================================================================
     function getFridgeSignature() {
       return [...fridgeItems]
@@ -3606,32 +3740,6 @@
       return { urgentTips, recipes };
     }
 
-    // 하루 1회 자동 갱신(백그라운드) 중심이므로 추론을 끄지 않고 정상 품질의 모델로 호출
-    async function callGeminiRecipe(basePayload) {
-      const apiKey = (appSettings.geminiApiKey || '').trim();
-      const models = apiKey
-        ? ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest']
-        : ['gemini-3-flash-preview'];
-
-      let lastErr = null;
-      for (const model of models) {
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-          const res = await fetchWithBackoff(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-            body: JSON.stringify(basePayload),
-          }, 1);
-          const data = await res.json();
-          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (rawText) return rawText;
-        } catch (err) {
-          lastErr = err;
-        }
-      }
-      throw lastErr || new Error('AI 응답 실패');
-    }
-
     async function autoUpdateDailyRecipeIfNeeded() {
       if (isRecipeUpdating || fridgeItems.length === 0) return;
 
@@ -3736,7 +3844,7 @@ ${ingredientsSummary}
       };
 
       try {
-        const rawText = await callGeminiRecipe(basePayload);
+        const rawText = await callGeminiAPI(basePayload);
         const parsed = JSON.parse(rawText);
         recipeCache = {
           dateKey: formatDateKey(new Date()),
@@ -3769,7 +3877,7 @@ ${ingredientsSummary}
           saveJSON(STORAGE_KEYS.RECIPE_CACHE, recipeCache);
           if (!silent || isModalOpen) {
             loadingEl.classList.add('hidden');
-            hintEl.textContent = 'AI 호출 오류: ' + (err && err.message ? err.message : err);
+            hintEl.textContent = '기본 추천 모드입니다. 설정에서 무료 Gemini API 키를 넣으면 매일 AI 맞춤 레시피가 자동 갱신돼요.';
             updateRecipeMetaBar();
             renderRecipeResult(fallbackData, true);
           }
@@ -3881,7 +3989,7 @@ ${ingredientsSummary}
     }
 
     // =========================================================================
-    // 9. Google Apps Script 클라우드 전체 동기화
+    // 9. Google Apps Script 클라우드 전체 동기화 (D-Day 타임스탬프 + 캘린더 필터 공유)
     // =========================================================================
     async function syncFromCloud(showFeedback = false) {
       const gasUrl = (appSettings.gasUrl || '').trim();
@@ -3920,13 +4028,33 @@ ${ingredientsSummary}
           saveJSON(STORAGE_KEYS.FRIDGE_HISTORY, fridgeHistory);
           updateFridgeHistoryControls();
         }
+
+        // D-Day 동기화: 클라우드에 D-Day가 있으면 로컬과 비교해 최신 데이터 반영
         if (Array.isArray(data.ddays)) {
-          appSettings.ddays = data.ddays;
+          const remoteDdayTs = Number(data.ddaysUpdatedAt || 0);
+          const localDdayTs = Number(appSettings.ddaysUpdatedAt || 0);
+          if (remoteDdayTs > 0 && localDdayTs > remoteDdayTs) {
+            // 이 기기에서 더 최근에 D-Day를 바꾼 경우 클라우드로 밀어올림
+            pushSharedStateToCloud({ ddays: appSettings.ddays, ddaysUpdatedAt: localDdayTs });
+          } else {
+            appSettings.ddays = data.ddays;
+            appSettings.ddaysUpdatedAt = remoteDdayTs || Date.now();
+            settingsChanged = true;
+            calendarNeedRender = true;
+          }
+        } else if (Array.isArray(appSettings.ddays) && appSettings.ddays.length > 0) {
+          // 클라우드가 비어 있고 로컬에 D-Day가 있으면 클라우드로 업로드
+          if (!appSettings.ddaysUpdatedAt) appSettings.ddaysUpdatedAt = Date.now();
+          pushSharedStateToCloud({ ddays: appSettings.ddays, ddaysUpdatedAt: appSettings.ddaysUpdatedAt });
+        }
+
+        if (data.calendarMapping && typeof data.calendarMapping === 'object') {
+          appSettings.calendarMapping = Object.assign(deepClone(DEFAULT_SETTINGS.calendarMapping), data.calendarMapping);
           settingsChanged = true;
           calendarNeedRender = true;
         }
-        if (data.calendarMapping && typeof data.calendarMapping === 'object') {
-          appSettings.calendarMapping = Object.assign(deepClone(DEFAULT_SETTINGS.calendarMapping), data.calendarMapping);
+        if (Array.isArray(data.selectedCalendars)) {
+          appSettings.selectedCalendars = data.selectedCalendars;
           settingsChanged = true;
           calendarNeedRender = true;
         }
@@ -3973,9 +4101,11 @@ ${ingredientsSummary}
         if (isCloudSharedEmpty) {
           pushSharedStateToCloud({
             ddays: appSettings.ddays || [],
+            ddaysUpdatedAt: appSettings.ddaysUpdatedAt || Date.now(),
             calendarMemos: calendarMemos || {},
             weatherLocation: appSettings.weatherLocation,
             calendarMapping: appSettings.calendarMapping,
+            selectedCalendars: appSettings.selectedCalendars,
             recipeCache: recipeCache || null,
           });
         }
@@ -4028,7 +4158,7 @@ ${ingredientsSummary}
     // =========================================================================
     const APPS_SCRIPT_TEMPLATE = `// Google Apps Script (script.google.com)에 붙여넣고 '웹 앱(모든 사용자 액세스)'으로 배포하세요.
 // - 자동 분할 저장(Chunking) 적용: 9KB 용량 제한 없이 수백 개 이상의 일정·냉장고·소비기록·D-Day·메모·AI추천 저장
-// - 기기 간 공유: 통합 일정, 냉장고 재료, 소비 기록, D-Day, 대시보드 메모, 날씨 지역, 캘린더 구분, 일일 AI 추천 요리
+// - 기기 간 공유: 통합 일정, 캘린더 선택, 냉장고 재료, 소비 기록, D-Day, 대시보드 메모, 날씨 지역, 일일 AI 추천 요리
 
 function setChunkedProp(props, key, obj) {
   const str = JSON.stringify(obj);
@@ -4086,9 +4216,11 @@ function doGet(e) {
     fridgeItems: getChunkedProp(props, 'FRIDGE_ITEMS'),
     fridgeHistory: getChunkedProp(props, 'FRIDGE_HISTORY'),
     ddays: getChunkedProp(props, 'SHARED_DDAYS'),
+    ddaysUpdatedAt: Number(props.getProperty('SHARED_DDAYS_UPDATED_AT') || 0),
     calendarMemos: getChunkedProp(props, 'SHARED_MEMOS'),
     weatherLocation: getChunkedProp(props, 'SHARED_WEATHER_LOC'),
     calendarMapping: getChunkedProp(props, 'SHARED_CAL_MAPPING'),
+    selectedCalendars: getChunkedProp(props, 'SHARED_SELECTED_CALS'),
     recipeCache: getChunkedProp(props, 'SHARED_RECIPE_CACHE'),
   };
 
@@ -4135,6 +4267,7 @@ function doPost(e) {
     if (body.action === 'saveSharedState') {
       if (Array.isArray(body.ddays)) {
         setChunkedProp(props, 'SHARED_DDAYS', body.ddays);
+        props.setProperty('SHARED_DDAYS_UPDATED_AT', String(body.ddaysUpdatedAt || Date.now()));
       }
       if (body.calendarMemos && typeof body.calendarMemos === 'object') {
         setChunkedProp(props, 'SHARED_MEMOS', body.calendarMemos);
@@ -4144,6 +4277,14 @@ function doPost(e) {
       }
       if (body.calendarMapping && typeof body.calendarMapping === 'object') {
         setChunkedProp(props, 'SHARED_CAL_MAPPING', body.calendarMapping);
+      }
+      if (body.selectedCalendars === null) {
+        props.deleteProperty('SHARED_SELECTED_CALS');
+        const oldChunks = Number(props.getProperty('SHARED_SELECTED_CALS__chunks') || 0);
+        props.deleteProperty('SHARED_SELECTED_CALS__chunks');
+        for (let i = 0; i < oldChunks; i++) props.deleteProperty('SHARED_SELECTED_CALS__' + i);
+      } else if (Array.isArray(body.selectedCalendars)) {
+        setChunkedProp(props, 'SHARED_SELECTED_CALS', body.selectedCalendars);
       }
       if (body.recipeCache && typeof body.recipeCache === 'object') {
         setChunkedProp(props, 'SHARED_RECIPE_CACHE', body.recipeCache);
@@ -4178,12 +4319,53 @@ function doPost(e) {
       document.body.removeChild(ta);
     }
 
+    function renderSettingsCalendarSelector() {
+      const container = document.getElementById('settings-calendar-selector');
+      if (!container) return;
+      const calNames = getDiscoveredCalendarNames();
+
+      if (calNames.length === 0) {
+        container.innerHTML = `<span class="text-xs text-[#7A6E65] py-1">아직 동기화된 캘린더가 없습니다. 단축어로 일정을 동기화하면 여기에 캘린더 목록이 자동으로 나타납니다.</span>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      calNames.forEach((calName) => {
+        const isChecked = isCalendarAllowed(calName);
+        const owner = classifyCalendarOwner(calName);
+        const ownerMeta = OWNER_META[owner] || OWNER_META.joint;
+
+        const label = document.createElement('label');
+        label.className = `cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition select-none ${
+          isChecked
+            ? 'bg-[#8B6B4F]/12 border-[#8B6B4F]/40 text-[#2E2620]'
+            : 'bg-[#F5F1EB]/60 border-[#E6DFD5] text-[#7A6E65] opacity-65'
+        }`;
+        label.innerHTML = `
+          <input type="checkbox" class="cal-sync-checkbox accent-[#8B6B4F] w-3.5 h-3.5" value="${escapeHTML(calName)}" ${isChecked ? 'checked' : ''} />
+          <span class="w-2 h-2 rounded-full ${ownerMeta.dotClass}"></span>
+          <span>${escapeHTML(calName)}</span>
+        `;
+        const cb = label.querySelector('input');
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            label.className = 'cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition select-none bg-[#8B6B4F]/12 border-[#8B6B4F]/40 text-[#2E2620]';
+          } else {
+            label.className = 'cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition select-none bg-[#F5F1EB]/60 border-[#E6DFD5] text-[#7A6E65] opacity-65';
+          }
+        });
+        container.appendChild(label);
+      });
+    }
+
     function openSettingsModal() {
       const activeNames = MODULE_DEFINITIONS.filter((m) => activeModules[m.key]).map((m) => m.label.split(' ')[0]);
       const summaryEl = document.getElementById('settings-active-modules-summary');
       if (summaryEl) {
         summaryEl.textContent = `켜진 모듈: ${activeNames.join(', ')}`;
       }
+
+      renderSettingsCalendarSelector();
 
       const mapping = appSettings.calendarMapping || DEFAULT_SETTINGS.calendarMapping;
       document.getElementById('input-map-joint').value = mapping.joint || '';
@@ -4242,6 +4424,13 @@ function doPost(e) {
     async function saveSettingsFromModal() {
       const prevGasUrl = (appSettings.gasUrl || '').trim();
 
+      // 선택된 캘린더 목록 저장
+      const calCheckboxes = Array.from(document.querySelectorAll('#settings-calendar-selector .cal-sync-checkbox'));
+      if (calCheckboxes.length > 0) {
+        const checkedCals = calCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+        appSettings.selectedCalendars = (checkedCals.length === calCheckboxes.length) ? null : checkedCals;
+      }
+
       appSettings.calendarMapping = {
         joint: document.getElementById('input-map-joint').value.trim(),
         mine: document.getElementById('input-map-mine').value.trim(),
@@ -4269,6 +4458,7 @@ function doPost(e) {
         }
       });
       appSettings.ddays = newDDays;
+      appSettings.ddaysUpdatedAt = Date.now();
 
       saveJSON(STORAGE_KEYS.SETTINGS, appSettings);
       closeSettingsModal();
@@ -4285,11 +4475,12 @@ function doPost(e) {
       } else {
         await pushSharedStateToCloud({
           ddays: appSettings.ddays,
+          ddaysUpdatedAt: appSettings.ddaysUpdatedAt,
           weatherLocation: appSettings.weatherLocation,
           calendarMapping: appSettings.calendarMapping,
+          selectedCalendars: appSettings.selectedCalendars,
         });
         showToast('설정이 저장되고 다른 기기와 동기화되었습니다.');
-        syncFromCloud(false);
       }
     }
 
@@ -4369,6 +4560,21 @@ function doPost(e) {
       });
       document.getElementById('ledger-search-input').addEventListener('input', renderLedgerSection);
       document.getElementById('btn-export-ledger-csv').addEventListener('click', exportLedgerCSV);
+
+      // 설정 모달 내 캘린더 전체 선택 / 해제 버튼
+      document.getElementById('btn-cal-select-all').addEventListener('click', () => {
+        document.querySelectorAll('#settings-calendar-selector .cal-sync-checkbox').forEach((cb) => {
+          cb.checked = true;
+          cb.dispatchEvent(new Event('change'));
+        });
+      });
+      document.getElementById('btn-cal-select-none').addEventListener('click', () => {
+        document.querySelectorAll('#settings-calendar-selector .cal-sync-checkbox').forEach((cb) => {
+          cb.checked = false;
+          cb.dispatchEvent(new Event('change'));
+        });
+      });
+
       // 주간 일정 7일/2주 전환, 날짜순/사람별 전환, 필터 칩 및 빠른 메모
       const btnRange7 = document.getElementById('btn-range-7');
       const btnRange14 = document.getElementById('btn-range-14');
