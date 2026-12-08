@@ -3328,7 +3328,7 @@
           },
         };
 
-        const models = apiKey ? ['gemini-3.8-flash', 'gemini-3.5-flash-preview', 'gemini-flash-latest'] : ['gemini-3-flash-preview'];
+        const models = apiKey ? ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest'] : ['gemini-3-flash-preview'];
         let rawText = null;
         let lastErr = null;
 
@@ -3610,13 +3610,13 @@
     async function callGeminiRecipe(basePayload) {
       const apiKey = (appSettings.geminiApiKey || '').trim();
       const models = apiKey
-        ? ['gemini-3.8-flash', 'gemini-3.5-flash-preview', 'gemini-flash-latest']
+        ? ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest']
         : ['gemini-3-flash-preview'];
 
       let lastErr = null;
       for (const model of models) {
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
           const res = await fetchWithBackoff(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
@@ -3769,7 +3769,7 @@ ${ingredientsSummary}
           saveJSON(STORAGE_KEYS.RECIPE_CACHE, recipeCache);
           if (!silent || isModalOpen) {
             loadingEl.classList.add('hidden');
-            hintEl.textContent = '기본 추천 모드입니다. 설정에서 무료 Gemini API 키를 넣으면 매일 AI 맞춤 레시피가 자동 갱신돼요.';
+            hintEl.textContent = 'AI 호출 오류: ' + (err && err.message ? err.message : err);
             updateRecipeMetaBar();
             renderRecipeResult(fallbackData, true);
           }
