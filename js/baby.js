@@ -3,25 +3,21 @@
  * - 플러그인(Plug-and-Play) 구조: 기존 core.js / sync-settings.js / main.js 수정 없이 동작
  * - index.html 하단에서 sync-settings.js 다음, main.js 바로 앞에 1줄만 추가하면 자동 마운트됨
  * - 기준 출처: 보건복지부 임신육아종합포털 '아이사랑' · 질병관리청 국가건강정보포털
- * - 버전: v1.4.0
+ * - 버전: v1.4.1
  */
 
 (function () {
-  const BABY_MODULE_VERSION = 'v1.4.0';
+  const BABY_MODULE_VERSION = 'v1.4.1';
 
   // =========================================================================
   // 1. 공통 코어(core.js) 설정 및 화면 모듈 목록에 자동 등록
   // =========================================================================
-  if (typeof STORAGE_KEYS !== 'undefined') {
-    STORAGE_KEYS.BABY_VOICE = 'home_dash_baby_voice_v1';
-  }
-
   if (typeof MODULE_DEFINITIONS !== 'undefined' && !MODULE_DEFINITIONS.some((m) => m.key === 'baby')) {
     MODULE_DEFINITIONS.splice(2, 0, {
       key: 'baby',
       icon: '🌱',
       label: '나무💚 임신 주차 · 주별 가이드',
-      desc: '자동 주차·D-Day · 터치 반응형 아기 캐릭터/말소리 · 공신력 주별 정보',
+      desc: '자동 주차·D-Day · 터치 반응형 아기 캐릭터/말풍선 · 공신력 주별 정보',
     });
   }
 
@@ -48,9 +44,6 @@
   let babyActiveTab = 'baby';
   let babyBubbleIndex = Math.floor(Date.now() / 86400000);
   let babyPoseIndex = Math.floor(Date.now() / 86400000) % 5;
-  let babyVoiceEnabled = typeof loadJSON === 'function'
-    ? loadJSON('home_dash_baby_voice_v1', true)
-    : true;
   let babyLastDateKey = typeof formatDateKey === 'function' ? formatDateKey(new Date()) : '';
 
   // =========================================================================
@@ -218,39 +211,7 @@
     `;
   }
 
-  // 한국어 TTS 음성 출력
-  function speakBabyMessage(text) {
-    if (!babyVoiceEnabled || !text) return;
-    try {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'ko-KR';
-      utter.pitch = 1.38;
-      utter.rate = 1.02;
-      utter.volume = 0.9;
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ko'));
-      if (koVoice) utter.voice = koVoice;
-      window.speechSynthesis.speak(utter);
-    } catch (e) {}
-  }
-
-  function updateBabyVoiceButtonUI() {
-    const btn = document.getElementById('baby-voice-toggle');
-    if (!btn) return;
-    if (babyVoiceEnabled) {
-      btn.textContent = '🔊';
-      btn.title = '말소리 켜짐 (눌러서 무음 전환)';
-      btn.className = 'shrink-0 w-9 h-9 rounded-2xl bg-[#4A6B53]/12 hover:bg-[#4A6B53]/20 active:scale-95 transition border border-[#4A6B53]/30 text-sm flex items-center justify-center';
-    } else {
-      btn.textContent = '🔇';
-      btn.title = '무음 모드 (눌러서 말소리 켜기)';
-      btn.className = 'shrink-0 w-9 h-9 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-95 transition border border-[#E6DFD5] text-sm flex items-center justify-center opacity-75';
-    }
-  }
-
-  function triggerBabyInteraction(shouldSpeak = true) {
+  function triggerBabyInteraction() {
     babyPoseIndex = (babyPoseIndex + 1) % BABY_POSES.length;
     babyBubbleIndex++;
     renderBabySection();
@@ -275,10 +236,6 @@
       effectLayer.appendChild(pop);
       setTimeout(() => pop.remove(), 950);
     }
-
-    const msgList = pose.messages || [];
-    const spokenText = msgList[Math.abs(babyBubbleIndex) % msgList.length] || '';
-    if (shouldSpeak) speakBabyMessage(spokenText);
   }
 
   // =========================================================================
@@ -692,7 +649,6 @@
     const poseMsgs = currentPose.messages || [];
     const msgIdx = Math.abs(babyBubbleIndex) % poseMsgs.length;
     speechEl.textContent = `"${poseMsgs[msgIdx] || '엄마 나는 건강해요!'}"`;
-    updateBabyVoiceButtonUI();
 
     const isCurrent = viewWeek === currentGuideWeek;
     curBtnEl.textContent = isCurrent ? `${viewWeek}주(현재)` : `${viewWeek}주 보기`;
@@ -900,15 +856,10 @@
           </div>
 
           <div class="flex flex-col items-stretch sm:items-end gap-2 shrink-0 sm:max-w-[310px]">
-            <div class="flex items-center gap-1.5">
-              <button id="baby-speech-btn" type="button" title="눌러서 나무의 모습과 한마디 바꾸기"
-                class="flex-1 px-3.5 py-2 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-[0.98] transition border border-[#E6DFD5] text-left sm:text-right">
-                <span id="baby-speech-text" class="text-xs font-semibold text-[#2E2620] leading-snug block">"엄마 나는 건강해요! 너무 걱정하지 말아요"</span>
-              </button>
-              <button id="baby-voice-toggle" type="button" title="터치 시 아기 말소리 켜기/끄기"
-                class="shrink-0 w-9 h-9 rounded-2xl bg-[#4A6B53]/12 hover:bg-[#4A6B53]/20 active:scale-95 transition border border-[#4A6B53]/25 text-sm flex items-center justify-center"
-                aria-label="아기 말소리 켜기/끄기">🔊</button>
-            </div>
+            <button id="baby-speech-btn" type="button" title="눌러서 나무의 모습과 한마디 바꾸기"
+              class="w-full px-3.5 py-2 rounded-2xl bg-[#F5F1EB] hover:bg-[#E6DFD5]/70 active:scale-[0.98] transition border border-[#E6DFD5] text-left sm:text-right">
+              <span id="baby-speech-text" class="text-xs font-semibold text-[#2E2620] leading-snug block">"엄마 나는 건강해요! 너무 걱정하지 말아요"</span>
+            </button>
 
             <div class="flex items-center justify-between sm:justify-end gap-1.5 text-xs">
               <span id="baby-compare-badge" class="text-[11px] font-semibold text-[#4A6B53] bg-[#4A6B53]/10 px-2.5 py-1 rounded-xl border border-[#4A6B53]/20 truncate">🍜 라면 봉지 크기</span>
@@ -1013,26 +964,12 @@
     // 6) 이벤트 연결
     const avatarBtn = document.getElementById('baby-avatar-btn');
     const speechBtn = document.getElementById('baby-speech-btn');
-    const voiceBtn = document.getElementById('baby-voice-toggle');
     const prevBtn = document.getElementById('baby-week-prev');
     const nextBtn = document.getElementById('baby-week-next');
     const curBtn = document.getElementById('baby-week-current');
 
-    if (avatarBtn) avatarBtn.addEventListener('click', () => triggerBabyInteraction(true));
-    if (speechBtn) speechBtn.addEventListener('click', () => triggerBabyInteraction(true));
-    if (voiceBtn) {
-      voiceBtn.addEventListener('click', () => {
-        babyVoiceEnabled = !babyVoiceEnabled;
-        if (typeof saveJSON === 'function') saveJSON('home_dash_baby_voice_v1', babyVoiceEnabled);
-        updateBabyVoiceButtonUI();
-        if (!babyVoiceEnabled && 'speechSynthesis' in window) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-        }
-        if (typeof showToast === 'function') {
-          showToast(babyVoiceEnabled ? '🔊 나무 말소리를 켰습니다. 캐릭터를 눌러보세요!' : '🔇 나무 말소리를 무음으로 전환했습니다.');
-        }
-      });
-    }
+    if (avatarBtn) avatarBtn.addEventListener('click', triggerBabyInteraction);
+    if (speechBtn) speechBtn.addEventListener('click', triggerBabyInteraction);
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         const cur = babyViewingWeek ?? Math.max(4, Math.min(40, getPregnancyProgress().weeks));
